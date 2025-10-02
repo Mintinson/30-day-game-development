@@ -1,0 +1,95 @@
+using UnityEngine;
+
+public class PlayerDash : MonoBehaviour
+{
+    // 组件引用
+    private Rigidbody2D rb;        // 用于控制物理运动
+    private SpriteRenderer sprite;  // 用于判断角色朝向
+
+    // 可调参数（可在Unity编辑器内调整）
+    [SerializeField] private float dashSpeed = 14f;     // 冲刺时的移动速度
+    [SerializeField] private float dashDuration = 0.2f;  // 冲刺持续时间（秒）
+    [SerializeField] private float dashCooldown = 1f;    // 冲刺冷却时间（秒）
+
+    // 状态变量
+    private float dirX = 0f;           // 记录水平输入方向（-1左，0不动，1右）
+    private bool isDashing = false;     // 是否正在冲刺
+    private float dashEndTime = 0f;     // 冲刺结束的时间点
+    private float nextDashTime = 0f;    // 下次可冲刺的时间点
+
+    private void Start()
+    {
+        // 获取所需组件
+        rb = GetComponent<Rigidbody2D>();
+        sprite = GetComponent<SpriteRenderer>();
+    }
+
+    private void Update()
+    {
+        // 获取水平输入（A/D或左右箭头）
+        dirX = Input.GetAxisRaw("Horizontal");
+        
+        // 处理冲刺逻辑
+        HandleDash();
+    }
+
+    // 处理冲刺输入和状态
+    private void HandleDash()
+    {
+        // 检测左Shift按下且不在冷却中
+        if (Input.GetKeyDown(KeyCode.LeftShift) && Time.time > nextDashTime)
+        {
+            StartDash();
+        }
+
+        // 冲刺持续时间结束检测
+        if (isDashing && Time.time > dashEndTime)
+        {
+            EndDash();
+        }
+    }
+
+    // 执行冲刺动作
+    private void StartDash()
+    {
+        isDashing = true;
+        dashEndTime = Time.time + dashDuration;  // 设置冲刺结束时间
+        nextDashTime = Time.time + dashCooldown;  // 设置下次可冲刺时间
+        
+        // 确定冲刺方向（优先使用输入方向，否则用角色当前朝向）
+        float dashDirection = dirX != 0 ? Mathf.Sign(dirX) : (sprite.flipX ? -1 : 1);
+        
+        // 应用冲刺速度（Y轴速度为0，保持水平冲刺）
+        rb.velocity = new Vector2(dashDirection * dashSpeed, 0);
+    }
+
+    // 结束冲刺状态
+    private void EndDash()
+    {
+        isDashing = false;
+        // 这里可以添加冲刺结束后的逻辑
+    }
+
+    // === 公共方法 ===
+    
+    // 查询是否正在冲刺
+    public bool IsDashing()
+    {
+        return isDashing;
+    }
+
+    // 获取剩余冷却时间
+    public float GetDashCooldownRemaining()
+    {
+        return Mathf.Max(0f, nextDashTime - Time.time);
+    }
+
+    // 强制停止冲刺（如碰到障碍物时调用）
+    public void ForceStopDash()
+    {
+        if (isDashing)
+        {
+            EndDash();
+        }
+    }
+}
