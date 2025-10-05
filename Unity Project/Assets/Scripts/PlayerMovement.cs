@@ -36,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
         walk();
         Jump();
         UpdateAnimationState();
+        Debug.Log(IsGrounded());
     }
 
     private void UpdateAnimationState()
@@ -46,13 +47,11 @@ public class PlayerMovement : MonoBehaviour
             state = MovementState.walking;
             sprite.flipX = false;
         }
-
         else if (dirX < 0f)
         {
             state = MovementState.walking;
             sprite.flipX = true;
         }
-
         else
         {
             state = MovementState.idle;
@@ -77,7 +76,11 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(dirX) > 0.1f && Time.time >= nextFootstepTime && IsGrounded())
         {
             walkSoundEffect.Play();
-            nextFootstepTime = Time.time + 0.3f; 
+            nextFootstepTime = Time.time + 0.3f;
+        }
+        if (rb.velocity.y != 0 && IsGrounded() && dirX == 0 && jumping == false)
+        {
+            rb.velocity = new Vector2(0, 0);
         }
     }
 
@@ -106,10 +109,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void JumpClock()
     {
-        if(jumping)
+        if (jumping)
         {
             jumpTimer -= Time.deltaTime;
-            if(jumpTimer <= 0)
+            if (jumpTimer <= 0)
             {
                 jumping = false;
             }
@@ -120,5 +123,10 @@ public class PlayerMovement : MonoBehaviour
     {
         return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
     }
+    void OnDrawGizmos()
+    {
+        coll = GetComponent<BoxCollider2D>();
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(coll.bounds.center, Vector2.down * (coll.bounds.extents.y + 0.1f));
+    }
 }
-
