@@ -1,0 +1,77 @@
+﻿using UnityEngine;
+
+public class Entity_Coombat : MonoBehaviour
+{
+    /// <summary>
+    /// 碰撞体数组
+    /// 存储检测到的目标碰撞体，用于攻击判定
+    /// </summary>
+    public Collider2D[] colliders;
+
+    /// <summary>
+    /// 攻击伤害值
+    /// 此实体攻击时造成的基础伤害数值
+    /// </summary>
+    [SerializeField] private int damage_ = 10;
+
+    #region 目标检测配置
+    [Header("目标检测配置")]
+    /// <summary>
+    /// 目标检测中心点
+    /// 攻击范围检测的中心位置，通常设置在武器或攻击部位
+    /// </summary>
+    [SerializeField] private Transform targetCheck_;
+
+    /// <summary>
+    /// 目标检测半径
+    /// 圆形攻击范围的半径大小，决定攻击距离
+    /// </summary>
+    [SerializeField] private float targetCheckRadius_;
+
+    /// <summary>
+    /// 目标层遮罩
+    /// 定义哪些层的对象可以被此实体攻击
+    /// 例如玩家只能攻击敌人层，敌人只能攻击玩家层
+    /// </summary>
+    [SerializeField] private LayerMask whatIsTarget_;
+    #endregion
+
+    /// <summary>
+    /// 执行攻击
+    /// 检测攻击范围内的所有目标并对其造成伤害
+    /// 通常由动画事件在攻击动画的命中帧调用
+    /// </summary>
+    public void PerformAttack()
+    {
+        // 遍历攻击范围内检测到的所有碰撞体
+        foreach (Collider2D collider in GetDetectedColliders())
+        {
+            // 尝试获取目标的生命值组件
+            Entity_Health targetHealth = collider.GetComponent<Entity_Health>();
+
+            // 如果目标有生命值组件，则对其造成伤害
+            // 使用空条件操作符(?.)避免空引用异常
+            targetHealth?.TakeDamage(damage_, this.transform);
+        }
+    }
+
+    /// <summary>
+    /// 获取检测到的碰撞体
+    /// 使用圆形范围检测获取攻击范围内的所有目标
+    /// </summary>
+    /// <returns>攻击范围内的所有目标碰撞体数组</returns>
+    private Collider2D[] GetDetectedColliders()
+    {
+        return Physics2D.OverlapCircleAll(targetCheck_.position, targetCheckRadius_, whatIsTarget_);
+    }
+
+    /// <summary>
+    /// 绘制调试辅助图形
+    /// 在Scene视图中显示攻击范围的可视化表示
+    /// 帮助开发者调整攻击范围和位置
+    /// </summary>
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(targetCheck_.position, targetCheckRadius_);
+    }
+}
