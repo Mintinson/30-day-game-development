@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce = 7f;
 
     private enum MovementState { idle, walking, jumping, falling }
+    MovementState state = MovementState.idle;
 
     [SerializeField] private AudioSource walkSoundEffect;
     [SerializeField] private AudioSource jumpSoundEffect;
@@ -36,32 +37,36 @@ public class PlayerMovement : MonoBehaviour
         walk();
         Jump();
         UpdateAnimationState();
-        Debug.Log(IsGrounded());
     }
 
     private void UpdateAnimationState()
-    {
-        MovementState state;
+    {       
         if (dirX > 0f)
         {
-            state = MovementState.walking;
+            if (IsGrounded())
+            {
+                state = MovementState.walking;
+            }
             sprite.flipX = false;
         }
         else if (dirX < 0f)
         {
-            state = MovementState.walking;
+            if (IsGrounded())
+            {
+                state = MovementState.walking;
+            }
             sprite.flipX = true;
         }
-        else
+        else if(dirX == 0f && IsGrounded())
         {
             state = MovementState.idle;
         }
-
-        if (rb.velocity.y > .1f)
+        
+        if (rb.velocity.y > 0.2f)
         {
             state = MovementState.jumping;
         }
-        else if (rb.velocity.y < -.1f)
+        else if (rb.velocity.y < -0.2f)
         {
             state = MovementState.falling;
         }
