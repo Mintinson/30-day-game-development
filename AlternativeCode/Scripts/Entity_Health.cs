@@ -1,0 +1,181 @@
+﻿using System;
+using UnityEngine;
+
+/// <summary>
+/// 实体生命值管理器
+/// 管理实体的生命值系统，包括伤害处理、击退效果和死亡逻辑
+/// 与Entity_VFX协作提供视觉反馈，与Entity基类协作处理物理反应
+/// 支持普通击退和重伤击退两种不同强度的反馈效果
+/// </summary>
+public class Entity_Health : MonoBehaviour
+{
+    #region 组件引用
+    /// <summary>
+    /// 实体视觉效果管理器引用
+    /// 用于播放受伤时的视觉特效，如闪烁、粒子效果等
+    /// </summary>
+    private Entity_VFX entityVFX_;
+
+    /// <summary>
+    /// 实体基类引用
+    /// 用于访问实体的基础功能，如击退处理和死亡方法
+    /// </summary>
+    private Entity entity_;
+    #endregion
+
+    #region 生命值系统
+    /// <summary>
+    /// 最大生命值
+    /// 实体的生命值上限，用于计算重伤阈值和生命值百分比
+    /// </summary>
+    [SerializeField] protected int maxHp_ = 100;
+
+    /// <summary>
+    /// 当前生命值
+    /// 实体的当前生命值，受到伤害时减少，为0时触发死亡
+    /// </summary>
+    [SerializeField] protected int currentHp_;
+
+    /// <summary>
+    /// 死亡状态标志
+    /// 标记实体是否已死亡，死亡后将忽略所有伤害
+    /// </summary>
+    [SerializeField] protected bool isDead_ = false;
+    #endregion
+
+    #region 击退系统配置
+    [Header("受伤击退配置")]
+    /// <summary>
+    /// 普通击退持续时间
+    /// 普通伤害造成的击退效果持续时间（秒）
+    /// 设置为0可禁用击退效果
+    /// </summary>
+    [SerializeField] private float knockbackDuration_ = 0.2f;
+
+    /// <summary>
+    /// 普通击退速度
+    /// 普通伤害时施加的击退力向量
+    /// X分量：水平击退力，Y分量：垂直击退力
+    /// </summary>
+    [SerializeField] private Vector2 onKnockbackVelocity_ = new Vector2(1.5f, 2.5f);
+
+    /// <summary>
+    /// 重伤击退阈值
+    /// 伤害占最大生命值的百分比阈值，超过此值触发重伤击退
+    /// 范围0-1，例如0.3表示伤害超过最大生命值30%时触发重伤击退
+    /// </summary>
+    [Range(0, 1)]
+    [SerializeField] private float heavyKockbackThreshold_ = 0.3f;
+
+    /// <summary>
+    /// 重伤击退持续时间
+    /// 重伤时的击退效果持续时间，通常比普通击退更长
+    /// </summary>
+    [SerializeField] private float headvyKnockbackDuration_ = 0.5f;
+
+    /// <summary>
+    /// 重伤击退速度
+    /// 重伤时施加的击退力向量，通常比普通击退更强
+    /// </summary>
+    [SerializeField] private Vector2 onHeavyKnockbackVelocity_ = new Vector2(5f, 5f);
+    #endregion
+
+    /// <summary>
+    /// 生命值系统初始化
+    /// 获取必要的组件引用并设置初始生命值
+    /// </summary>
+    protected virtual void Awake()
+    {
+        entityVFX_ = GetComponent<Entity_VFX>();
+        entity_ = GetComponent<Entity>();
+        currentHp_ = maxHp_;  // 初始化为满血状态
+    }
+
+    /// <summary>
+    /// 受到伤害处理
+    /// 处理伤害计算、视觉效果、击退效果和生命值扣除
+    /// 根据伤害大小决定使用普通击退还是重伤击退
+    /// </summary>
+    /// <param name="damage">受到的伤害数值</param>
+    /// <param name="damageDealer">造成伤害的对象Transform，用于计算击退方向</param>
+    public virtual void TakeDamage(int damage, Transform damageDealer)
+    {
+        // 死亡后忽略所有伤害
+        if (isDead_)
+            return;
+
+        // 播放受伤视觉效果
+        if (entityVFX_ != null)
+            entityVFX_.PlayOnDamagedVFX();
+
+        // 处理击退效果
+        if (entity_ != null)
+        {
+            // 根据伤害大小选择击退类型
+            if (IsHeavyDamage(damage))
+            {
+                // 重伤击退：更强的力度和更长的时间
+                entity_.ReceiveKnockback(CalculateKnockbackDirection(damageDealer) * onHeavyKnockbackVelocity_,
+                                         headvyKnockbackDuration_);
+            }
+            else
+            {
+                // 普通击退
+                entity_.ReceiveKnockback(CalculateKnockbackDirection(damageDealer) * onKnockbackVelocity_,
+                                        knockbackDuration_);
+            }
+        }
+
+        // 扣除生命值并检查死亡
+        ReduceHp(damage);
+    }
+
+    /// <summary>
+    /// 扣除生命值
+    /// 减少当前生命值，如果生命值降到0或以下则触发死亡
+    /// </summary>
+    /// <param name="damage">要扣除的生命值</param>
+    private void ReduceHp(int damage)
+    {
+        currentHp_ -= damage;
+        if (currentHp_ <= 0)
+        {
+            Die();
+        }
+    }
+
+    /// <summary>
+    /// 死亡处理
+    /// 设置死亡状态，重置生命值为0，并调用实体的死亡方法
+    /// 确保死亡状态的一致性和正确的死亡流程
+    /// </summary>
+    private void Die()
+    {
+        isDead_ = true;
+        currentHp_ = 0;
+        entity_.Die();  // 调用实体基类的死亡处理
+    }
+
+    /// <summary>
+    /// 计算击退方向
+    /// 根据伤害来源位置计算击退的方向向量
+    /// 确保击退方向远离伤害来源，并包含向上的分量
+    /// </summary>
+    /// <param name="damageDealer">造成伤害的对象Transform</param>
+    /// <returns>标准化的击退方向向量</returns>
+    private Vector2 CalculateKnockbackDirection(Transform damageDealer)
+    {
+        // 计算从伤害来源指向受伤者的方向
+        Vector2 direction = (transform.position - damageDealer.position).normalized;
+        direction.y = 1.0f; // 确保有向上的击退分量，增加击退的视觉效果
+        return direction;
+    }
+
+    /// <summary>
+    /// 判断是否为重伤
+    /// 根据伤害占最大生命值的百分比判断是否应该触发重伤击退
+    /// </summary>
+    /// <param name="damage">伤害数值</param>
+    /// <returns>true表示重伤，false表示普通伤害</returns>
+    private bool IsHeavyDamage(int damage) => (float)damage / maxHp_ >= heavyKockbackThreshold_;
+}
