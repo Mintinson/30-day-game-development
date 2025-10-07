@@ -47,7 +47,7 @@ public class Entity_Coombat : MonoBehaviour
         foreach (Collider2D collider in GetDetectedColliders())
         {
             // 尝试获取目标的生命值组件
-            Entity_Health targetHealth = collider.GetComponent<Entity_Health>();
+            IDamagable targetHealth = collider.GetComponent<IDamagable>();
 
             // 如果目标有生命值组件，则对其造成伤害
             // 使用空条件操作符(?.)避免空引用异常
@@ -60,7 +60,7 @@ public class Entity_Coombat : MonoBehaviour
     /// 使用圆形范围检测获取攻击范围内的所有目标
     /// </summary>
     /// <returns>攻击范围内的所有目标碰撞体数组</returns>
-    private Collider2D[] GetDetectedColliders()
+    protected Collider2D[] GetDetectedColliders()
     {
         return Physics2D.OverlapCircleAll(targetCheck_.position, targetCheckRadius_, whatIsTarget_);
     }

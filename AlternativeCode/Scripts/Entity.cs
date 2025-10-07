@@ -1,9 +1,11 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
-
 
 public class Entity : MonoBehaviour
 {
+
+    public event Action OnFlipped;
     #region 核心组件属性
     /// <summary>
     /// 动画控制器组件
@@ -52,37 +54,43 @@ public class Entity : MonoBehaviour
     /// 地面检测距离
     /// 用于判断实体是否接触地面的射线检测距离
     /// </summary>
-    [SerializeField] private float groundDistance = 1.3f;
+    [SerializeField]
+    private float groundDistance = 1.3f;
 
     /// <summary>
     /// 墙体检测距离
     /// 用于判断实体是否接触墙体的射线检测距离
     /// </summary>
-    [SerializeField] private float wallDistance = 1.3f;
+    [SerializeField]
+    private float wallDistance = 1.3f;
 
     /// <summary>
     /// 地面层遮罩
     /// 定义哪些层被认为是地面或墙体
     /// </summary>
-    [SerializeField] protected LayerMask whatIsGround_;
+    [SerializeField]
+    protected LayerMask whatIsGround_;
 
     /// <summary>
     /// 地面检测点
     /// 用于发射地面检测射线的起始位置
     /// </summary>
-    [SerializeField] private Transform groundCheck_;
+    [SerializeField]
+    private Transform groundCheck_;
 
     /// <summary>
     /// 主要墙体检测点
     /// 用于发射墙体检测射线的主要起始位置
     /// </summary>
-    [SerializeField] private Transform primaryWallCheck_;
+    [SerializeField]
+    private Transform primaryWallCheck_;
 
     /// <summary>
     /// 次要墙体检测点
     /// 用于发射墙体检测射线的次要起始位置，提供更精确的墙体检测
     /// </summary>
-    [SerializeField] private Transform secondaryWallCheck_;
+    [SerializeField]
+    private Transform secondaryWallCheck_;
     #endregion
 
     #region 墙体交互参数
@@ -99,7 +107,8 @@ public class Entity : MonoBehaviour
     /// 定义实体从墙体推离时的水平和垂直力度
     /// X分量：水平推离力，Y分量：垂直跳跃力
     /// </summary>
-    [SerializeField] public Vector2 wallJumpForce = new Vector2(5.0f, 10.0f);
+    [SerializeField]
+    public Vector2 wallJumpForce = new Vector2(5.0f, 10.0f);
 
     /// <summary>
     /// 当前速度
@@ -138,9 +147,7 @@ public class Entity : MonoBehaviour
     /// 实体启动初始化
     /// 在游戏开始时调用，可在继承类中重写进行特定初始化
     /// </summary>
-    protected virtual void Start()
-    {
-    }
+    protected virtual void Start() { }
 
     /// <summary>
     /// 每帧更新逻辑
@@ -149,9 +156,9 @@ public class Entity : MonoBehaviour
     /// </summary>
     protected virtual void Update()
     {
-        HandleCollision();  // 更新碰撞状态
-        speed = rb.velocity;  // 记录当前速度
-        stateMachine.UpdateCurrentState();  // 更新状态机
+        HandleCollision(); // 更新碰撞状态
+        speed = rb.velocity; // 记录当前速度
+        stateMachine.UpdateCurrentState(); // 更新状态机
     }
 
     /// <summary>
@@ -171,7 +178,7 @@ public class Entity : MonoBehaviour
         float newYVel = yVel ?? rb.velocity.y;
 
         rb.velocity = new Vector2(newXVel, newYVel);
-        HandleFlip();  // 根据移动方向处理翻转
+        HandleFlip(); // 根据移动方向处理翻转
     }
 
     /// <summary>
@@ -215,6 +222,8 @@ public class Entity : MonoBehaviour
     {
         faceRight_ = !faceRight_;
         transform.Rotate(0f, 180f, 0f);
+
+        OnFlipped?.Invoke();
     }
 
     /// <summary>
@@ -225,17 +234,38 @@ public class Entity : MonoBehaviour
     private void HandleCollision()
     {
         // 地面检测
-        isGrounded = Physics2D.Raycast(groundCheck_.position, Vector2.down, groundDistance, whatIsGround_);
+        isGrounded = Physics2D.Raycast(
+            groundCheck_.position,
+            Vector2.down,
+            groundDistance,
+            whatIsGround_
+        );
 
         // 墙体检测（支持双点检测）
         if (secondaryWallCheck_ != null)
         {
-            isTouchingWall = Physics2D.Raycast(primaryWallCheck_.position, faceRight_ ? Vector2.right : Vector2.left, wallDistance, whatIsGround_)
-                    && Physics2D.Raycast(secondaryWallCheck_.position, faceRight_ ? Vector2.right : Vector2.left, wallDistance, whatIsGround_);
+            isTouchingWall =
+                Physics2D.Raycast(
+                    primaryWallCheck_.position,
+                    faceRight_ ? Vector2.right : Vector2.left,
+                    wallDistance,
+                    whatIsGround_
+                )
+                && Physics2D.Raycast(
+                    secondaryWallCheck_.position,
+                    faceRight_ ? Vector2.right : Vector2.left,
+                    wallDistance,
+                    whatIsGround_
+                );
         }
         else
         {
-            isTouchingWall = Physics2D.Raycast(primaryWallCheck_.position, faceRight_ ? Vector2.right : Vector2.left, wallDistance, whatIsGround_);
+            isTouchingWall = Physics2D.Raycast(
+                primaryWallCheck_.position,
+                faceRight_ ? Vector2.right : Vector2.left,
+                wallDistance,
+                whatIsGround_
+            );
         }
     }
 
@@ -246,11 +276,21 @@ public class Entity : MonoBehaviour
     public virtual void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(groundCheck_.position, groundCheck_.position + new Vector3(0, -groundDistance, 0));
-        Gizmos.DrawLine(primaryWallCheck_.position, primaryWallCheck_.position + new Vector3((faceRight_ ? 1 : -1) * wallDistance, 0, 0));
+        Gizmos.DrawLine(
+            groundCheck_.position,
+            groundCheck_.position + new Vector3(0, -groundDistance, 0)
+        );
+        Gizmos.DrawLine(
+            primaryWallCheck_.position,
+            primaryWallCheck_.position + new Vector3((faceRight_ ? 1 : -1) * wallDistance, 0, 0)
+        );
         if (secondaryWallCheck_ != null)
         {
-            Gizmos.DrawLine(secondaryWallCheck_.position, secondaryWallCheck_.position + new Vector3((faceRight_ ? 1 : -1) * wallDistance, 0, 0));
+            Gizmos.DrawLine(
+                secondaryWallCheck_.position,
+                secondaryWallCheck_.position
+                    + new Vector3((faceRight_ ? 1 : -1) * wallDistance, 0, 0)
+            );
         }
     }
 
@@ -300,7 +340,5 @@ public class Entity : MonoBehaviour
     /// 基类提供空实现，由继承类重写实现具体的死亡逻辑
     /// 如玩家死亡重生、敌人死亡销毁等
     /// </summary>
-    public virtual void Die()
-    {
-    }
+    public virtual void Die() { }
 }

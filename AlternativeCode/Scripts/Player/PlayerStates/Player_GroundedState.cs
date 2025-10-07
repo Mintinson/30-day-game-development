@@ -34,15 +34,20 @@ public class Player_GroundedState : PlayerEntityState
         }
 
         // 跳跃输入处理：检测到跳跃输入时切换到跳跃状态
-        if (player_.inputActions.Player.Jump.WasPerformedThisFrame())
+        if (player_.inputActions.Player.Jump.WasPressedThisFrame())
         {
             stateMachine_.ChangeState(player_.jumpState);
         }
 
         // 攻击输入处理：检测到攻击输入时切换到基础攻击状态
-        if (player_.inputActions.Player.BasicAttack.WasPerformedThisFrame())
+        if (player_.inputActions.Player.BasicAttack.WasPressedThisFrame())
         {
             stateMachine_.ChangeState(player_.basicAttackState);
+        }
+
+        if (player_.inputActions.Player.Counter.WasPressedThisFrame())
+        {
+            stateMachine_.ChangeState(player_.counterState);
         }
     }
 }

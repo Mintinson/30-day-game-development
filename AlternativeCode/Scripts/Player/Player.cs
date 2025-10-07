@@ -78,6 +78,18 @@ public class Player : Entity
     /// 处理死亡动画、输入禁用和重生逻辑
     /// </summary>
     public Player_DeathState deathState { get; private set; }
+
+    /// <summary>
+    /// 玩家试图反击状态 - 敌人攻击时的反击准备状态
+    /// </summary>
+    public Player_CounterState counterState { get; private set; }
+
+    /// <summary>
+    /// 玩家反击成功进入的状态
+    /// </summary>
+    public Player_CounterPerformState counterPerformState { get; private set; }
+
+
     #endregion
 
     #region 输入系统
@@ -175,6 +187,11 @@ public class Player : Entity
     public float dashDuration = 0.2f;
     #endregion
 
+    //#region 反击系统配置
+    //[Header("反击系统配置")]
+    //public float counterDuration = 0.5f;
+    //#endregion
+
     /// <summary>
     /// 玩家初始化
     /// 创建输入系统实例和所有玩家状态实例
@@ -198,6 +215,8 @@ public class Player : Entity
         basicAttackState = new Player_BasicAttackState(this, stateMachine, "isBasicAttack");
         jumpAttackState = new Player_JumpAttackState(this, stateMachine, "isJumpAttack");
         deathState = new Player_DeathState(this, stateMachine, "isDead");
+        counterState = new Player_CounterState(this, stateMachine, "isCounter");
+        counterPerformState = new Player_CounterPerformState(this, stateMachine, "isCounterPerform");
     }
 
     /// <summary>

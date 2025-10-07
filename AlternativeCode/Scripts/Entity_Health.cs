@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// 实体生命值管理器
@@ -7,7 +8,7 @@ using UnityEngine;
 /// 与Entity_VFX协作提供视觉反馈，与Entity基类协作处理物理反应
 /// 支持普通击退和重伤击退两种不同强度的反馈效果
 /// </summary>
-public class Entity_Health : MonoBehaviour
+public class Entity_Health : MonoBehaviour, IDamagable
 {
     #region 组件引用
     /// <summary>
@@ -80,6 +81,8 @@ public class Entity_Health : MonoBehaviour
     [SerializeField] private Vector2 onHeavyKnockbackVelocity_ = new Vector2(5f, 5f);
     #endregion
 
+    private Slider healthBar_;
+
     /// <summary>
     /// 生命值系统初始化
     /// 获取必要的组件引用并设置初始生命值
@@ -88,7 +91,10 @@ public class Entity_Health : MonoBehaviour
     {
         entityVFX_ = GetComponent<Entity_VFX>();
         entity_ = GetComponent<Entity>();
+        healthBar_ = GetComponentInChildren<Slider>();
+        //healthBar_ = GetComponentInChildren<Slider>();
         currentHp_ = maxHp_;  // 初始化为满血状态
+        UpdateHealthBar();
     }
 
     /// <summary>
@@ -138,6 +144,7 @@ public class Entity_Health : MonoBehaviour
     private void ReduceHp(int damage)
     {
         currentHp_ -= damage;
+        UpdateHealthBar();
         if (currentHp_ <= 0)
         {
             Die();
@@ -178,4 +185,11 @@ public class Entity_Health : MonoBehaviour
     /// <param name="damage">伤害数值</param>
     /// <returns>true表示重伤，false表示普通伤害</returns>
     private bool IsHeavyDamage(int damage) => (float)damage / maxHp_ >= heavyKockbackThreshold_;
+
+    private void UpdateHealthBar()
+    {
+        if (healthBar_ == null)
+            return;
+        healthBar_.value = (float)currentHp_ / maxHp_;
+    }
 }
