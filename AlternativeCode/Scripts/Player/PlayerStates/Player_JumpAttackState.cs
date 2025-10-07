@@ -13,9 +13,8 @@
     /// <param name="player">玩家对象引用</param>
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">动画布尔参数名，通常为"isJumpAttack"</param>
-    public Player_JumpAttackState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
-    {
-    }
+    public Player_JumpAttackState(Player player, StateMachine stateMachine, string animBoolName)
+        : base(player, stateMachine, animBoolName) { }
 
     /// <summary>
     /// 进入跳跃攻击状态
@@ -32,8 +31,10 @@
         // 施加跳跃攻击速度：
         // 水平分量：根据面向方向决定攻击方向
         // 垂直分量：通常为负值，实现向下冲击效果
-        player_.SetVelocity(player_.jumpAttackVelocity.x * (player_.faceRight_ ? 1 : -1),
-                           player_.jumpAttackVelocity.y);
+        player_.SetVelocity(
+            player_.jumpAttackVelocity.x * (player_.faceRight_ ? 1 : -1),
+            player_.jumpAttackVelocity.y
+        );
     }
 
     /// <summary>
@@ -65,6 +66,5 @@
             // 跳跃攻击完成，返回闲置状态
             stateMachine_.ChangeState(player_.idleState);
         }
-
     }
 }

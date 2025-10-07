@@ -4,8 +4,11 @@
 /// 初始化骷髅敌人的所有状态实例，并设置初始状态
 /// 作为Enemy基类的具体实现，展示了如何创建特定类型的敌人
 /// </summary>
-public class Enemy_Skeleton : Enemy
+public class Enemy_Skeleton : Enemy, ICounterable
 {
+    public bool CanBeCountered => canBeStunned;
+
+
     /// <summary>
     /// 骷髅敌人初始化
     /// 重写基类的Awake方法，创建骷髅敌人特有的状态实例
@@ -22,6 +25,7 @@ public class Enemy_Skeleton : Enemy
         attackState = new Enemy_AttackState(this, stateMachine, "isAttack");
         battleState = new Enemy_BattleState(this, stateMachine, "isBattle");
         deathState = new Enemy_DeathState(this, stateMachine, "isDead");
+        stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
     }
 
     /// <summary>
@@ -36,5 +40,14 @@ public class Enemy_Skeleton : Enemy
         // 初始化状态机，设置闲置状态为起始状态
         // 骷髅敌人将从闲置状态开始其AI行为
         stateMachine.Initialize(idleState);
+    }
+
+    public void HandleCounter()
+    {
+        if (CanBeCountered)
+        {
+            stateMachine.ChangeState(stunnedState);
+
+        }
     }
 }

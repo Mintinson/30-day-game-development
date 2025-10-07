@@ -38,6 +38,13 @@ public class Enemy : Entity
     /// 播放死亡动画并处理死亡后的清理逻辑
     /// </summary>
     public Enemy_DeathState deathState { get; protected set; }
+
+    /// <summary>
+    /// 敌人被格挡状态 - 眩晕或硬直状态
+    /// 在攻击的过程中被玩家格挡时触发
+    /// </summary>
+    public Enemy_StunnedState stunnedState { get; protected set; }
+
     #endregion
 
     // 注释掉的未实现状态 - 为后续扩展预留
@@ -108,19 +115,22 @@ public class Enemy : Entity
     /// 玩家层遮罩
     /// 定义哪些层被认为是玩家对象
     /// </summary>
-    [SerializeField] private LayerMask whatIsPlayer_;
+    [SerializeField]
+    private LayerMask whatIsPlayer_;
 
     /// <summary>
     /// 玩家检测点
     /// 用于发射玩家检测射线的起始位置
     /// </summary>
-    [SerializeField] private Transform playerCheck_;
+    [SerializeField]
+    private Transform playerCheck_;
 
     /// <summary>
     /// 玩家检测距离
     /// 敌人能够检测到玩家的最大距离
     /// </summary>
-    [SerializeField] private float playerCheckDistance_ = 5.0f;
+    [SerializeField]
+    private float playerCheckDistance_ = 5.0f;
 
     /// <summary>
     /// 玩家引用
@@ -129,6 +139,14 @@ public class Enemy : Entity
     /// </summary>
     public Transform player { get; private set; }
     #endregion
+
+    #region 被反击参数
+    [Header("被反击参数")]
+    public float stunnedDuration = 1.0f; // 被反击后眩晕持续时间
+    public Vector2 stunnedVelocity; // 被反击时的击退速度向量
+    protected bool canBeStunned = true; // 是否可以被反击眩晕
+    #endregion
+
 
     /// <summary>
     /// 获取玩家引用
@@ -220,12 +238,17 @@ public class Enemy : Entity
     public RaycastHit2D GetDetectedPlayer()
     {
         // 发射射线检测玩家和地面
-        RaycastHit2D result = Physics2D.Raycast(playerCheck_.position,
-                                                faceRight_ ? Vector2.right : Vector2.left,
-                                                playerCheckDistance_,
-                                                whatIsPlayer_ | whatIsGround_);
+        RaycastHit2D result = Physics2D.Raycast(
+            playerCheck_.position,
+            faceRight_ ? Vector2.right : Vector2.left,
+            playerCheckDistance_,
+            whatIsPlayer_ | whatIsGround_
+        );
         // 确保检测到的确实是玩家层的对象（排除墙体等障碍物）
-        if (result.collider == null || result.collider.gameObject.layer != LayerMask.NameToLayer("Player"))
+        if (
+            result.collider == null
+            || result.collider.gameObject.layer != LayerMask.NameToLayer("Player")
+        )
         {
             return default;
         }
@@ -244,11 +267,17 @@ public class Enemy : Entity
         {
             // 玩家检测射线（红色）
             Gizmos.color = Color.red;
-            Gizmos.DrawLine(playerCheck_.position, playerCheck_.position + (faceRight_ ? 1 : -1) * playerCheckDistance_ * Vector3.right);
+            Gizmos.DrawLine(
+                playerCheck_.position,
+                playerCheck_.position + (faceRight_ ? 1 : -1) * playerCheckDistance_ * Vector3.right
+            );
 
             // 最小撤退距离（绿色）
             Gizmos.color = Color.green;
-            Gizmos.DrawLine(playerCheck_.position, playerCheck_.position + (faceRight_ ? 1 : -1) * minRetreatDistance * Vector3.right);
+            Gizmos.DrawLine(
+                playerCheck_.position,
+                playerCheck_.position + (faceRight_ ? 1 : -1) * minRetreatDistance * Vector3.right
+            );
         }
     }
 
@@ -258,7 +287,7 @@ public class Enemy : Entity
     /// </summary>
     private void OnEnable()
     {
-        Player.OnPlayerDeath += HandlePlayerDeath;  // 订阅玩家死亡事件
+        Player.OnPlayerDeath += HandlePlayerDeath; // 订阅玩家死亡事件
     }
 
     /// <summary>
@@ -267,6 +296,12 @@ public class Enemy : Entity
     /// </summary>
     private void OnDisable()
     {
-        Player.OnPlayerDeath -= HandlePlayerDeath;  // 取消订阅玩家死亡事件
+        Player.OnPlayerDeath -= HandlePlayerDeath; // 取消订阅玩家死亡事件
     }
+
+    /// <summary>
+    /// 设置该目标是否可以被反击
+    /// </summary>
+    /// <param name="value"></param>
+    public void SetCounterable(bool value) => canBeStunned = value;
 }
