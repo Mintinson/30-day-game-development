@@ -1,0 +1,4 @@
+heroic demise:用于boss战的音乐
+plains of luminesence:长春花谷的音乐
+peaceful place:或许用于审判之地的音乐
+敌人图像包括漂浮的魂，固定的魂，和强大的魂
