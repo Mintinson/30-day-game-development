@@ -185,6 +185,8 @@ public class Player : Entity
     /// 影响冲刺距离和冲刺感觉
     /// </summary>
     public float dashDuration = 0.2f;
+
+    public float dashCooldownTime = 0.3f;
     #endregion
 
     //#region 反击系统配置

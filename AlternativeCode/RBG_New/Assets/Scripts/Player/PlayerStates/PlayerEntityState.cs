@@ -1,4 +1,6 @@
-﻿public abstract class PlayerEntityState : EntityState
+﻿using UnityEngine;
+
+public abstract class PlayerEntityState : EntityState
 {
     /// <summary>
     /// 玩家实例引用
@@ -6,7 +8,8 @@
     /// 提供状态与玩家对象之间的通信桥梁
     /// </summary>
     protected Player player_;
-
+    private bool isDashOnCooldown_ = false;
+    private float dashCooldownTimer_ = 0f;
     /// <summary>
     /// 玩家状态构造函数
     /// 初始化玩家状态的基本信息和引用
@@ -32,15 +35,27 @@
         base.Update();
 
         //Debug.Log("Updating state: " + animBoolName_);
-
+        if (isDashOnCooldown_)
+        {
+            dashCooldownTimer_ -= Time.deltaTime;
+            if (dashCooldownTimer_ <= 0)
+            {
+                // 冷却结束
+                isDashOnCooldown_ = false;
+            }
+        }
         // 处理冲刺输入
         // 检测到冲刺输入且满足条件时切换到冲刺状态
         if (player_.inputActions.Player.Dash.WasPerformedThisFrame())
         {
             // 冲刺条件：不能在贴墙状态（除非在地面上）
             // 这防止了在墙滑状态下意外触发冲刺
-            if (!player_.isTouchingWall || player_.isGrounded)
+            if ((!player_.isTouchingWall || player_.isGrounded) && !isDashOnCooldown_)
+            {
                 stateMachine_.ChangeState(player_.dashState);
+                isDashOnCooldown_ = true;
+                dashCooldownTimer_ = player_.dashCooldownTime;
+            }
         }
     }
 

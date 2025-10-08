@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Text.RegularExpressions;
+using UnityEngine;
 
 public class Player_WallJumpState : PlayerEntityState
 {
@@ -12,7 +13,8 @@ public class Player_WallJumpState : PlayerEntityState
     public Player_WallJumpState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
     }
-
+    private float turnCooldownTimer = 0.2f;
+    private bool canTurn = false;
     /// <summary>
     /// 进入墙跳状态
     /// 施加墙跳力：水平方向远离墙体，垂直方向向上跳跃
@@ -24,6 +26,8 @@ public class Player_WallJumpState : PlayerEntityState
 
         Debug.Log("Wall Jump Enter with " + player_.faceRight_);
 
+        canTurn = false;
+        turnCooldownTimer = 0.2f;
         // 施加墙跳力：
         // 水平方向：如果面向右侧（贴右墙），则向左推离（负方向）
         // 如果面向左侧（贴左墙），则向右推离（正方向）
@@ -55,7 +59,14 @@ public class Player_WallJumpState : PlayerEntityState
         {
             stateMachine_.ChangeState(player_.fallState);
         }
-
+        
+        turnCooldownTimer -= Time.deltaTime;
+        if (turnCooldownTimer <= 0)
+            canTurn = true;
+        if (player_.rb.velocity.y > 0 && stateMachine_.currentState != player_.jumpAttackState && canTurn)
+        {
+            stateMachine_.ChangeState(player_.fallState);
+        }
         // 重新接触墙体检测：如果再次接触墙体，切换回墙滑状态
         // 支持连续墙跳或墙跳后重新贴墙
         if (player_.isTouchingWall)
