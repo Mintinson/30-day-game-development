@@ -8,8 +8,8 @@ public abstract class PlayerEntityState : EntityState
     /// 提供状态与玩家对象之间的通信桥梁
     /// </summary>
     protected Player player_;
-    private bool isDashOnCooldown_ = false;
-    private float dashCooldownTimer_ = 0f;
+    private bool isDashOnCooldown_ = false;    //冲刺是否处于冷却
+    private float dashCooldownTimer_ = 0f;    //冲刺冷却时间
     /// <summary>
     /// 玩家状态构造函数
     /// 初始化玩家状态的基本信息和引用
@@ -35,6 +35,7 @@ public abstract class PlayerEntityState : EntityState
         base.Update();
 
         //Debug.Log("Updating state: " + animBoolName_);
+        //判断冲刺是否处于冷却中
         if (isDashOnCooldown_)
         {
             dashCooldownTimer_ -= Time.deltaTime;
