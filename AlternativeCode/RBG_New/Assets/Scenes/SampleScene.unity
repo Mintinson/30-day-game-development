@@ -267,6 +267,8 @@ MonoBehaviour:
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 0}
   hitVFXColor_: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  chillVFX_: {r: 0, g: 1, b: 1, a: 1}
+  burnVFX_: {r: 1, g: 0, b: 0, a: 1}
 --- !u!50 &322816525
 Rigidbody2D:
   serializedVersion: 4
@@ -322,7 +324,7 @@ Transform:
   m_GameObject: {fileID: 404179000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.2427754, y: 2.8043509, z: 2.174018}
+  m_LocalPosition: {x: -1.2427754, y: 1.2043513, z: 2.174018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -343,7 +345,7 @@ MonoBehaviour:
   CameraDistance: 10
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0, y: 0.1}
+    ScreenPosition: {x: 0, y: 0}
     DeadZone:
       Enabled: 1
       Size: {x: 0.5, y: 0.4}
@@ -753,7 +755,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.2427754, y: 2.8043509, z: 2.174018}
+  m_LocalPosition: {x: -1.2427754, y: 1.2043513, z: 2.174018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2034,6 +2036,8 @@ MonoBehaviour:
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 4074775958058174144, guid: 86311b0191442f04d93b4906553eddfe, type: 3}
   hitVFXColor_: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  chillVFX_: {r: 0, g: 1, b: 1, a: 1}
+  burnVFX_: {r: 0.99215686, g: 0.5015189, b: 0.1019608, a: 1}
 --- !u!114 &1095962198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2054,6 +2058,8 @@ MonoBehaviour:
   heavyKockbackThreshold_: 0.3
   headvyKnockbackDuration_: 0.5
   onHeavyKnockbackVelocity_: {x: 5, y: 5}
+  canRegenerate: 0
+  regenInterval: 1
 --- !u!114 &1095962199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2071,6 +2077,9 @@ MonoBehaviour:
   whatIsTarget_:
     serializedVersion: 2
     m_Bits: 256
+  defaultChillDuration_: 2
+  defaultChillSlowPercentage_: 0.3
+  defaultBurnedDuration_: 2
   counterAttackWindow: 0.25
 --- !u!114 &1095962200
 MonoBehaviour:
@@ -2084,8 +2093,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17612a4627c9dd343abe3c278cc6d059, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth:
-    baseValue: 5
+  resources:
+    maxHealth:
+      baseValue: 10
+    healthRegeneration:
+      baseValue: 0
   mainStats:
     strength:
       baseValue: 0
@@ -2100,10 +2112,16 @@ MonoBehaviour:
       baseValue: 0
     evasion:
       baseValue: 50
+    magicResist:
+      baseValue: 0
     fireResist:
+      baseValue: 0
+    iceResist:
       baseValue: 0
   attackStats:
     attackPower:
+      baseValue: 1
+    attackSpeedMultiplier:
       baseValue: 1
     criticalChance:
       baseValue: 50
@@ -2111,8 +2129,9 @@ MonoBehaviour:
       baseValue: 50
     armorPenetration:
       baseValue: 0
+    elementType: 0
     fireDamage:
-      baseValue: 0
+      baseValue: 2
 --- !u!1 &1192992330
 GameObject:
   m_ObjectHideFlags: 0
@@ -2735,6 +2754,7 @@ GameObject:
   - component: {fileID: 1431025462}
   - component: {fileID: 1431025461}
   - component: {fileID: 1431025460}
+  - component: {fileID: 1431025463}
   m_Layer: 5
   m_Name: Healthbar_UI (1)
   m_TagString: Untagged
@@ -2825,6 +2845,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &1431025463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431025458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8623b04a02148c74186e210497840d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1642596352
 GameObject:
   m_ObjectHideFlags: 0
@@ -4316,6 +4348,7 @@ GameObject:
   - component: {fileID: 1928252488}
   - component: {fileID: 1928252490}
   - component: {fileID: 1928252491}
+  - component: {fileID: 1928252492}
   m_Layer: 8
   m_Name: Enemy_1
   m_TagString: Untagged
@@ -4422,6 +4455,9 @@ MonoBehaviour:
   whatIsTarget_:
     serializedVersion: 2
     m_Bits: 128
+  defaultChillDuration_: 2
+  defaultChillSlowPercentage_: 0.3
+  defaultBurnedDuration_: 2
 --- !u!114 &1928252488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4442,6 +4478,8 @@ MonoBehaviour:
   heavyKockbackThreshold_: 0.3
   headvyKnockbackDuration_: 0.5
   onHeavyKnockbackVelocity_: {x: 5, y: 5}
+  canRegenerate: 0
+  regenInterval: 1
 --- !u!114 &1928252489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4496,7 +4534,9 @@ MonoBehaviour:
   onDamagedMaterial_: {fileID: 2100000, guid: 1e3c78cc6ff62f34d8abdd04b38f18c9, type: 2}
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 4074775958058174144, guid: 86311b0191442f04d93b4906553eddfe, type: 3}
-  hitVFXColor_: {r: 0.0960997, g: 0.51761955, b: 0.7106918, a: 1}
+  hitVFXColor_: {r: 0.9811321, g: 0.9297828, b: 0.0709623, a: 1}
+  chillVFX_: {r: 0, g: 1, b: 1, a: 1}
+  burnVFX_: {r: 1, g: 0, b: 0, a: 1}
   attackAlert_: {fileID: 795811077}
 --- !u!114 &1928252491
 MonoBehaviour:
@@ -4510,8 +4550,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17612a4627c9dd343abe3c278cc6d059, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth:
-    baseValue: 10
+  resources:
+    maxHealth:
+      baseValue: 10
+    healthRegeneration:
+      baseValue: 0
   mainStats:
     strength:
       baseValue: 0
@@ -4526,19 +4569,38 @@ MonoBehaviour:
       baseValue: 0
     evasion:
       baseValue: 0
+    magicResist:
+      baseValue: 0
     fireResist:
+      baseValue: 0
+    iceResist:
       baseValue: 0
   attackStats:
     attackPower:
       baseValue: 2
+    attackSpeedMultiplier:
+      baseValue: 1
     criticalChance:
       baseValue: 0
     criticalDamage:
       baseValue: 0
     armorPenetration:
       baseValue: 0
+    elementType: 0
     fireDamage:
       baseValue: 0
+--- !u!114 &1928252492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928252480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46a474ebc70985c4992ef2ee3d0eae0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2018379869
 GameObject:
   m_ObjectHideFlags: 0
