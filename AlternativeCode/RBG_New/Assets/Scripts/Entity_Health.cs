@@ -92,6 +92,15 @@ public class Entity_Health : MonoBehaviour, IDamagable
 
     private Slider healthBar_;
 
+    // 暂时还没想好怎么用，先留着吧
+#pragma warning disable CS0414 // unused field
+    [SerializeField]
+    private bool canRegenerate = false;
+
+    [SerializeField]
+    private float regenInterval = 1.0f;
+#pragma warning restore CS0414
+
     /// <summary>
     /// 生命值系统初始化
     /// 获取必要的组件引用并设置初始生命值
@@ -130,7 +139,8 @@ public class Entity_Health : MonoBehaviour, IDamagable
         }
 
         Entity_Stats attackerStatus = damageDealer.GetComponent<Entity_Stats>();
-        float armorPenetration = attackerStatus != null ? attackerStatus.GetArmorPenetration() : 0.0f;
+        float armorPenetration =
+            attackerStatus != null ? attackerStatus.GetArmorPenetration() : 0.0f;
 
         float mitigation = stats_.GetArmorMitigation(armorPenetration); // 获取护甲减伤比例
         float realDamage = damage * (1 - mitigation); // 计算实际伤害
@@ -179,7 +189,7 @@ public class Entity_Health : MonoBehaviour, IDamagable
     /// 减少当前生命值，如果生命值降到0或以下则触发死亡
     /// </summary>
     /// <param name="damage">要扣除的生命值</param>
-    private void ReduceHp(float damage)
+    public void ReduceHp(float damage)
     {
         currentHp_ -= damage;
         UpdateHealthBar();
@@ -187,6 +197,14 @@ public class Entity_Health : MonoBehaviour, IDamagable
         {
             Die();
         }
+    }
+
+    public void IncreaseHp(float amount)
+    {
+        if (isDead_)
+            return;
+        currentHp_ = Mathf.Min(currentHp_ + amount, stats_.GetMaxHealth());
+        UpdateHealthBar();
     }
 
     /// <summary>

@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -50,7 +52,15 @@ public class Entity_VFX : MonoBehaviour
     [SerializeField] private Color hitVFXColor_ = Color.yellow;  // 可以在运行时更换颜色
 
 
+    [SerializeField] private Color chillVFX_ = Color.cyan;
+    [SerializeField] private Color burnVFX_ = Color.red;
+    private Color originalHitVFXColor_;
+
     #endregion
+
+    //[Header("Status VFX")]
+    //[SerializeField] private Color chillVFX_;
+    //private Color originalColor;
 
     /// <summary>
     /// 视觉效果系统初始化
@@ -60,12 +70,29 @@ public class Entity_VFX : MonoBehaviour
     {
         spriteRenderer_ = GetComponentInChildren<SpriteRenderer>();
         originalMaterial_ = spriteRenderer_.material;  // 保存原始材质用于恢复
+        originalHitVFXColor_ = hitVFXColor_;
     }
 
     public void CreateOnHitVFX(Transform target)
     {
         GameObject obj = Instantiate(hitVFX_, target.position, Quaternion.identity);
         obj.GetComponentInChildren<SpriteRenderer>().color = hitVFXColor_;
+    }
+
+    public void UpdateOnHitColor(ElementType element)
+    {
+        if (element == ElementType.Ice)
+        {
+            hitVFXColor_ = chillVFX_;
+        }
+        else if (element == ElementType.Fire)
+        {
+            hitVFXColor_ = burnVFX_;
+        }
+        else if (element == ElementType.None)
+        {
+            hitVFXColor_ = originalHitVFXColor_;
+        }
     }
 
     /// <summary>
@@ -102,4 +129,39 @@ public class Entity_VFX : MonoBehaviour
         // 恢复到原始材质
         spriteRenderer_.material = originalMaterial_;
     }
+
+    public void PlayOnStatusVFX(float duration, ElementType currentEffect_)
+    {
+        if (currentEffect_ == ElementType.Ice)
+        {
+            StartCoroutine(PlayOnStatusVFXCo(duration, chillVFX_));
+        }
+        if (currentEffect_ == ElementType.Fire)
+        {
+            StartCoroutine(PlayOnStatusVFXCo(duration, burnVFX_));
+        }
+    }
+
+    private IEnumerator PlayOnStatusVFXCo(float duration, Color effectColor)
+    {
+        float tickInterval = 0.25f;
+        float timer = 0;
+
+        Color lightColor = effectColor * 1.2f;
+        Color darkColor = effectColor * 0.8f;
+
+        bool toggle = false;
+
+        while (timer < duration)
+        {
+            spriteRenderer_.color = toggle ? lightColor : darkColor;
+            toggle = !toggle;
+            yield return new WaitForSeconds(tickInterval);
+            timer += tickInterval;
+        }
+
+        spriteRenderer_.color = Color.white;  // recover
+    }
+
+
 }

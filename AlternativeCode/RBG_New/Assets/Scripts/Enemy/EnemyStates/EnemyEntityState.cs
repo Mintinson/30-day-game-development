@@ -20,6 +20,7 @@
         enemy_ = enemy;
         animator_ = enemy_.animator;  // 获取敌人的动画控制器
         //animator_ = enemy_.animator;  // 重复的注释行
+        stats_ = enemy_.stats;
     }
 
     /// <summary>

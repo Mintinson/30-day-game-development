@@ -309,4 +309,38 @@ public class Player : Entity
         // 切换到死亡状态
         stateMachine.ChangeState(deathState);
     }
+
+    protected override IEnumerator SetEntitySpeedCo(float duration, float speedMultiplier)
+    {
+        float originalSpeed = moveSpeed;
+        float originalJumpForce = jumpForce;
+        float originalAnimatorSpeed = animator.speed;
+        Vector2 originalWallJump = wallJumpForce;
+        Vector2 originalJumpAttack = jumpAttackVelocity;
+        Vector2[] originalAttackVelocies = attackVelocities;
+
+        moveSpeed *= speedMultiplier;
+        jumpForce *= speedMultiplier;
+        animator.speed = originalSpeed;
+        wallJumpForce *= speedMultiplier;
+        jumpAttackVelocity *= speedMultiplier;
+
+        for (int i = 0; i < attackVelocities.Length; i++)
+        {
+            attackVelocities[i] *= speedMultiplier;
+        }
+        yield return new WaitForSeconds(duration);
+
+        moveSpeed = originalSpeed;
+        jumpForce = originalJumpForce;
+        animator.speed = originalAnimatorSpeed;
+        wallJumpForce *= speedMultiplier;
+        jumpAttackVelocity = originalJumpAttack;
+        for (int i = 0; i < attackVelocities.Length; i++)
+        {
+            attackVelocities[i] = originalAttackVelocies[i];
+        }
+
+
+    }
 }

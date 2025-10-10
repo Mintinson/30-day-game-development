@@ -21,6 +21,8 @@ public abstract class EntityState
     /// </summary>
     protected string animBoolName_;
 
+    protected Entity_Stats stats_;
+
     /// <summary>
     /// 动画控制器引用
     /// 用于控制动画播放和获取动画信息
@@ -111,6 +113,12 @@ public abstract class EntityState
     public virtual void UpdateAnimationParameters()
     {
         // 基类空实现，由子类根据需要重写
+    }
+
+    public void SyncAttackSpeed()
+    {
+        float attackSpeed = stats_.attackStats.attackSpeedMultiplier.GetValue();
+        animator_.SetFloat("attackSpeedMultiplier", attackSpeed);
     }
 }
 
