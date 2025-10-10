@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 /// <summary>
 /// 敌人基类 - 继承自Entity
@@ -304,4 +305,23 @@ public class Enemy : Entity
     /// </summary>
     /// <param name="value"></param>
     public void SetCounterable(bool value) => canBeStunned = value;
+
+
+    protected override IEnumerator SetEntitySpeedCo(float duration, float speedMultiplier)
+    {
+        float originalMoveSpeed = moveSpeed;
+        float originalBattleMoveSpeed = battleMoveSpeed;
+
+        float originalAnimSpeed = animator.speed;
+
+        moveSpeed *= speedMultiplier;
+        battleMoveSpeed *= speedMultiplier;
+        animator.speed *= speedMultiplier;
+
+        yield return new WaitForSeconds(duration);
+
+        moveSpeed = originalMoveSpeed;
+        battleMoveSpeed = originalBattleMoveSpeed;
+        animator.speed = originalAnimSpeed;
+    }
 }

@@ -36,6 +36,13 @@ public class Entity_Coombat : MonoBehaviour
     private LayerMask whatIsTarget_;
     #endregion
 
+    #region 状态效果配置
+    [Header("状态效果配置")]
+    [SerializeField] private float defaultChillDuration_ = 2f;
+    [SerializeField] private float defaultChillSlowPercentage_ = 0.3f;
+    [SerializeField] private float defaultBurnedDuration_ = 2f;
+    #endregion
+
     private void Awake()
     {
         stats_ = GetComponent<Entity_Stats>();
@@ -62,8 +69,33 @@ public class Entity_Coombat : MonoBehaviour
             if (targetHealth.TakeDamage(stats_.GetPhysicalDamage(), this.transform))
             {
                 // TODO: 可以在这里添加攻击反馈效果，如击中音效、粒子效果等 (根据 TakeDamage 的返回值决定)
+                ElementType element = stats_.GetElementType();
+                entityVFX_.UpdateOnHitColor(element);
                 entityVFX_.CreateOnHitVFX(collider.transform);
+
+                if (element != ElementType.None)
+                {
+                    ApplyStatusEffect(collider.transform, element);
+                }
             }
+        }
+    }
+
+    public void ApplyStatusEffect(Transform target, ElementType element)
+    {
+        Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
+
+        if (statusHandler == null)
+        {
+            return;
+        }
+        if ( element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
+        {
+            statusHandler.ApplyChilledEffect(defaultChillDuration_, defaultChillSlowPercentage_);
+        }
+        else if (element == ElementType.Fire && statusHandler.CanBeApplied(ElementType.Fire))
+        {
+            statusHandler.ApplyBurnedEffect(defaultBurnedDuration_, stats_.GetFireDamage());
         }
     }
 
@@ -86,4 +118,6 @@ public class Entity_Coombat : MonoBehaviour
     {
         Gizmos.DrawWireSphere(targetCheck_.position, targetCheckRadius_);
     }
+
+
 }

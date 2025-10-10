@@ -15,9 +15,8 @@ public class Enemy_AttackState : EnemyEntityState
     /// <param name="enemy">敌人对象引用</param>
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">动画布尔参数名，通常为"isAttack"</param>
-    public Enemy_AttackState(Enemy enemy, StateMachine stateMachine, string animBoolName) : base(enemy, stateMachine, animBoolName)
-    {
-    }
+    public Enemy_AttackState(Enemy enemy, StateMachine stateMachine, string animBoolName)
+        : base(enemy, stateMachine, animBoolName) { }
 
     /// <summary>
     /// 进入攻击状态
@@ -26,7 +25,8 @@ public class Enemy_AttackState : EnemyEntityState
     public override void Enter()
     {
         base.Enter();
-        Debug.Log("Attack Enter");
+        SyncAttackSpeed();
+        //Debug.Log("Attack Enter");
     }
 
     /// <summary>

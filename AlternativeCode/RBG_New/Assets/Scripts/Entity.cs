@@ -4,8 +4,16 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-
+    #region 事件系统
+    /// <summary>
+    /// 实体翻转事件
+    /// 当实体改变面向方向时触发此事件
+    /// 用于通知UI、特效、音效等系统实体方向发生了变化
+    /// 确保相关组件能够同步更新以保持正确的显示效果
+    /// </summary>
     public event Action OnFlipped;
+    #endregion
+
     #region 核心组件属性
     /// <summary>
     /// 动画控制器组件
@@ -25,6 +33,13 @@ public class Entity : MonoBehaviour
     /// 处理实体的物理运动、重力和碰撞
     /// </summary>
     public Rigidbody2D rb { get; private set; }
+
+    /// <summary>
+    /// 实体属性统计组件
+    /// 管理实体的所有数值属性，如攻击力、生命值、防御力等
+    /// 与战斗系统、升级系统等紧密配合
+    /// </summary>
+    public Entity_Stats stats { get; private set; }
     #endregion
 
     #region 方向和状态属性
@@ -131,6 +146,15 @@ public class Entity : MonoBehaviour
     private bool isKnockbackActive_ = false;
     #endregion
 
+    #region 速度调节系统
+    /// <summary>
+    /// 速度调节协程引用
+    /// 用于管理临时速度修改效果的执行和停止
+    /// 支持技能、Buff等临时改变实体移动速度的功能
+    /// </summary>
+    private Coroutine speedCo_;
+    #endregion
+
     /// <summary>
     /// 实体初始化
     /// 获取必要的组件引用并创建状态机
@@ -141,6 +165,7 @@ public class Entity : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         rb = GetComponent<Rigidbody2D>();
         stateMachine = new StateMachine();
+        stats = GetComponent<Entity_Stats>();
     }
 
     /// <summary>
@@ -217,12 +242,15 @@ public class Entity : MonoBehaviour
     /// <summary>
     /// 执行实体翻转
     /// 切换面向方向并旋转Transform以实现视觉翻转效果
+    /// 触发OnFlipped事件通知其他组件实体方向已改变
     /// </summary>
     public void Flip()
     {
         faceRight_ = !faceRight_;
         transform.Rotate(0f, 180f, 0f);
 
+        // 触发翻转事件，通知订阅的组件
+        // 例如UI、特效、音效等需要同步更新的系统
         OnFlipped?.Invoke();
     }
 
@@ -341,4 +369,35 @@ public class Entity : MonoBehaviour
     /// 如玩家死亡重生、敌人死亡销毁等
     /// </summary>
     public virtual void Die() { }
+
+    /// <summary>
+    /// 设置临时速度调节效果
+    /// 在指定时间内应用速度倍率修改，常用于技能、Buff等效果
+    /// 如果已有速度调节在进行，会先停止之前的效果
+    /// </summary>
+    /// <param name="duration">效果持续时间</param>
+    /// <param name="speedMultiplier">速度倍率，1.0为正常速度，大于1加速，小于1减速</param>
+    public virtual void SetEntitySpeed(float duration, float speedMultiplier)
+    {
+        if (speedCo_ != null)
+        {
+            StopCoroutine(speedCo_);
+        }
+        speedCo_ = StartCoroutine(SetEntitySpeedCo(duration, speedMultiplier));
+    }
+    
+    /// <summary>
+    /// 执行速度调节效果的协程
+    /// 基类提供空实现，由继承类重写实现具体的速度调节逻辑
+    /// 不同类型的实体可能有不同的速度调节实现方式
+    /// </summary>
+    /// <param name="duration">效果持续时间</param>
+    /// <param name="speedMultiplier">速度倍率</param>
+    /// <returns>协程迭代器</returns>
+    protected virtual IEnumerator SetEntitySpeedCo(float duration, float speedMultiplier)
+    {
+        // 基类空实现，由子类重写具体逻辑
+        yield return null;
+    }
 }
+

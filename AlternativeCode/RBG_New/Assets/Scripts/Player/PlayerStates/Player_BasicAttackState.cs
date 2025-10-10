@@ -68,6 +68,8 @@ public class Player_BasicAttackState : PlayerEntityState
         // 处理连击计数和重置逻辑
         HandleCombo();
 
+        SyncAttackSpeed();
+
         // 设置当前连击段数的动画参数
         animator_.SetInteger("basicAttackIndex", comboIndex_);
 

@@ -23,6 +23,8 @@ public abstract class PlayerEntityState : EntityState
         player_ = player;
 
         animator_ = player_.animator;  // 获取玩家的动画控制器
+
+        stats_ = player_.stats;
     }
 
     /// <summary>
