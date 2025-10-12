@@ -26,6 +26,7 @@ public class ParallelBackground : MonoBehaviour
     /// 用于计算摄像机的移动偏移量
     /// </summary>
     private float lastCameraPositionX_;
+    private float lastCameraPositionY_;
 
     /// <summary>
     /// 摄像机可视宽度
@@ -42,6 +43,7 @@ public class ParallelBackground : MonoBehaviour
     {
         mainCamera_ = Camera.main;
         lastCameraPositionX_ = mainCamera_.transform.position.x;
+        lastCameraPositionY_ = mainCamera_.transform.position.y;
 
         // 计算摄像机可视宽度：正交尺寸 × 宽高比 × 2
         cameraWidth_ = mainCamera_.orthographicSize * mainCamera_.aspect * 2;
@@ -63,6 +65,10 @@ public class ParallelBackground : MonoBehaviour
         float offset = currentCameraPositionX - lastCameraPositionX_;
         lastCameraPositionX_ = currentCameraPositionX;
 
+        float currentCameraPositionY = mainCamera_.transform.position.y;
+        float offsety = currentCameraPositionY - lastCameraPositionY_;
+        lastCameraPositionY_ = currentCameraPositionY;
+
         // 计算摄像机的可视边界
         float cameraLeftEdge = currentCameraPositionX - cameraWidth_ / 2;
         float cameraRightEdge = currentCameraPositionX + cameraWidth_ / 2;
@@ -71,6 +77,7 @@ public class ParallelBackground : MonoBehaviour
         foreach (ParallelLayer layer in parallelLayers_)
         {
             layer.Move(offset);  // 根据倍率移动背景层
+            layer.MoveY(offsety);
             layer.loopBackground(cameraLeftEdge, cameraRightEdge);  // 处理背景循环
         }
     }

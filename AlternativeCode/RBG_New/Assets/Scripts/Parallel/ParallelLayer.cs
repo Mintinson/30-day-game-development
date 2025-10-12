@@ -60,6 +60,11 @@ public class ParallelLayer
         transform_.position += Vector3.right * (xOffset * multiplier_);
     }
 
+    public void MoveY(float yOffset)
+    {
+        // 根据移动倍率计算实际移动距离
+        transform_.position += Vector3.up * (yOffset);
+    }
     /// <summary>
     /// 背景循环处理
     /// 当背景层移出摄像机可视范围时，将其移动到另一端实现无缝循环
