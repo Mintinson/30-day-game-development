@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -16,12 +17,19 @@ public class Stat
     /// 通过SerializeField特性支持在Inspector中编辑
     /// 是所有属性计算的起始基础值
     /// </summary>
-    [SerializeField] private float baseValue;
+    [SerializeField]
+    private float baseValue;
+
+    [SerializeField]
+    private List<StatModifier> modifiers = new();
+
+    private bool isDirty_ = true;
+    private float finalValue_;
 
     /// <summary>
     /// 获取属性的当前有效值
     /// 目前返回基础值，未来可扩展支持装备、技能、Buff等修饰符
-    /// 
+    ///
     /// 扩展建议：
     /// - 可添加modifiers列表支持临时属性修改
     /// - 可添加百分比加成计算
@@ -32,11 +40,60 @@ public class Stat
     {
         // 当前实现：直接返回基础值
         // 未来可扩展为：baseValue + flatModifiers + (baseValue * percentageModifiers)
+        //return baseValue;
+        if (isDirty_)
+        {
+            finalValue_ = GetFinalValue();
+            isDirty_ = false;
+        }
+        return finalValue_;
+    }
+
+    public float SetBaseValue(float value) // 设置基础值
+    {
+        baseValue = value;
+        isDirty_ = true;
         return baseValue;
     }
-    
+
     // TODO: 未来可扩展的功能
-    // public void AddModifier(StatModifier modifier)     // 添加属性修饰符
-    // public void RemoveModifier(StatModifier modifier)  // 移除属性修饰符
+    public void AddModifier(float value, string source) // 添加属性修饰符
+    {
+        StatModifier modifier = new(value, source);
+        modifiers.Add(modifier);
+        isDirty_ = true;
+    }
+
+    public void RemoveModifier(string source) // 移除属性修饰符
+    {
+        modifiers.RemoveAll(m => m.source == source);
+        isDirty_ = true;
+    }
+
     // public void SetBaseValue(float value)              // 设置基础值
+
+    private float GetFinalValue()
+    {
+        float finalValue = baseValue;
+
+        foreach (var mod in modifiers)
+        {
+            finalValue += mod.value;
+        }
+
+        return finalValue;
+    }
+}
+
+[Serializable]
+public class StatModifier
+{
+    public float value;
+    public string source;
+
+    public StatModifier(float value, string source)
+    {
+        this.value = value;
+        this.source = source;
+    }
 }
