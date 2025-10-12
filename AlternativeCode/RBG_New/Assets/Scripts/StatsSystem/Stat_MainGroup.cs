@@ -23,7 +23,7 @@ public class Stats_MainGroup
     /// 每点敏捷提供一定的闪避值加成
     /// 是敏捷型和射手型角色的主要属性
     /// </summary>
-    public Stat agiity;  // 注意：原代码中agility拼写有误，保持一致性
+    public Stat agility;  // 注意：原代码中agility拼写有误，保持一致性
     
     /// <summary>
     /// 智力属性

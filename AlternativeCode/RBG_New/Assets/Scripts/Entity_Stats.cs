@@ -8,32 +8,40 @@
 /// </summary>
 public class Entity_Stats : MonoBehaviour
 {
+    public Stat_SetupSO defaultStatSetup_;
+
     #region 属性组引用
     /// <summary>
     /// 资源属性组
     /// 包含生命值、魔法值、体力值等基础资源属性
     /// </summary>
     public Stat_ResourcesGroup resources;
-    
+
     /// <summary>
     /// 主属性组
     /// 包含力量、智力、敏捷、体质等基础属性
     /// 这些属性会影响其他派生属性的计算
     /// </summary>
     public Stats_MainGroup mainStats;
-    
+
     /// <summary>
     /// 防御属性组
     /// 包含护甲、闪避、抗性等防御相关属性
     /// </summary>
     public Stat_DefendGroup defendStats;
-    
+
     /// <summary>
     /// 攻击属性组
     /// 包含攻击力、暴击率、元素伤害等攻击相关属性
     /// </summary>
     public Stat_AttackGroup attackStats;
+
     #endregion
+
+    private void Awake()
+    {
+        ApplyDefaultSetup();
+    }
 
     #region 伤害计算方法
     /// <summary>
@@ -46,14 +54,14 @@ public class Entity_Stats : MonoBehaviour
     public float GetPhysicalDamage(float scaleFactor = 1.0f)
     {
         float baseDamage = GetBaseDamage();
-        
+
         // 暴击判定：随机数小于暴击率时触发暴击
         if (UnityEngine.Random.Range(0f, 100f) < GetCritcalChance())
         {
             // 暴击伤害 = 基础伤害 × (1 + 暴击倍率)
             return baseDamage * (1 + (GetCritcalRatio()));
         }
-        
+
         // 普通伤害
         return baseDamage * scaleFactor;
     }
@@ -121,7 +129,7 @@ public class Entity_Stats : MonoBehaviour
         // TODO: implement burn resist (for damage ratio)
         return 0.0f;
     }
-    
+
     /// <summary>
     /// 计算魔法效果持续时间减免
     /// 基于魔法抗性计算对魔法效果持续时间的减免比例
@@ -178,7 +186,7 @@ public class Entity_Stats : MonoBehaviour
     /// <returns>闪避值</returns>
     public float GetEvasion()
     {
-        return defendStats.evasion.GetValue() + mainStats.agiity.GetValue() * 0.2f;
+        return defendStats.evasion.GetValue() + mainStats.agility.GetValue() * 0.2f;
     }
 
     /// <summary>
@@ -214,4 +222,69 @@ public class Entity_Stats : MonoBehaviour
         return attackStats.elementType;
     }
     #endregion
+
+    public Stat GetStatByStatType(StatType type)
+    {
+        Stat LogAndReturnNull()
+        {
+            Debug.LogWarning(
+                $"[GetStatByStatType] - No stat found for type: {type}. Returning null."
+            );
+            return null;
+        }
+        return type switch
+        {
+            StatType.MaxHealth => resources.maxHealth,
+            StatType.HealthRegeneration => resources.healthRegeneration,
+            StatType.Strength => mainStats.strength,
+            StatType.Agility => mainStats.agility,
+            StatType.Intelligence => mainStats.intelligence,
+            StatType.Vitality => mainStats.vitality,
+            StatType.AttackSpeed => attackStats.attackSpeedMultiplier,
+            StatType.Damage => attackStats.attackPower,
+            StatType.CriticalChance => attackStats.criticalChance,
+            StatType.CriticalPower => attackStats.criticalDamage,
+            StatType.ArmorPenetration => attackStats.armorPenetration,
+            StatType.FireDamage => attackStats.fireDamage,
+            StatType.IceDamage => attackStats.iceDamage,
+            StatType.Armor => defendStats.armor,
+            StatType.Evasion => defendStats.evasion,
+            StatType.IceResistance => defendStats.iceResist,
+            StatType.FireResistance => defendStats.fireResist,
+            _ => LogAndReturnNull(),
+        };
+    }
+
+    private void ApplyDefaultSetup()
+    {
+        if (defaultStatSetup_ != null)
+        {
+            mainStats.agility.SetBaseValue(defaultStatSetup_.agility);
+            mainStats.intelligence.SetBaseValue(defaultStatSetup_.intelligence);
+            mainStats.strength.SetBaseValue(defaultStatSetup_.strength);
+            mainStats.vitality.SetBaseValue(defaultStatSetup_.vitality);
+
+            resources.maxHealth.SetBaseValue(defaultStatSetup_.maxHealth);
+            resources.healthRegeneration.SetBaseValue(defaultStatSetup_.healthReg);
+
+            attackStats.attackPower.SetBaseValue(defaultStatSetup_.attackPower);
+            attackStats.attackSpeedMultiplier.SetBaseValue(defaultStatSetup_.attackSpeedMultiplier);
+            attackStats.criticalChance.SetBaseValue(defaultStatSetup_.criticalChance);
+            attackStats.criticalDamage.SetBaseValue(defaultStatSetup_.criticalDamage);
+            attackStats.armorPenetration.SetBaseValue(defaultStatSetup_.armorPenetration);
+            attackStats.elementType = defaultStatSetup_.elementType;
+            attackStats.fireDamage.SetBaseValue(defaultStatSetup_.fireDamage);
+            attackStats.iceDamage.SetBaseValue(defaultStatSetup_.iceDamage);
+
+            defendStats.armor.SetBaseValue(defaultStatSetup_.armor);
+            defendStats.magicResist.SetBaseValue(defaultStatSetup_.magicResist);
+            defendStats.evasion.SetBaseValue(defaultStatSetup_.evasion);
+            defendStats.fireResist.SetBaseValue(defaultStatSetup_.fireResist);
+            defendStats.iceResist.SetBaseValue(defaultStatSetup_.iceResist);
+        }
+        else
+        {
+            Debug.LogWarning("[Entity_Stats] - No default Stat Setup assigned.");
+        }
+    }
 }

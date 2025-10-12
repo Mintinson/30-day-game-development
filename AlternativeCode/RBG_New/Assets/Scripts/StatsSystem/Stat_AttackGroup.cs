@@ -68,8 +68,8 @@ public class Stat_AttackGroup
     
     // TODO: 未来可扩展的元素伤害类型
     // 冰霜伤害属性 - 可能触发冰冻、减速等效果
-    //public Stat iceDamage;
-    
+    public Stat iceDamage;
+
     // 闪电伤害属性 - 可能触发麻痹、链式攻击等效果
     //public Stat lightningDamage;
     #endregion
