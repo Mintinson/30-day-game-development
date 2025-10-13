@@ -21,11 +21,17 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -746296270, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
+      value: {fileID: 2109174107, guid: f21559323448c9e4f95783fdb7309197, type: 3}
     - time: 0.1
-      value: {fileID: 1090765631, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
+      value: {fileID: 344963284, guid: f21559323448c9e4f95783fdb7309197, type: 3}
     - time: 0.2
-      value: {fileID: -1652750505, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
+      value: {fileID: -1466813540, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - time: 0.3
+      value: {fileID: 390028792, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - time: 0.4
+      value: {fileID: 379807105, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - time: 0.5
+      value: {fileID: -1524138218, guid: f21559323448c9e4f95783fdb7309197, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -48,15 +54,18 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -746296270, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
-    - {fileID: 1090765631, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
-    - {fileID: -1652750505, guid: fe51089574b086a47a2f7e93ee657a54, type: 3}
+    - {fileID: 2109174107, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - {fileID: 344963284, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - {fileID: -1466813540, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - {fileID: 390028792, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - {fileID: 379807105, guid: f21559323448c9e4f95783fdb7309197, type: 3}
+    - {fileID: -1524138218, guid: f21559323448c9e4f95783fdb7309197, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.3
+    m_StopTime: 0.6
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
