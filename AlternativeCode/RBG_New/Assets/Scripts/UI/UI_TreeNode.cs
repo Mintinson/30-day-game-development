@@ -8,24 +8,29 @@ public class UI_TreeNode
         IPointerExitHandler,
         IPointerDownHandler
 {
-
     private UI ui;
+    private UI_SkillTree skillTree_;
     private RectTransform rect_;
 
-    [SerializeField]
-    private Skill_DataSO skillData_;
+    [Header("Unlock details")]
+    public UI_TreeNode[] neededNodes; // Nodes that need to be unlocked first
+    public UI_TreeNode[] conflictNodes; // Nodes that cannot be unlocked if this node is unlocked
+    public bool isUnlocked; // Whether the skill is learned
+    public bool isConflict; // whether it conflicts with other skills
+
+    [Header("Skill details")]
+    public Skill_DataSO skillData;
 
     [SerializeField]
     private string skillName_;
 
     [SerializeField]
+    private int skillCost_;
+
+    [SerializeField]
     private Image skillIcon_;
 
     private readonly string skillLockedColor_ = "#6A6A6A";
-
-    public bool isUnlocked; // Whether the skill is learned
-    public bool isConflict; // whether it conflicts with other skills
-
 
     private Color lastColor_;
 
@@ -35,16 +40,18 @@ public class UI_TreeNode
         isConflict = false;
         ui = GetComponentInParent<UI>();
         rect_ = GetComponent<RectTransform>();
+        skillTree_ = GetComponentInParent<UI_SkillTree>();
         UpdateIconColor(HexToColor(skillLockedColor_));
     }
 
     private void OnValidate()
     {
-        if (skillData_ != null)
+        if (skillData != null)
         {
-            skillName_ = skillData_.skillName;
+            skillName_ = skillData.skillName;
+            skillCost_ = skillData.skillPointCost;
             if (skillIcon_ != null)
-                skillIcon_.sprite = skillData_.skillIcon;
+                skillIcon_.sprite = skillData.skillIcon;
             gameObject.name = "UI_TreeNode_" + skillName_;
         }
     }
@@ -53,13 +60,39 @@ public class UI_TreeNode
     {
         isUnlocked = true;
         UpdateIconColor(Color.white);
+        skillTree_.SpendSkillPoints(skillCost_);
+        LockConflictNodes();
     }
 
     private bool CanBeUnlocked()
     {
         if (isConflict || isUnlocked)
             return false;
+        if (!skillTree_.EnoughSkillPoints(skillCost_))
+        {
+            return false;
+        }
+        foreach (var node in neededNodes)
+        {
+            if (!node.isUnlocked)
+                return false;
+        }
+        foreach (var node in conflictNodes)
+        {
+            if (node.isUnlocked)
+                return false;
+        }
+
         return true;
+    }
+
+    private void LockConflictNodes()
+    {
+        foreach (var node in conflictNodes)
+        {
+            node.isConflict = true;
+            //node.UpdateIconColor(HexToColor(skillLockedColor_));
+        }
     }
 
     private void UpdateIconColor(Color color)
@@ -74,11 +107,10 @@ public class UI_TreeNode
     {
         //throw new System.NotImplementedException();
         //Debug.Log("Pointer Entered on " + gameObject.name);
-        ui.skillToolTip.ShowToolTip(true, rect_, skillData_);
+        ui.skillToolTip.ShowToolTip(true, rect_, this);
         if (!isUnlocked)
         {
             UpdateIconColor(Color.white * 0.8f);
-
         }
     }
 
@@ -86,7 +118,7 @@ public class UI_TreeNode
     {
         //Debug.Log("Pointer Exited from " + gameObject.name);
         //UpdateIconColor(isUnlocked ? Color.white : skillLockedColor_);
-        ui.skillToolTip.ShowToolTip(false, rect_, skillData_);
+        ui.skillToolTip.ShowToolTip(false, rect_, this);
 
         if (!isUnlocked)
             UpdateIconColor(lastColor_);

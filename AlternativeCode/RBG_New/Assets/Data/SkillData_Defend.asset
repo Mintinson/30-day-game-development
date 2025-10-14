@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4195f0c745fb8f47a71631121262d1d, type: 3}
+  m_Name: SkillData_Defend
+  m_EditorClassIdentifier: 
+  skillName: Improve Armor
+  skillDescription: Improving your armor
+  skillIcon: {fileID: 21300000, guid: 0572f43928b96dd47897be60104d5a5e, type: 3}
+  skillPointCost: 1
+  skillType: 0
+  targetType: 0
+  cooldownTime: 0
+  manaCost: 0

@@ -30,7 +30,7 @@ public class UI_TreeConnectionDetails
 public class UI_TreeConnectionHandler : MonoBehaviour
 {
     // 对自身 RectTransform 组件的缓存引用，用于位置操作。
-    private RectTransform rect_;
+    private RectTransform rect_ => GetComponent<RectTransform>();
 
     // 连接信息的数组。存储了所有从当前节点出发的连接的详细设置（子节点、方向、长度）。
     // 这个数组的内容需要在 Unity Inspector 中进行配置。
@@ -70,9 +70,14 @@ public class UI_TreeConnectionHandler : MonoBehaviour
         // Application.isPlaying 检查可以防止在运行时重复执行不必要的更新
         if (isDirty_)
         {
-            // 首次使用时初始化 rect_
-            if (rect_ == null)
-                rect_ = GetComponent<RectTransform>();
+            //// 首次使用时初始化 rect_
+            //if (rect_ == null)
+            //    rect_ = GetComponent<RectTransform>();
+            if (connectionDetails_.Length == 0 || connections_.Length == 0)
+            {
+                isDirty_ = false;
+                return;
+            }
 
             // 安全检查
             if (connectionDetails_.Length != connections_.Length)
@@ -108,7 +113,7 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             // 2. 从连接线对象获取其末端的精确位置坐标（这个坐标是相对于父节点的局部坐标）。
             Vector2 targetConnection = conn.GetConnectionPoint(rect_);
             // 3. 指示对应的子节点移动到刚刚获取到的目标位置。
-            detail.childNode.SetPosition(targetConnection);
+            detail?.childNode.SetPosition(targetConnection);
         }
     }
 
