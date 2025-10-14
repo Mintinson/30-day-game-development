@@ -10,7 +10,7 @@ public class UI_ToolTip : MonoBehaviour
     [SerializeField]
     private Vector2 offset_;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         rect_ = GetComponent<RectTransform>();
     }
