@@ -11,6 +11,7 @@ using UnityEngine;
 public class Player : Entity
 {
     #region 静态事件
+    public static Player instance;
     /// <summary>
     /// 玩家死亡事件
     /// 当玩家死亡时触发，供其他系统（如UI、游戏管理器等）订阅和响应
@@ -202,7 +203,7 @@ public class Player : Entity
     protected override void Awake()
     {
         base.Awake();
-
+        instance = this;
         // 初始化输入系统
         inputActions = new PlayerInputSet();
 
@@ -263,6 +264,10 @@ public class Player : Entity
         inputActions.Disable();
     }
 
+    public void EnableInput()
+    {
+        inputActions.Enable();
+    }
     /// <summary>
     /// 延迟进入攻击状态
     /// 使用协程在下一帧进入攻击状态，避免输入处理时序问题
@@ -308,6 +313,21 @@ public class Player : Entity
 
         // 切换到死亡状态
         stateMachine.ChangeState(deathState);
+
+        // 从 SaveManager 获取存档数据中的重生点
+        GameData gameData = SaveManager.instance.GetGameData();
+        if (gameData != null && gameData.savedCheckpoint != Vector3.zero)
+        {
+            // 传送玩家到存档点
+            Player.instance.TeleportPlayer(gameData.savedCheckpoint);
+
+            // 可选：复活后重新启用控制与物理
+            rb.simulated = true;
+            EnableInput();
+            stateMachine.ChangeState(idleState);
+            // 可选：切换回 Idle 状态（根据你的状态机逻辑）
+            // stateMachine.ChangeState(idleState);
+        }
     }
 
     protected override IEnumerator SetEntitySpeedCo(float duration, float speedMultiplier)
@@ -343,4 +363,6 @@ public class Player : Entity
 
 
     }
+
+    public void TeleportPlayer(Vector3 position) => transform.position = position;
 }
