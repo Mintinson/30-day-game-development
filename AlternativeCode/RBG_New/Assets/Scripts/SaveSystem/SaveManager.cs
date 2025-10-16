@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,7 +22,7 @@ public class SaveManager : MonoBehaviour
     private IEnumerator Start()
     {
         Debug.Log(Application.persistentDataPath);
-        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName,encryptData);
+        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, encryptData);
         allSaveables = FindISaveables();
 
         yield return new WaitForSeconds(.01f);
@@ -46,7 +46,7 @@ public class SaveManager : MonoBehaviour
 
     public void SaveGame()
     {
-        foreach(var saveable in allSaveables)
+        foreach (var saveable in allSaveables)
             saveable.SaveData(ref gameData);
 
         dataHandler.SaveData(gameData);
@@ -68,7 +68,7 @@ public class SaveManager : MonoBehaviour
 
     private List<ISaveable> FindISaveables()
     {
-        return 
+        return
             FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None)
             .OfType<ISaveable>()
             .ToList();

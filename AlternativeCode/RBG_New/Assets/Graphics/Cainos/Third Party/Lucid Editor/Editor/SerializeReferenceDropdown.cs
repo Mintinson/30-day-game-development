@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -13,7 +13,8 @@ namespace Cainos.LucidEditor
         public SerializeReferenceDropdownItem(Type type, string name) : base(name)
         {
             this.type = type;
-            if (type != null) icon = (Texture2D)EditorIcons.CsScriptIcon.image;
+            if (type != null)
+                icon = (Texture2D)EditorIcons.CsScriptIcon.image;
         }
     }
 
@@ -69,7 +70,8 @@ namespace Cainos.LucidEditor
             foreach (Type type in typeArray)
             {
                 string[] splittedTypePath = GetSplittedTypePath(type);
-                if (splittedTypePath.Length == 0) continue;
+                if (splittedTypePath.Length == 0)
+                    continue;
 
                 AdvancedDropdownItem parent = root;
 
@@ -106,7 +108,8 @@ namespace Cainos.LucidEditor
         {
             foreach (AdvancedDropdownItem item in parent.children)
             {
-                if (item.name == name) return item;
+                if (item.name == name)
+                    return item;
             }
             return null;
         }

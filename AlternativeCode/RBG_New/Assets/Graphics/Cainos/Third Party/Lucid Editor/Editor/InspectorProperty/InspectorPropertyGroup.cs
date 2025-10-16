@@ -1,7 +1,6 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
-using Cainos.LucidEditor;
 
 namespace Cainos.LucidEditor
 {
@@ -27,17 +26,21 @@ namespace Cainos.LucidEditor
         internal void Add(InspectorProperty item)
         {
             item._isInGroup = true;
-            if (!_childProperties.Contains(item)) _childProperties.Add(item);
+            if (!_childProperties.Contains(item))
+                _childProperties.Add(item);
         }
 
         internal override void Draw()
         {
             processor?.BeginPropertyGroup();
 
-            if (isHidden) return;
+            if (isHidden)
+                return;
 
-            if (!isEditable) EditorGUI.BeginDisabledGroup(true);
-            if (indent > 0) LucidEditorGUILayout.BeginLayoutIndent(indent);
+            if (!isEditable)
+                EditorGUI.BeginDisabledGroup(true);
+            if (indent > 0)
+                LucidEditorGUILayout.BeginLayoutIndent(indent);
             {
                 if (isExpanded)
                 {
@@ -47,8 +50,10 @@ namespace Cainos.LucidEditor
                     }
                 }
             }
-            if (indent > 0) LucidEditorGUILayout.EndLayoutIndent();
-            if (!isEditable) EditorGUI.EndDisabledGroup();
+            if (indent > 0)
+                LucidEditorGUILayout.EndLayoutIndent();
+            if (!isEditable)
+                EditorGUI.EndDisabledGroup();
 
             processor?.EndPropertyGroup();
         }

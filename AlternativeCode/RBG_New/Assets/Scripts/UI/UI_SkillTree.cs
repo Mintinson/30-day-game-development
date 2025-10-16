@@ -1,10 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class UI_SkillTree : MonoBehaviour
 {
-    public int skillPoints;
+    [SerializeField]
+    private int skillPoints;
+
+    [SerializeField]
+    private UI_TreeConnectionHandler[] parentNodes;
+
+    private void Start()
+    {
+        UpdateAllConnections();
+    }
 
     public bool EnoughSkillPoints(int cost)
     {
@@ -14,5 +21,28 @@ public class UI_SkillTree : MonoBehaviour
     public void SpendSkillPoints(int cost)
     {
         skillPoints -= cost;
+    }
+    [ContextMenu("Reset Skill Tree")]
+    public void RefundAllSkills()
+    {
+        UI_TreeNode[] skillNode = GetComponentsInChildren<UI_TreeNode>();
+        foreach (var node in skillNode)
+        {
+            node.Refund();
+        }
+    }
+
+    public void AddSkillPoints(int amount)
+    {
+        skillPoints += amount;
+    }
+
+    [ContextMenu("Update All Connections")]
+    public void UpdateAllConnections()
+    {
+        foreach (var node in parentNodes)
+        {
+            node.UpdateAllConnections();
+        }
     }
 }

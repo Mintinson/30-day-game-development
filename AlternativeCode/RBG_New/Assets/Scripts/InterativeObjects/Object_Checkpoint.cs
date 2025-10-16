@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Object_Checkpoint : MonoBehaviour, ISaveable
 {
@@ -32,12 +32,12 @@ public class Object_Checkpoint : MonoBehaviour, ISaveable
         bool active = data.savedCheckpoint == transform.position;
         ActivateCheckpoint(active);
 
-        if(active)
+        if (active)
             Player.instance.TeleportPlayer(transform.position);
     }
 
     public void SaveData(ref GameData data)
     {
-        
+
     }
 }

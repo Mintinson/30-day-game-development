@@ -1,8 +1,4 @@
-
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
-using Cainos.LucidEditor;
+﻿using UnityEditor;
 
 namespace Cainos.PixelArtPlatformer_VillageProps
 {

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
 
 namespace Cainos.LucidEditor
@@ -19,7 +19,8 @@ namespace Cainos.LucidEditor
         {
             T defaultValue = default(T);
             string data = EditorPrefs.GetString(key);
-            if (string.IsNullOrEmpty(data)) return defaultValue;
+            if (string.IsNullOrEmpty(data))
+                return defaultValue;
 
             switch (defaultValue)
             {
@@ -72,7 +73,8 @@ namespace Cainos.LucidEditor
         {
             T defaultValue = default(T);
             string data = EditorUserSettings.GetConfigValue(key);
-            if (string.IsNullOrEmpty(data)) return defaultValue;
+            if (string.IsNullOrEmpty(data))
+                return defaultValue;
 
             switch (defaultValue)
             {

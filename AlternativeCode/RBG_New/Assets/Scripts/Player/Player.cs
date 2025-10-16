@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// 玩家控制器类 - 继承自Entity基类
@@ -10,6 +11,9 @@ using UnityEngine;
 /// </summary>
 public class Player : Entity
 {
+    private UI ui_;
+    public Entity_Health health;
+
     #region 静态事件
     public static Player instance;
     /// <summary>
@@ -203,6 +207,9 @@ public class Player : Entity
     protected override void Awake()
     {
         base.Awake();
+        ui_ = FindAnyObjectByType<UI>();
+        health = GetComponent<Entity_Health>();
+
         instance = this;
         // 初始化输入系统
         inputActions = new PlayerInputSet();
@@ -243,6 +250,8 @@ public class Player : Entity
         // 注册移动输入事件
         inputActions.Player.Movement.performed += ctx => movementInput = ctx.ReadValue<Vector2>();
         inputActions.Player.Movement.canceled += ctx => movementInput = Vector2.zero;
+
+        inputActions.Player.ToggleSkillTreeUI.performed += ctx => ui_.ToggleSkillTreeUI();
     }
 
     /// <summary>

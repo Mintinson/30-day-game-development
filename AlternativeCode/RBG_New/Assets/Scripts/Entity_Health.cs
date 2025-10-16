@@ -10,6 +10,8 @@ using UnityEngine.UI;
 /// </summary>
 public class Entity_Health : MonoBehaviour, IDamagable
 {
+    public event Action OnHealthUpdate;
+
     #region 组件引用
     /// <summary>
     /// 实体视觉效果管理器引用
@@ -113,7 +115,10 @@ public class Entity_Health : MonoBehaviour, IDamagable
         //healthBar_ = GetComponentInChildren<Slider>();
         stats_ = GetComponent<Entity_Stats>();
         currentHp_ = (int)stats_.GetMaxHealth(); // 初始化为满血状态
-        UpdateHealthBar();
+
+        OnHealthUpdate += UpdateHealthBar;
+
+        OnHealthUpdate?.Invoke();
     }
 
     /// <summary>
@@ -184,6 +189,15 @@ public class Entity_Health : MonoBehaviour, IDamagable
         return roll < dodgeChance;
     }
 
+    public float GetCurrentHp()
+    {
+        return currentHp_;
+    }
+    public float GetHpPercentage()
+    {
+        return currentHp_ / stats_.GetMaxHealth();
+    }
+
     /// <summary>
     /// 扣除生命值
     /// 减少当前生命值，如果生命值降到0或以下则触发死亡
@@ -192,7 +206,8 @@ public class Entity_Health : MonoBehaviour, IDamagable
     public void ReduceHp(float damage)
     {
         currentHp_ -= damage;
-        UpdateHealthBar();
+        OnHealthUpdate?.Invoke();
+        //UpdateHealthBar();
         if (currentHp_ <= 0)
         {
             Die();
@@ -204,7 +219,9 @@ public class Entity_Health : MonoBehaviour, IDamagable
         if (isDead_)
             return;
         currentHp_ = Mathf.Min(currentHp_ + amount, stats_.GetMaxHealth());
-        UpdateHealthBar();
+        //currentHp_ 
+        OnHealthUpdate?.Invoke();
+        //UpdateHealthBar();
     }
 
     /// <summary>

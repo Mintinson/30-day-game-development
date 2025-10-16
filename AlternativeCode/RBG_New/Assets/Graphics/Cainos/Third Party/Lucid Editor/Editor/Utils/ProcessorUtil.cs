@@ -1,8 +1,7 @@
-using System;
-using System.Reflection;
+﻿using System;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
-using Cainos.LucidEditor;
 
 namespace Cainos.LucidEditor
 {
@@ -41,7 +40,8 @@ namespace Cainos.LucidEditor
 
         public static PropertyGroupProcessor CreateGroupProcessor(InspectorPropertyGroup group, SerializedObject serializedObject, PropertyGroupAttribute attribute)
         {
-            if (attribute == null) return null;
+            if (attribute == null)
+                return null;
 
             if (cacheGroupProcessorTypes == null)
             {

@@ -1,7 +1,6 @@
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
 using UnityEditor;
-using Cainos.LucidEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -19,7 +18,8 @@ namespace Cainos.LucidEditor
             foreach (InspectorProperty property in group.childProperties)
             {
                 TabGroupAttribute att = property.GetAttribute<TabGroupAttribute>();
-                if (!tabList.Contains(att.tabName)) tabList.Add(att.tabName);
+                if (!tabList.Contains(att.tabName))
+                    tabList.Add(att.tabName);
             }
             tabArray = tabList.ToArray();
         }

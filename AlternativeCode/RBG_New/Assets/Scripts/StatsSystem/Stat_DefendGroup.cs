@@ -17,7 +17,7 @@ public class Stat_DefendGroup
     /// 护甲值越高，受到的物理伤害越少
     /// </summary>
     public Stat armor;
-    
+
     /// <summary>
     /// 闪避属性
     /// 决定实体完全避免攻击的概率
@@ -26,7 +26,7 @@ public class Stat_DefendGroup
     /// </summary>
     public Stat evasion;
     #endregion
-    
+
     #region 魔法抗性属性
     /// <summary>
     /// 魔法抗性属性
@@ -36,7 +36,7 @@ public class Stat_DefendGroup
     /// </summary>
     public Stat magicResist;   // for magic effect duration reduction
     #endregion
-    
+
     #region 元素抗性属性
     /// <summary>
     /// 火焰抗性属性
@@ -45,7 +45,7 @@ public class Stat_DefendGroup
     /// 对抗火系攻击的专门防御属性
     /// </summary>
     public Stat fireResist;
-    
+
     /// <summary>
     /// 冰霜抗性属性
     /// 决定对冰霜伤害和冰霜状态效果的抗性
@@ -53,7 +53,7 @@ public class Stat_DefendGroup
     /// 对抗冰系攻击的专门防御属性
     /// </summary>
     public Stat iceResist;
-    
+
     // TODO: 未来可扩展的元素抗性类型
     // 闪电抗性属性 - 对抗雷电伤害和麻痹效果
     //public Stat lightningResist;

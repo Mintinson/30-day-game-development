@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEditor;
 using Object = UnityEngine.Object;
 
 namespace Cainos.LucidEditor
@@ -209,7 +209,7 @@ namespace Cainos.LucidEditor
                     break;
                 case Type t when t == typeof(Color):
                     ColorField(position, label, (Color)value);
-                    break; 
+                    break;
                 case Type t when t == typeof(Gradient):
                     GradientField(position, label, (Gradient)value);
                     break;
@@ -571,42 +571,48 @@ namespace Cainos.LucidEditor
         public static bool Button(Rect position, string content, Action action)
         {
             bool value = GUI.Button(position, content);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Rect position, string content, GUIStyle style) => GUI.Button(position, content, style);
         public static bool Button(Rect position, string content, GUIStyle style, Action action)
         {
             bool value = GUI.Button(position, content, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Rect position, Texture image) => GUI.Button(position, image);
         public static bool Button(Rect position, Texture image, Action action)
         {
             bool value = GUI.Button(position, image);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Rect position, Texture image, GUIStyle style) => GUI.Button(position, image, style);
         public static bool Button(Rect position, Texture image, GUIStyle style, Action action)
         {
             bool value = GUI.Button(position, image, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Rect position, GUIContent content) => GUI.Button(position, content);
         public static bool Button(Rect position, GUIContent content, Action action)
         {
             bool value = GUI.Button(position, content);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Rect position, GUIContent content, GUIStyle style) => GUI.Button(position, content, style);
         public static bool Button(Rect position, GUIContent content, GUIStyle style, Action action)
         {
             bool value = GUI.Button(position, content, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 
@@ -614,42 +620,48 @@ namespace Cainos.LucidEditor
         public static bool RepeatButton(Rect position, string content, Action action)
         {
             bool value = GUI.RepeatButton(position, content);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Rect position, string content, GUIStyle style) => GUI.RepeatButton(position, content, style);
         public static bool RepeatButton(Rect position, string content, GUIStyle style, Action action)
         {
             bool value = GUI.RepeatButton(position, content, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Rect position, Texture image) => GUI.RepeatButton(position, image);
         public static bool RepeatButton(Rect position, Texture image, Action action)
         {
             bool value = GUI.RepeatButton(position, image);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Rect position, Texture image, GUIStyle style) => GUI.RepeatButton(position, image, style);
         public static bool RepeatButton(Rect position, Texture image, GUIStyle style, Action action)
         {
             bool value = GUI.RepeatButton(position, image, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Rect position, GUIContent content) => GUI.RepeatButton(position, content);
         public static bool RepeatButton(Rect position, GUIContent content, Action action)
         {
             bool value = GUI.RepeatButton(position, content);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Rect position, GUIContent content, GUIStyle style) => GUI.RepeatButton(position, content, style);
         public static bool RepeatButton(Rect position, GUIContent content, GUIStyle style, Action action)
         {
             bool value = GUI.RepeatButton(position, content, style);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 
@@ -663,7 +675,8 @@ namespace Cainos.LucidEditor
         {
             Line(new Rect(position.x, position.y + position.height, position.width, position.height), EditorStyles.linkLabel.normal.textColor);
             bool value = Button(position, text, EditorStyles.linkLabel);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 

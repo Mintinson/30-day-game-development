@@ -11,7 +11,7 @@ public class Player_DashState : PlayerEntityState
     /// 保存进入冲刺前的重力设置，用于退出时恢复
     /// </summary>
     private float oldGravityScale_;
-  
+
     /// <summary>
     /// 冲刺状态构造函数
     /// 初始化冲刺状态的基本参数
@@ -34,7 +34,7 @@ public class Player_DashState : PlayerEntityState
 
         // 设置冲刺持续时间计时器
         startTimer_ = player_.dashDuration;
-        
+
         // 保存原始重力值并暂时禁用重力
         // 这样可以实现水平直线冲刺，不受重力下拉影响
         oldGravityScale_ = player_.rb.gravityScale;

@@ -1,6 +1,6 @@
+﻿using Cainos.Common;
 using System.Collections.Generic;
 using UnityEngine;
-using Cainos.Common;
 
 namespace Cainos.PixelArtPlatformer_VillageProps
 {
@@ -27,7 +27,7 @@ namespace Cainos.PixelArtPlatformer_VillageProps
 
         private void Push()
         {
-            foreach ( Rigidbody2D rb2d in onPlatformRigidbodies)
+            foreach (Rigidbody2D rb2d in onPlatformRigidbodies)
             {
                 rb2d.velocity += pushSpeed * Vector2.up;
             }
@@ -51,7 +51,7 @@ namespace Cainos.PixelArtPlatformer_VillageProps
             platformPrevPos = platform.transform.position;
 
             waitTimer += Time.fixedDeltaTime;
-            if ( waitTimer > waitTime )
+            if (waitTimer > waitTime)
             {
                 //to up
                 if (curState == State.Down)
@@ -85,7 +85,8 @@ namespace Cainos.PixelArtPlatformer_VillageProps
         {
             if (collision.attachedRigidbody && collision.attachedRigidbody.bodyType == RigidbodyType2D.Dynamic)
             {
-                if (onPlatformRigidbodies.Contains(collision.attachedRigidbody)) return;
+                if (onPlatformRigidbodies.Contains(collision.attachedRigidbody))
+                    return;
 
                 onPlatformRigidbodies.Add(collision.attachedRigidbody);
             }
@@ -95,7 +96,8 @@ namespace Cainos.PixelArtPlatformer_VillageProps
         {
             if (collision.attachedRigidbody && collision.attachedRigidbody.bodyType == RigidbodyType2D.Dynamic)
             {
-                if (onPlatformRigidbodies.Contains(collision.attachedRigidbody) == false) return;
+                if (onPlatformRigidbodies.Contains(collision.attachedRigidbody) == false)
+                    return;
                 onPlatformRigidbodies.Remove(collision.attachedRigidbody);
             }
         }

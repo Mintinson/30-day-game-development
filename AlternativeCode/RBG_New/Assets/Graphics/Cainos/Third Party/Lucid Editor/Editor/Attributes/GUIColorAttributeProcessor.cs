@@ -1,7 +1,4 @@
-using UnityEditor;
-using Cainos.LucidEditor;
-
-namespace Cainos.LucidEditor
+﻿namespace Cainos.LucidEditor
 {
     [CustomAttributeProcessor(typeof(GUIColorAttribute))]
     public class GUIColorAttributeProcessor : PropertyProcessor

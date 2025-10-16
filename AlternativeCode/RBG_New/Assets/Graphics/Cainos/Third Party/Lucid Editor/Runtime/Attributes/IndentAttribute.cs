@@ -1,5 +1,4 @@
-using System;
-using UnityEngine;
+﻿using System;
 
 namespace Cainos.LucidEditor
 {
@@ -12,7 +11,7 @@ namespace Cainos.LucidEditor
         {
             this.indent = 1;
         }
-        
+
         public IndentAttribute(int indent)
         {
             this.indent = indent;

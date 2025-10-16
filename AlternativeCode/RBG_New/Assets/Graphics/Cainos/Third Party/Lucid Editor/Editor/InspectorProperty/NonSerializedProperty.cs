@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 using UnityEditor;
 
 namespace Cainos.LucidEditor
@@ -27,30 +26,37 @@ namespace Cainos.LucidEditor
 
         internal override void Draw()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeDrawProperty();
 
-            if (isHidden) return;
+            if (isHidden)
+                return;
 
             LucidEditorGUILayout.BeginLayoutIndent(EditorGUI.indentLevel + indent);
-            if (!isEditable) EditorGUI.BeginDisabledGroup(true);
+            if (!isEditable)
+                EditorGUI.BeginDisabledGroup(true);
             {
                 object value = ReflectionUtil.GetValue(parentObject, name);
                 LucidEditorGUILayout.ReadOnlyField(name, value, value.GetType());
             }
-            if (!isEditable) EditorGUI.EndDisabledGroup();
+            if (!isEditable)
+                EditorGUI.EndDisabledGroup();
             LucidEditorGUILayout.EndLayoutIndent();
 
-            foreach (PropertyProcessor processor in processors) processor.OnAfterDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterDrawProperty();
         }
 
         internal override void OnBeforeInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeInspectorGUI();
         }
 
         internal override void OnAfterInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnAfterInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterInspectorGUI();
         }
     }
 }

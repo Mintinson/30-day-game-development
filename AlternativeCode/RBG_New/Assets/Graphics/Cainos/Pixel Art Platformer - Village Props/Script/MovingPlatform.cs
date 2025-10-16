@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Cainos.PixelArtPlatformer_VillageProps
@@ -10,7 +9,7 @@ namespace Cainos.PixelArtPlatformer_VillageProps
 
     public class MovingPlatform : MonoBehaviour
     {
-        public float velocityInheritPercent = 0.8f;     
+        public float velocityInheritPercent = 0.8f;
 
         private List<Transform> onPlatformObjects;
 
@@ -39,10 +38,12 @@ namespace Cainos.PixelArtPlatformer_VillageProps
         {
             if (collision.attachedRigidbody && collision.attachedRigidbody.bodyType == RigidbodyType2D.Dynamic)
             {
-                if (onPlatformObjects.Contains(collision.transform)) return;
+                if (onPlatformObjects.Contains(collision.transform))
+                    return;
 
                 onPlatformObjects.Add(collision.transform);
-                if (collision.attachedRigidbody) collision.attachedRigidbody.velocity -= velocity * velocityInheritPercent;
+                if (collision.attachedRigidbody)
+                    collision.attachedRigidbody.velocity -= velocity * velocityInheritPercent;
             }
         }
 
@@ -50,10 +51,12 @@ namespace Cainos.PixelArtPlatformer_VillageProps
         {
             if (collision.attachedRigidbody && collision.attachedRigidbody.bodyType == RigidbodyType2D.Dynamic)
             {
-                if (onPlatformObjects.Contains(collision.transform) == false) return;
+                if (onPlatformObjects.Contains(collision.transform) == false)
+                    return;
                 onPlatformObjects.Remove(collision.transform);
 
-                if (collision.attachedRigidbody) collision.attachedRigidbody.velocity += velocity * velocityInheritPercent;
+                if (collision.attachedRigidbody)
+                    collision.attachedRigidbody.velocity += velocity * velocityInheritPercent;
             }
         }
     }

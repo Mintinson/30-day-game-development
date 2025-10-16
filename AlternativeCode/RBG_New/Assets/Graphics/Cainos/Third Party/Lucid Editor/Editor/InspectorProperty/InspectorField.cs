@@ -1,11 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 using System.Linq;
-using UnityEngine;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
-using Cainos.LucidEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -66,19 +65,24 @@ namespace Cainos.LucidEditor
                 }
             }
 
-            foreach (var child in _childProperties) child.Initialize();
+            foreach (var child in _childProperties)
+                child.Initialize();
         }
 
         internal override void OnBeforeInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeInspectorGUI();
-            foreach (var child in _childProperties) child.OnBeforeInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeInspectorGUI();
+            foreach (var child in _childProperties)
+                child.OnBeforeInspectorGUI();
         }
 
         internal override void OnAfterInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnAfterInspectorGUI();
-            foreach (var child in _childProperties) child.OnAfterInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterInspectorGUI();
+            foreach (var child in _childProperties)
+                child.OnAfterInspectorGUI();
         }
 
         internal override void Reset()
@@ -93,13 +97,16 @@ namespace Cainos.LucidEditor
 
         internal override void Draw()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeDrawProperty();
 
-            if (isHidden) return;
+            if (isHidden)
+                return;
 
             using (var changeScope = new EditorGUI.ChangeCheckScope())
             {
-                if (!isEditable) EditorGUI.BeginDisabledGroup(true);
+                if (!isEditable)
+                    EditorGUI.BeginDisabledGroup(true);
                 {
                     LucidEditorUtility.PushIndentLevel(EditorGUI.indentLevel + this.indent);
                     Rect foldoutRect = Rect.zero;
@@ -124,7 +131,8 @@ namespace Cainos.LucidEditor
 
                     if (hasChildren)
                     {
-                        if (!IsManagedReference) foldoutRect = EditorGUILayout.GetControlRect();
+                        if (!IsManagedReference)
+                            foldoutRect = EditorGUILayout.GetControlRect();
 
                         if (_isInGroup)
                         {
@@ -152,7 +160,8 @@ namespace Cainos.LucidEditor
                     }
                     else if (!IsManagedReference)
                     {
-                        if (_isInGroup && serializedProperty.isArray && serializedProperty.propertyType != SerializedPropertyType.String) EditorGUI.indentLevel++;
+                        if (_isInGroup && serializedProperty.isArray && serializedProperty.propertyType != SerializedPropertyType.String)
+                            EditorGUI.indentLevel++;
 
                         GUIContent label;
                         if (hideLabel)
@@ -180,13 +189,16 @@ namespace Cainos.LucidEditor
                     LucidEditorUtility.PopIndentLevel();
 
                 }
-                if (!isEditable) EditorGUI.EndDisabledGroup();
+                if (!isEditable)
+                    EditorGUI.EndDisabledGroup();
 
                 _changed = changeScope.changed;
-                if (_changed) serializedObject.ApplyModifiedProperties();
+                if (_changed)
+                    serializedObject.ApplyModifiedProperties();
             }
 
-            foreach (PropertyProcessor processor in processors) processor.OnAfterDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterDrawProperty();
         }
 
         private void DrawSerializeReferenceField(Rect position, InspectorField property)
