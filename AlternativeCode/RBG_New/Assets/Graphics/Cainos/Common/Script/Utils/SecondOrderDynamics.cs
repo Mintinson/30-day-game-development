@@ -1,4 +1,4 @@
-//https://www.youtube.com/watch?v=KPoeNZZ6H4s
+﻿//https://www.youtube.com/watch?v=KPoeNZZ6H4s
 
 using UnityEngine;
 
@@ -23,7 +23,8 @@ namespace Cainos.Common
             get { return f; }
             set
             {
-                if (value <= 0.01f) value = 0.01f;
+                if (value <= 0.01f)
+                    value = 0.01f;
 
                 f = value;
                 UpdateInnerParams();
@@ -36,7 +37,8 @@ namespace Cainos.Common
             get { return d; }
             set
             {
-                if (value <= 0.01f) value = 0.01f;
+                if (value <= 0.01f)
+                    value = 0.01f;
 
                 d = value;
                 UpdateInnerParams();
@@ -101,7 +103,8 @@ namespace Cainos.Common
 
         public Vector3 Update(Vector3 x, float t)
         {
-            if (t < Mathf.Epsilon) return y;
+            if (t < Mathf.Epsilon)
+                return y;
 
             xd = (x - xp) / t;
             xp = x;
@@ -115,7 +118,7 @@ namespace Cainos.Common
 
         public Vector2 Update(Vector2 x, float t)
         {
-            return Update(new Vector3(x.x,x.y,0.0f), t);
+            return Update(new Vector3(x.x, x.y, 0.0f), t);
         }
 
         public float Update(float x, float t)

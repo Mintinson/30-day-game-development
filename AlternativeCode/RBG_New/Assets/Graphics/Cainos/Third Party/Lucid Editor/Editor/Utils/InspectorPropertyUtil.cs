@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using UnityEngine;
 using UnityEditor;
-using Cainos.LucidEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -45,7 +44,8 @@ namespace Cainos.LucidEditor
 
                 while (iterator.NextVisible(false))
                 {
-                    if (iterator.depth != depth) break;
+                    if (iterator.depth != depth)
+                        break;
                     list.Add(new InspectorField(iterator.Copy(), iterator.GetAttributes<Attribute>(true)));
                 }
 

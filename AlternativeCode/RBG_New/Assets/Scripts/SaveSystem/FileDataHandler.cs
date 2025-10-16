@@ -1,15 +1,14 @@
-using System;
-using System.ComponentModel;
+﻿using System;
 using System.IO;
 using UnityEngine;
 
-public class FileDataHandler 
+public class FileDataHandler
 {
     private string fullPath;
     private bool encrpyData;
     private string codeWord = "unityalexdev.com";
 
-    public FileDataHandler(string dataDirPath, string dataFileName,bool encryptData)
+    public FileDataHandler(string dataDirPath, string dataFileName, bool encryptData)
     {
         fullPath = Path.Combine(dataDirPath, dataFileName);
         this.encrpyData = encryptData;
@@ -25,7 +24,7 @@ public class FileDataHandler
             // 2. Convert GameData to JSON string
             string dataToSave = JsonUtility.ToJson(gameData, true);
 
-            if(encrpyData)
+            if (encrpyData)
                 dataToSave = EncryptDecrypt(dataToSave);
 
             // 3. Open/create a new file
@@ -67,7 +66,7 @@ public class FileDataHandler
                     }
                 }
 
-                if(encrpyData)
+                if (encrpyData)
                     dataToLoad = EncryptDecrypt(dataToLoad);
 
                 // 4. Convert the JSON string back into a GameData object
@@ -85,11 +84,11 @@ public class FileDataHandler
 
     public void Delete()
     {
-        if(File.Exists(fullPath))
+        if (File.Exists(fullPath))
             File.Delete(fullPath);
     }
 
-   
+
     private string EncryptDecrypt(string data)
     {
         string modifedData = "";

@@ -19,8 +19,8 @@ MonoBehaviour:
   criticalChance: 0
   criticalDamage: 1.5
   armorPenetration: 0
-  elementType: 0
-  fireDamage: 20
+  elementType: 2
+  fireDamage: 0
   iceDamage: 0
   armor: 0
   evasion: 0

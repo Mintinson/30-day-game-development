@@ -1,7 +1,6 @@
-using UnityEngine;
-
+﻿using Cainos.Common;
 using Cainos.LucidEditor;
-using Cainos.Common;
+using UnityEngine;
 
 namespace Cainos.PixelArtPlatformer_VillageProps
 {
@@ -22,12 +21,13 @@ namespace Cainos.PixelArtPlatformer_VillageProps
             get { return length; }
             set
             {
-                if (value < 0) value = 0.0f;
+                if (value < 0)
+                    value = 0.0f;
                 this.length = value;
 
                 platform.transform.localPosition = new Vector3(0.0f, -value, 0.0f);
-                chainL.size = new Vector2(0.09375f, value - 8 * 0.03125f );
-                chainR.size = new Vector2(0.09375f, value - 8 * 0.03125f );
+                chainL.size = new Vector2(0.09375f, value - 8 * 0.03125f);
+                chainR.size = new Vector2(0.09375f, value - 8 * 0.03125f);
             }
         }
         private float length;
@@ -50,7 +50,8 @@ namespace Cainos.PixelArtPlatformer_VillageProps
             get { return isWaiting; }
             set
             {
-                if (isWaiting == value) return;
+                if (isWaiting == value)
+                    return;
                 isWaiting = value;
                 waitTimer = 0.0f;
             }
@@ -78,7 +79,8 @@ namespace Cainos.PixelArtPlatformer_VillageProps
             if (IsWaiting)
             {
                 waitTimer += Time.deltaTime;
-                if (waitTimer > waitTime) IsWaiting = false;
+                if (waitTimer > waitTime)
+                    IsWaiting = false;
                 curSpeed = 0.0f;
             }
             else

@@ -1,11 +1,10 @@
-using System;
-using System.Reflection;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Collections.Generic;
-using UnityEngine;
+using System.Reflection;
 using UnityEditor;
-using Cainos.LucidEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -64,32 +63,39 @@ namespace Cainos.LucidEditor
 
         internal override void Draw()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeDrawProperty();
 
-            if (isHidden) return;
+            if (isHidden)
+                return;
 
             LucidEditorGUILayout.BeginLayoutIndent(EditorGUI.indentLevel + indent);
-            if (!isEditable) EditorGUI.BeginDisabledGroup(true);
+            if (!isEditable)
+                EditorGUI.BeginDisabledGroup(true);
             {
                 if (GUILayout.Button(hideLabel ? string.Empty : displayName, GUILayout.Height(size.GetHeight())))
                 {
                     action.Invoke();
                 }
             }
-            if (!isEditable) EditorGUI.EndDisabledGroup();
+            if (!isEditable)
+                EditorGUI.EndDisabledGroup();
             LucidEditorGUILayout.EndLayoutIndent();
 
-            foreach (PropertyProcessor processor in processors) processor.OnAfterDrawProperty();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterDrawProperty();
         }
 
         internal override void OnBeforeInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnBeforeInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnBeforeInspectorGUI();
         }
 
         internal override void OnAfterInspectorGUI()
         {
-            foreach (PropertyProcessor processor in processors) processor.OnAfterInspectorGUI();
+            foreach (PropertyProcessor processor in processors)
+                processor.OnAfterInspectorGUI();
         }
     }
 }

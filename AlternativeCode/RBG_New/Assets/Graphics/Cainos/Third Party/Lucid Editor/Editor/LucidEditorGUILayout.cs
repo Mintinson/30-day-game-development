@@ -1,7 +1,7 @@
-using System;
+﻿using System;
 using System.Linq;
-using UnityEngine;
 using UnityEditor;
+using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace Cainos.LucidEditor
@@ -335,42 +335,48 @@ namespace Cainos.LucidEditor
         public static bool Button(string content, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(content, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(string content, GUIStyle style, params GUILayoutOption[] options) => GUILayout.Button(content, style, options);
         public static bool Button(string content, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(content, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Texture image, params GUILayoutOption[] options) => GUILayout.Button(image, options);
         public static bool Button(Texture image, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(image, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(Texture image, GUIStyle style, params GUILayoutOption[] options) => GUILayout.Button(image, style, options);
         public static bool Button(Texture image, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(image, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(GUIContent content, params GUILayoutOption[] options) => GUILayout.Button(content, options);
         public static bool Button(GUIContent content, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(content, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool Button(GUIContent content, GUIStyle style, params GUILayoutOption[] options) => GUILayout.Button(content, style, options);
         public static bool Button(GUIContent content, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.Button(content, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 
@@ -378,42 +384,48 @@ namespace Cainos.LucidEditor
         public static bool RepeatButton(string content, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(content, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(string content, GUIStyle style, params GUILayoutOption[] options) => GUILayout.RepeatButton(content, style, options);
         public static bool RepeatButton(string content, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(content, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Texture image, params GUILayoutOption[] options) => GUILayout.RepeatButton(image, options);
         public static bool RepeatButton(Texture image, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(image, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(Texture image, GUIStyle style, params GUILayoutOption[] options) => GUILayout.RepeatButton(image, style, options);
         public static bool RepeatButton(Texture image, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(image, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(GUIContent content, params GUILayoutOption[] options) => GUILayout.RepeatButton(content, options);
         public static bool RepeatButton(GUIContent content, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(content, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
         public static bool RepeatButton(GUIContent content, GUIStyle style, params GUILayoutOption[] options) => GUILayout.RepeatButton(content, style, options);
         public static bool RepeatButton(GUIContent content, GUIStyle style, Action action, params GUILayoutOption[] options)
         {
             bool value = GUILayout.RepeatButton(content, style, options);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 
@@ -429,7 +441,8 @@ namespace Cainos.LucidEditor
             Rect position = EditorGUILayout.GetControlRect(options);
             LucidEditorGUI.Line(new Rect(position.x, position.y + position.height, position.width, position.height), EditorStyles.linkLabel.normal.textColor);
             bool value = LucidEditorGUI.Button(position, text, EditorStyles.linkLabel);
-            if (value) action?.Invoke();
+            if (value)
+                action?.Invoke();
             return value;
         }
 
@@ -592,7 +605,7 @@ namespace Cainos.LucidEditor
             Rect position = GUILayoutUtility.GetRect(label, style, options);
             position.height += EditorGUIUtility.singleLineHeight * 0.5f;
             EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight * 0.5f);
-            
+
             LucidEditorGUI.DrawQuoteLine(position, style);
 
             Rect labelPosition = position;
@@ -769,7 +782,8 @@ namespace Cainos.LucidEditor
             LucidEditorGUI.Header(position, content);
             LucidGUIEvent.MouseDownEvent(position, () => expanded = !expanded);
 
-            if (expanded) EditorGUILayout.Space(2);
+            if (expanded)
+                EditorGUILayout.Space(2);
 
             return expanded;
         }

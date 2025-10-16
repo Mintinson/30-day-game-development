@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "SkillData_", menuName = "Entity Setup/Skill Data")]
 public class Skill_DataSO : ScriptableObject

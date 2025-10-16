@@ -385,7 +385,7 @@ public class Entity : MonoBehaviour
         }
         speedCo_ = StartCoroutine(SetEntitySpeedCo(duration, speedMultiplier));
     }
-    
+
     /// <summary>
     /// 执行速度调节效果的协程
     /// 基类提供空实现，由继承类重写实现具体的速度调节逻辑

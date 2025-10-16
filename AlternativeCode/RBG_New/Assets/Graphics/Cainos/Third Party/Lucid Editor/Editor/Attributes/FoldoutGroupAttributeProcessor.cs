@@ -1,6 +1,5 @@
+﻿using UnityEditor;
 using UnityEngine;
-using UnityEditor;
-using Cainos.LucidEditor;
 
 namespace Cainos.LucidEditor
 {

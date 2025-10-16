@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace Cainos.LucidEditor
@@ -87,10 +87,12 @@ namespace Cainos.LucidEditor
 
         private static bool GetGUIEvent(Func<Event, bool> func, bool use)
         {
-            if (func == null) return false;
+            if (func == null)
+                return false;
             var e = Event.current;
             bool result = func.Invoke(e);
-            if (result && use) e.Use();
+            if (result && use)
+                e.Use();
             return result;
         }
 

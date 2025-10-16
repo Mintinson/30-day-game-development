@@ -1,6 +1,4 @@
-using Cainos.LucidEditor;
-
-namespace Cainos.LucidEditor
+﻿namespace Cainos.LucidEditor
 {
     [CustomAttributeProcessor(typeof(OnValueChangedAttribute))]
     public class OnValueChangedAttributeProcessor : PropertyProcessor

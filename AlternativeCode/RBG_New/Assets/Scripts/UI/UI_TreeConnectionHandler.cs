@@ -98,7 +98,7 @@ public class UI_TreeConnectionHandler : MonoBehaviour
     /// <summary>
     /// 更新所有连接线和子节点位置的核心方法。
     /// </summary>
-    private void UpdateConnections()
+    public void UpdateConnections()
     {
         for (int i = 0; i < connections_.Length; i++)
         {
@@ -114,6 +114,17 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             Vector2 targetConnection = conn.GetConnectionPoint(rect_);
             // 3. 指示对应的子节点移动到刚刚获取到的目标位置。
             detail?.childNode.SetPosition(targetConnection);
+
+            detail.childNode.transform.SetAsLastSibling();
+        }
+    }
+
+    public void UpdateAllConnections()
+    {
+        UpdateConnections();
+        foreach (var detail in connectionDetails_)
+        {
+            detail?.childNode?.UpdateAllConnections();
         }
     }
 

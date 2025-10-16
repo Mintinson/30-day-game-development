@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using UnityEditor;
-using Cainos.LucidEditor;
 
 namespace Cainos.LucidEditor
 {
@@ -21,7 +20,7 @@ namespace Cainos.LucidEditor
                 "LucidEditor_PropertyGroupProcessor_" +
                     GlobalObjectId.GetGlobalObjectIdSlow(serializedObject.targetObject) + "_" +
                     attribute.GetType().Name + "_" +
-                    attribute.path + "_" + 
+                    attribute.path + "_" +
                     id
             );
         }

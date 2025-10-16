@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
-using UnityEngine;
 using UnityEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -155,7 +155,8 @@ namespace Cainos.LucidEditor
                         : ReflectionUtil.GetField(fieldInfo.FieldType, splits[i]);
                 }
 
-                if (fieldInfo == null) return null;
+                if (fieldInfo == null)
+                    return null;
 
                 parentType = fieldInfo.FieldType;
             }
@@ -217,7 +218,8 @@ namespace Cainos.LucidEditor
 
         public static object GetParentObject(this SerializedProperty property)
         {
-            if (property == null) return null;
+            if (property == null)
+                return null;
 
             var path = property.propertyPath.Replace(".Array.data[", "[");
             object obj = property.serializedObject.targetObject;
@@ -241,20 +243,24 @@ namespace Cainos.LucidEditor
         private static T GetFieldOrPropertyValue<T>(string fieldName, object obj, bool includeAllBases = false, BindingFlags bindings = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
         {
             FieldInfo field = obj.GetType().GetField(fieldName, bindings);
-            if (field != null) return (T)field.GetValue(obj);
+            if (field != null)
+                return (T)field.GetValue(obj);
 
             PropertyInfo property = obj.GetType().GetProperty(fieldName, bindings);
-            if (property != null) return (T)property.GetValue(obj, null);
+            if (property != null)
+                return (T)property.GetValue(obj, null);
 
             if (includeAllBases)
             {
                 foreach (Type type in TypeUtil.GetBaseClassesAndInterfaces(obj.GetType()))
                 {
                     field = type.GetField(fieldName, bindings);
-                    if (field != null) return (T)field.GetValue(obj);
+                    if (field != null)
+                        return (T)field.GetValue(obj);
 
                     property = type.GetProperty(fieldName, bindings);
-                    if (property != null) return (T)property.GetValue(obj, null);
+                    if (property != null)
+                        return (T)property.GetValue(obj, null);
                 }
             }
 

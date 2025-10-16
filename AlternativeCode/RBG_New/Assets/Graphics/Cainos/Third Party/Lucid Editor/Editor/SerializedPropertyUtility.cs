@@ -1,4 +1,4 @@
-using UnityEditor;
+﻿using UnityEditor;
 
 namespace Cainos.LucidEditor
 {
@@ -26,7 +26,8 @@ namespace Cainos.LucidEditor
             }
             if (fi != null)
                 return fi;
-            else return null;
+            else
+                return null;
         }
     }
 }

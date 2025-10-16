@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "DefaultStatSetup", menuName = "Entity Setup/Stat setup")]
 public class Stat_SetupSO : ScriptableObject

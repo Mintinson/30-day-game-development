@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Player_WallJumpState : PlayerEntityState
 {
@@ -59,7 +58,7 @@ public class Player_WallJumpState : PlayerEntityState
         {
             stateMachine_.ChangeState(player_.fallState);
         }
-        
+
         turnCooldownTimer -= Time.deltaTime;
         if (turnCooldownTimer <= 0)
             canTurn = true;

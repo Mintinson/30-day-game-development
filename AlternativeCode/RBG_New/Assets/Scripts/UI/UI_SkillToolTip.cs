@@ -1,11 +1,11 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
 
 public class UI_SkillToolTip : UI_ToolTip
 {
+    private UI ui_;
     private UI_SkillTree skillTree_;
 
     [SerializeField]
@@ -22,16 +22,20 @@ public class UI_SkillToolTip : UI_ToolTip
     private readonly string infoColor = "#4472C4";
     private readonly string conflictText =
         "This Skill is conflict with other skills, please lock other skills first.";
+    private Coroutine textEffectCo_;
 
     protected override void Awake()
     {
         base.Awake();
-
-        skillTree_ = GetComponentInParent<UI_SkillTree>();
+        ui_ = GetComponentInParent<UI>();
+        skillTree_ = ui_.GetComponentInChildren<UI_SkillTree>(true);
     }
+
 
     public override void ShowToolTip(bool isShow, RectTransform targetRect)
     {
+        if (targetRect == null)
+            return;
         base.ShowToolTip(isShow, targetRect);
     }
 
@@ -44,7 +48,8 @@ public class UI_SkillToolTip : UI_ToolTip
         skillDescription_.text = node.skillData.skillDescription;
         //skillRequirement_.text = "Requirement:\n" + "Skill Point Needed: " + node.skillData.skillPointCost;
         skillRequirement_.text = node.isConflict
-            ? $"<color={infoColor}>- {conflictText}</color>"
+            //? $"<color={infoColor}>- {conflictText}</color>"
+            ? GetColorText(infoColor, conflictText)
             : GetRequirementText(node.skillData.skillPointCost, node.neededNodes);
     }
 
@@ -56,13 +61,44 @@ public class UI_SkillToolTip : UI_ToolTip
 
         string costColor = skillTree_.EnoughSkillPoints(skillCost) ? metColor_ : unmetColor;
 
-        builder.AppendLine($"<color={costColor}>- {skillCost} skill points </color>");
+        //builder.AppendLine($"<color={costColor}>- {skillCost} skill points </color>");
+        builder.AppendLine(GetColorText(costColor, skillCost.ToString()));
 
         foreach (var node in neededNodes)
         {
             string nodeColor = node.isUnlocked ? metColor_ : unmetColor;
-            builder.AppendLine($"<color={nodeColor}>- {node.skillData.name} </color>");
+            //builder.AppendLine($"<color={nodeColor}>- {node.skillData.name} </color>");
+            builder.AppendLine(GetColorText(nodeColor, node.skillData.name));
         }
         return builder.ToString();
+    }
+
+    public void ConflictClickEffect()
+    {
+        if (textEffectCo_ != null)
+            StopCoroutine(textEffectCo_);
+        textEffectCo_ = StartCoroutine(TextBlinkEffectCo(skillRequirement_, 0.15f, 3));
+    }
+
+    private IEnumerator TextBlinkEffectCo(TextMeshProUGUI text, float blinkInterval, int blinkCount)
+    {
+        for (int i = 0; i < blinkCount; i++)
+        {
+            text.text = GetColorText("#ff0000", conflictText);
+            yield return new WaitForSeconds(blinkInterval);
+            text.text = GetColorText(infoColor, conflictText);
+
+            yield return new WaitForSeconds(blinkInterval);
+        }
+    }
+
+    private string GetColorText(Color color, string text)
+    {
+        return $"<color=#{ColorUtility.ToHtmlStringRGB(color)}>{text}</color>";
+    }
+
+    private string GetColorText(string color, string text)
+    {
+        return $"<color={color}>{text}</color>";
     }
 }

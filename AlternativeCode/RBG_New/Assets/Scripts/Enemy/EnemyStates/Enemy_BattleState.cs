@@ -68,7 +68,7 @@ public class Enemy_BattleState : EnemyEntityState
     public override void Update()
     {
         base.Update();
-        Debug.Log("Player position: " + (playerRef_ != null ? playerRef_.position.ToString() : "null"));
+        //Debug.Log("Player position: " + (playerRef_ != null ? playerRef_.position.ToString() : "null"));
 
         // 检测玩家并更新战斗时间
         if (enemy_.GetDetectedPlayer())

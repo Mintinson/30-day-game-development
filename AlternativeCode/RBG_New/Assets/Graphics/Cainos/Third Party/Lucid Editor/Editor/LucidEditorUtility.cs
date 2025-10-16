@@ -1,6 +1,6 @@
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
 using UnityEditor;
+using UnityEngine;
 
 namespace Cainos.LucidEditor
 {
@@ -19,7 +19,7 @@ namespace Cainos.LucidEditor
                 return EditorGUI.indentLevel * singleIndentWidth;
             }
         }
-        
+
         public static void PushIndentLevel(int indentLevel)
         {
             indentStack.Push(EditorGUI.indentLevel);

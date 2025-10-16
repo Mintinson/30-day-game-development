@@ -16,7 +16,7 @@ public class Stats_MainGroup
     /// 是物理输出型角色的主要属性
     /// </summary>
     public Stat strength;
-    
+
     /// <summary>
     /// 敏捷属性
     /// 影响闪避能力和攻击速度的核心属性
@@ -24,7 +24,7 @@ public class Stats_MainGroup
     /// 是敏捷型和射手型角色的主要属性
     /// </summary>
     public Stat agility;  // 注意：原代码中agility拼写有误，保持一致性
-    
+
     /// <summary>
     /// 智力属性
     /// 影响暴击率和魔法能力的核心属性
@@ -32,7 +32,7 @@ public class Stats_MainGroup
     /// 是法师型和技能型角色的主要属性
     /// </summary>
     public Stat intelligence;
-    
+
     /// <summary>
     /// 体质属性
     /// 影响生命值上限的核心属性

@@ -1,7 +1,4 @@
-using System.Linq;
-using UnityEngine;
-using UnityEditor;
-using Cainos.LucidEditor;
+﻿using System.Linq;
 
 namespace Cainos.LucidEditor
 {
@@ -27,12 +24,14 @@ namespace Cainos.LucidEditor
             //}
 
             serializedObject.Update();
-            if (properties == null) InitializeProperties();
+            if (properties == null)
+                InitializeProperties();
             ResetProperties();
 
             OnBeforeInspectorGUI();
 
-            if (!hideMonoScript) LucidEditorGUILayout.ScriptField(target);
+            if (!hideMonoScript)
+                LucidEditorGUILayout.ScriptField(target);
             DrawAllProperties();
 
             OnAfterInspectorGUI();

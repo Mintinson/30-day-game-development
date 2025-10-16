@@ -89,7 +89,7 @@ public class Entity_Coombat : MonoBehaviour
         {
             return;
         }
-        if ( element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
+        if (element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
         {
             statusHandler.ApplyChilledEffect(defaultChillDuration_, defaultChillSlowPercentage_);
         }

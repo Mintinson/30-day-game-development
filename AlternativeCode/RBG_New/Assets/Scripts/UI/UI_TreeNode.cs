@@ -8,8 +8,9 @@ public class UI_TreeNode
         IPointerExitHandler,
         IPointerDownHandler
 {
-    private UI ui;
+    private UI ui_;
     private UI_SkillTree skillTree_;
+    //private UI_TreeConnectionHandler connectionHandler_;
     private RectTransform rect_;
 
     [Header("Unlock details")]
@@ -38,7 +39,7 @@ public class UI_TreeNode
     {
         isUnlocked = false;
         isConflict = false;
-        ui = GetComponentInParent<UI>();
+        ui_ = GetComponentInParent<UI>();
         rect_ = GetComponent<RectTransform>();
         skillTree_ = GetComponentInParent<UI_SkillTree>();
         UpdateIconColor(HexToColor(skillLockedColor_));
@@ -107,7 +108,7 @@ public class UI_TreeNode
     {
         //throw new System.NotImplementedException();
         //Debug.Log("Pointer Entered on " + gameObject.name);
-        ui.skillToolTip.ShowToolTip(true, rect_, this);
+        ui_.skillToolTip.ShowToolTip(true, rect_, this);
         if (!isUnlocked)
         {
             UpdateIconColor(Color.white * 0.8f);
@@ -118,7 +119,7 @@ public class UI_TreeNode
     {
         //Debug.Log("Pointer Exited from " + gameObject.name);
         //UpdateIconColor(isUnlocked ? Color.white : skillLockedColor_);
-        ui.skillToolTip.ShowToolTip(false, rect_, this);
+        ui_.skillToolTip.ShowToolTip(false, rect_, this);
 
         if (!isUnlocked)
             UpdateIconColor(lastColor_);
@@ -135,6 +136,21 @@ public class UI_TreeNode
         {
             Debug.Log("Cannot unlock skill: " + gameObject.name);
         }
+        if (isConflict)
+        {
+            ui_.skillToolTip.ConflictClickEffect();
+        }
+    }
+
+    public void Refund()
+    {
+        isConflict = false;
+        isUnlocked = false;
+
+        UpdateIconColor(HexToColor(skillLockedColor_));
+
+        skillTree_.AddSkillPoints(skillCost_);
+        //connectionHandler_.
     }
 
     private Color HexToColor(string hex)

@@ -16,7 +16,7 @@ public class Stat_AttackGroup
     /// 是伤害计算的核心数值
     /// </summary>
     public Stat attackPower;
-    
+
     /// <summary>
     /// 攻击速度倍率属性
     /// 影响实体的攻击频率和动画播放速度
@@ -24,7 +24,7 @@ public class Stat_AttackGroup
     /// </summary>
     public Stat attackSpeedMultiplier;
     #endregion
-    
+
     #region 暴击系统属性
     /// <summary>
     /// 暴击率属性
@@ -32,7 +32,7 @@ public class Stat_AttackGroup
     /// 通常以百分比形式表示 (0-100)
     /// </summary>
     public Stat criticalChance;
-    
+
     /// <summary>
     /// 暴击伤害属性
     /// 决定暴击时的伤害倍率
@@ -40,7 +40,7 @@ public class Stat_AttackGroup
     /// </summary>
     public Stat criticalDamage;
     #endregion
-    
+
     #region 护甲穿透属性
     /// <summary>
     /// 护甲穿透属性
@@ -49,7 +49,7 @@ public class Stat_AttackGroup
     /// </summary>
     public Stat armorPenetration;
     #endregion
-    
+
     #region 元素攻击系统
     /// <summary>
     /// 元素类型枚举
@@ -65,7 +65,7 @@ public class Stat_AttackGroup
     /// 与物理伤害叠加，可能触发燃烧等状态效果
     /// </summary>
     public Stat fireDamage;
-    
+
     // TODO: 未来可扩展的元素伤害类型
     // 冰霜伤害属性 - 可能触发冰冻、减速等效果
     public Stat iceDamage;

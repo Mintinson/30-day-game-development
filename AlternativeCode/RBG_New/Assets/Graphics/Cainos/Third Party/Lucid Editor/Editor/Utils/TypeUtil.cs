@@ -1,13 +1,12 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using UnityEngine;
 using UnityEditor;
 
 namespace Cainos.LucidEditor
 {
-    internal static class TypeUtil 
+    internal static class TypeUtil
     {
         private static List<Type> cacheCustomDrawerTypes;
         public static bool HasCustomDrawerType(Type type)
@@ -22,13 +21,15 @@ namespace Cainos.LucidEditor
                         var field = customAttribute.GetType().GetField("m_Type", BindingFlags.NonPublic | BindingFlags.Instance);
                         var useForChildren = customAttribute.GetType().GetField("m_UseForChildren", BindingFlags.NonPublic | BindingFlags.Instance);
                         var t = (Type)field.GetValue(customAttribute);
-                        
-                        if (!cacheCustomDrawerTypes.Contains(t)) cacheCustomDrawerTypes.Add(t);
+
+                        if (!cacheCustomDrawerTypes.Contains(t))
+                            cacheCustomDrawerTypes.Add(t);
                         if ((bool)useForChildren.GetValue(customAttribute))
                         {
                             foreach (var d in Assembly.GetAssembly(t).GetTypes().Where(x => x.IsSubclassOf(t)))
                             {
-                                if (!cacheCustomDrawerTypes.Contains(d)) cacheCustomDrawerTypes.Add(d);
+                                if (!cacheCustomDrawerTypes.Contains(d))
+                                    cacheCustomDrawerTypes.Add(d);
                             }
                         }
                     }
@@ -42,7 +43,8 @@ namespace Cainos.LucidEditor
         {
             foreach (Type type in GetAllTypes())
             {
-                if (type.Name == name) return type;
+                if (type.Name == name)
+                    return type;
             }
             return null;
         }
@@ -65,7 +67,8 @@ namespace Cainos.LucidEditor
         {
             List<Type> allTypes = new List<Type>();
 
-            if (includeSelf) allTypes.Add(type);
+            if (includeSelf)
+                allTypes.Add(type);
 
             if (type.BaseType == typeof(object))
             {
