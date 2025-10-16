@@ -10,6 +10,7 @@ public abstract class PlayerEntityState : EntityState
     protected Player player_;
     private bool isDashOnCooldown_ = false;    //冲刺是否处于冷却
     private float dashCooldownTimer_ = 0f;    //冲刺冷却时间
+    private bool hasDashedInAir_ = false; // 是否已经在空中冲刺过
     /// <summary>
     /// 玩家状态构造函数
     /// 初始化玩家状态的基本信息和引用
@@ -47,17 +48,37 @@ public abstract class PlayerEntityState : EntityState
                 isDashOnCooldown_ = false;
             }
         }
+        if (player_.isGrounded || player_.isTouchingWall)
+        {
+            hasDashedInAir_ = false;
+        }
         // 处理冲刺输入
         // 检测到冲刺输入且满足条件时切换到冲刺状态
         if (player_.inputActions.Player.Dash.WasPerformedThisFrame())
         {
-            // 冲刺条件：不能在贴墙状态（除非在地面上）
-            // 这防止了在墙滑状态下意外触发冲刺
-            if ((!player_.isTouchingWall || player_.isGrounded) && !isDashOnCooldown_)
+            if (!isDashOnCooldown_)
             {
-                stateMachine_.ChangeState(player_.dashState);
-                isDashOnCooldown_ = true;
-                dashCooldownTimer_ = player_.dashCooldownTime;
+                if (player_.isGrounded)
+                {
+                    if (!player_.isTouchingWall)
+                    {
+                        stateMachine_.ChangeState(player_.dashState);
+                        isDashOnCooldown_ = true;
+                        dashCooldownTimer_ = player_.dashCooldownTime;
+                        // 地面冲刺，不影响空中状态
+                    }
+                }
+                else // 空中
+                {
+                    if (!player_.isTouchingWall && !hasDashedInAir_)
+                    {
+                        stateMachine_.ChangeState(player_.dashState);
+                        isDashOnCooldown_ = true;
+                        dashCooldownTimer_ = player_.dashCooldownTime;
+                        hasDashedInAir_ = true; // 空中已冲刺
+                    }
+                    // else：已经空中冲刺过，不允许
+                }
             }
         }
     }
