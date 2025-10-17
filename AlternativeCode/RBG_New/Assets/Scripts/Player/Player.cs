@@ -14,6 +14,8 @@ public class Player : Entity
     private UI ui_;
     public Entity_Health health;
 
+    public Player_SkillManager skillManager { get; private set; }
+
     #region 静态事件
     public static Player instance;
     /// <summary>
@@ -209,6 +211,7 @@ public class Player : Entity
         base.Awake();
         ui_ = FindAnyObjectByType<UI>();
         health = GetComponent<Entity_Health>();
+        skillManager = GetComponent<Player_SkillManager>();
 
         instance = this;
         // 初始化输入系统

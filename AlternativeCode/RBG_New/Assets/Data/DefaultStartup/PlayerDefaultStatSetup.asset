@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daf5543c8f0b4e14dbdc848979999a40, type: 3}
   m_Name: PlayerDefaultStatSetup
   m_EditorClassIdentifier: 
-  maxHealth: 10
+  maxHealth: 20
   healthReg: 0
   attackPower: 2
   attackSpeedMultiplier: 1

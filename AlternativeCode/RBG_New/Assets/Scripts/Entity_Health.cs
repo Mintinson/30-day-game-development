@@ -1,4 +1,5 @@
 ﻿using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,18 @@ using UnityEngine.UI;
 public class Entity_Health : MonoBehaviour, IDamagable
 {
     public event Action OnHealthUpdate;
+
+    /// <summary>
+    /// 当最大生命值更新时触发的事件
+    /// </summary>
+    public event Action OnMaxHealthUpdate;
+
+    /// <summary>
+    /// 当实体受到伤害时触发的事件。
+    /// 参数1: 受伤前的生命值
+    /// 参数2: 受伤后的生命值
+    /// </summary>
+    public event Action<float, float> OnTakeDamage;
 
     #region 组件引用
     /// <summary>
@@ -41,6 +54,8 @@ public class Entity_Health : MonoBehaviour, IDamagable
     /// </summary>
     [SerializeField]
     protected float currentHp_;
+
+    private float maxHp_;
 
     /// <summary>
     /// 死亡状态标志
@@ -114,11 +129,45 @@ public class Entity_Health : MonoBehaviour, IDamagable
         healthBar_ = GetComponentInChildren<Slider>();
         //healthBar_ = GetComponentInChildren<Slider>();
         stats_ = GetComponent<Entity_Stats>();
-        currentHp_ = (int)stats_.GetMaxHealth(); // 初始化为满血状态
+        //maxHp_ = stats_.GetMaxHealth();
+        //currentHp_ = maxHp_; // 初始化为满血状态
+        //Debug.Log($"[Entity_Health] {gameObject.name} initialized with Max HP: {maxHp_}, Current HP: {currentHp_}");
+        //OnHealthUpdate += UpdateHealthBar;
 
+        //OnHealthUpdate?.Invoke();
+    }
+
+    protected virtual void Start()
+    {
+        // 把初始化生命值放在Start里，以确保Stats组件已经正确初始化
+        maxHp_ = stats_.GetMaxHealth();
+        currentHp_ = maxHp_;
+        Debug.Log(
+            $"[Entity_Health] {gameObject.name} initialized with Max HP: {maxHp_}, Current HP: {currentHp_}"
+        );
+
+        // 订阅事件可以放在这里
         OnHealthUpdate += UpdateHealthBar;
+        OnHealthUpdate?.Invoke(); // 首次更新UI
+    }
 
-        OnHealthUpdate?.Invoke();
+    /// <summary>
+    /// 安全地改变最大生命值，并触发相应事件
+    /// </summary>
+    /// <param name="deltaHealth">要改变的最大生命值数量</param>
+    public void ChangeMaxHealth(float deltaHealth)
+    {
+        //if (deltaHealth <= 0)
+        //    return;
+
+        // 增加最大生命值
+        maxHp_ += deltaHealth;
+
+        // TODO: 是否要随着最大生命值增加当前生命值？
+        //Heal(deltaHealth);
+
+        // 触发最大生命值更新事件，通知所有订阅者（比如UI）
+        OnMaxHealthUpdate?.Invoke();
     }
 
     /// <summary>
@@ -175,9 +224,11 @@ public class Entity_Health : MonoBehaviour, IDamagable
                 );
             }
         }
-
+        // --- 新增代码：在扣血前记录旧的生命值 ---
+        float oldHealth = currentHp_;
         // 扣除生命值并检查死亡
         ReduceHp(realDamage);
+        OnTakeDamage?.Invoke(oldHealth, currentHp_);
         return true;
     }
 
@@ -193,9 +244,20 @@ public class Entity_Health : MonoBehaviour, IDamagable
     {
         return currentHp_;
     }
+
     public float GetHpPercentage()
     {
-        return currentHp_ / stats_.GetMaxHealth();
+        return currentHp_ / GetMaxHealth();
+    }
+
+    public float GetMaxHealth()
+    {
+        float newMaxHealth = stats_.GetMaxHealth();
+        if (!Mathf.Approximately(newMaxHealth, maxHp_))
+        {
+            ChangeMaxHealth(newMaxHealth - maxHp_);
+        }
+        return maxHp_;
     }
 
     /// <summary>
@@ -218,8 +280,8 @@ public class Entity_Health : MonoBehaviour, IDamagable
     {
         if (isDead_)
             return;
-        currentHp_ = Mathf.Min(currentHp_ + amount, stats_.GetMaxHealth());
-        //currentHp_ 
+        currentHp_ = Mathf.Min(currentHp_ + amount, GetMaxHealth());
+        //currentHp_
         OnHealthUpdate?.Invoke();
         //UpdateHealthBar();
     }
@@ -257,13 +319,12 @@ public class Entity_Health : MonoBehaviour, IDamagable
     /// </summary>
     /// <param name="damage">伤害数值</param>
     /// <returns>true表示重伤，false表示普通伤害</returns>
-    private bool IsHeavyDamage(float damage) =>
-        damage / stats_.GetMaxHealth() >= heavyKockbackThreshold_;
+    private bool IsHeavyDamage(float damage) => damage / GetMaxHealth() >= heavyKockbackThreshold_;
 
     private void UpdateHealthBar()
     {
         if (healthBar_ == null)
             return;
-        healthBar_.value = (float)currentHp_ / stats_.GetMaxHealth();
+        healthBar_.value = (float)currentHp_ / GetMaxHealth();
     }
 }

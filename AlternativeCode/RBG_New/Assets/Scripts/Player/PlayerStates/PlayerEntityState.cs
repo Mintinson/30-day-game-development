@@ -8,9 +8,11 @@ public abstract class PlayerEntityState : EntityState
     /// 提供状态与玩家对象之间的通信桥梁
     /// </summary>
     protected Player player_;
-    private bool isDashOnCooldown_ = false;    //冲刺是否处于冷却
-    private float dashCooldownTimer_ = 0f;    //冲刺冷却时间
+    protected Player_SkillManager skillManager_;
+    private bool isDashOnCooldown_ = false; //冲刺是否处于冷却
+    private float dashCooldownTimer_ = 0f; //冲刺冷却时间
     private bool hasDashedInAir_ = false; // 是否已经在空中冲刺过
+
     /// <summary>
     /// 玩家状态构造函数
     /// 初始化玩家状态的基本信息和引用
@@ -19,13 +21,15 @@ public abstract class PlayerEntityState : EntityState
     /// <param name="player">玩家对象引用</param>
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">对应的动画布尔参数名</param>
-    public PlayerEntityState(Player player, StateMachine stateMachine, string animBoolName) : base(stateMachine, animBoolName)
+    public PlayerEntityState(Player player, StateMachine stateMachine, string animBoolName)
+        : base(stateMachine, animBoolName)
     {
         player_ = player;
 
-        animator_ = player_.animator;  // 获取玩家的动画控制器
+        animator_ = player_.animator; // 获取玩家的动画控制器
 
         stats_ = player_.stats;
+        skillManager_ = player_.skillManager;
     }
 
     /// <summary>
