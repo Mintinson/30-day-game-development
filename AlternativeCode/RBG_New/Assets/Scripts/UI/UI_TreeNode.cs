@@ -10,6 +10,7 @@ public class UI_TreeNode
 {
     private UI ui_;
     private UI_SkillTree skillTree_;
+
     //private UI_TreeConnectionHandler connectionHandler_;
     private RectTransform rect_;
 
@@ -63,6 +64,10 @@ public class UI_TreeNode
         UpdateIconColor(Color.white);
         skillTree_.SpendSkillPoints(skillCost_);
         LockConflictNodes();
+
+        skillTree_
+            .skillManager.GetSkillByType(skillData.skillType)
+            .SetSkillUpgrade(skillData.upgradeData);
     }
 
     private bool CanBeUnlocked()

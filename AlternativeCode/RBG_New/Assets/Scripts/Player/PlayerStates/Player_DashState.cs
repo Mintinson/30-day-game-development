@@ -50,6 +50,11 @@ public class Player_DashState : PlayerEntityState
     {
         base.Update();
 
+        skillManager_.dash.OnStartEffect();
+
+        //player_.playerVFX_.DoImageEchoEffect(player_.dashDuration);
+
+
         // 设置冲刺速度：根据面向方向以冲刺速度移动，垂直速度为0
         // 确保冲刺是纯水平移动，不受其他力影响
         player_.SetVelocity(player_.dashSpeed * (player_.faceRight_ ? 1 : -1), 0);
