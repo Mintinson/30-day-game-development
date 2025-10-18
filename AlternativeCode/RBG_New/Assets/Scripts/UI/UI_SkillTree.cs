@@ -8,6 +8,13 @@ public class UI_SkillTree : MonoBehaviour
     [SerializeField]
     private UI_TreeConnectionHandler[] parentNodes;
 
+    public Player_SkillManager skillManager { get; private set; }
+
+    private void Awake()
+    {
+        skillManager = FindObjectOfType<Player_SkillManager>();
+    }
+
     private void Start()
     {
         UpdateAllConnections();

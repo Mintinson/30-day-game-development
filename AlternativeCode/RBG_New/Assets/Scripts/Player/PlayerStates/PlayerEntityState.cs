@@ -9,9 +9,10 @@ public abstract class PlayerEntityState : EntityState
     /// </summary>
     protected Player player_;
     protected Player_SkillManager skillManager_;
-    private bool isDashOnCooldown_ = false; //冲刺是否处于冷却
-    private float dashCooldownTimer_ = 0f; //冲刺冷却时间
-    private bool hasDashedInAir_ = false; // 是否已经在空中冲刺过
+
+    //private bool isDashOnCooldown_ = false; //冲刺是否处于冷却
+    //private float dashCooldownTimer_ = 0f; //冲刺冷却时间
+    //private bool hasDashedInAir_ = false; // 是否已经在空中冲刺过
 
     /// <summary>
     /// 玩家状态构造函数
@@ -42,49 +43,70 @@ public abstract class PlayerEntityState : EntityState
         base.Update();
 
         //Debug.Log("Updating state: " + animBoolName_);
-        //判断冲刺是否处于冷却中
-        if (isDashOnCooldown_)
+        ////判断冲刺是否处于冷却中
+        //if (isDashOnCooldown_)
+        //{
+        //    dashCooldownTimer_ -= Time.deltaTime;
+        //    if (dashCooldownTimer_ <= 0)
+        //    {
+        //        // 冷却结束
+        //        isDashOnCooldown_ = false;
+        //    }
+        //}
+        //if (player_.isGrounded || player_.isTouchingWall)
+        //{
+        //    hasDashedInAir_ = false;
+        //}
+        //// 处理冲刺输入
+        //// 检测到冲刺输入且满足条件时切换到冲刺状态
+        //if (player_.inputActions.Player.Dash.WasPerformedThisFrame())
+        //{
+        //    if (!isDashOnCooldown_)
+        //    {
+        //        if (player_.isGrounded)
+        //        {
+        //            if (!player_.isTouchingWall)
+        //            {
+        //                stateMachine_.ChangeState(player_.dashState);
+        //                isDashOnCooldown_ = true;
+        //                dashCooldownTimer_ = player_.dashCooldownTime;
+        //                // 地面冲刺，不影响空中状态
+        //            }
+        //        }
+        //        else // 空中
+        //        {
+        //            if (!player_.isTouchingWall && !hasDashedInAir_)
+        //            {
+        //                stateMachine_.ChangeState(player_.dashState);
+        //                isDashOnCooldown_ = true;
+        //                dashCooldownTimer_ = player_.dashCooldownTime;
+        //                hasDashedInAir_ = true; // 空中已冲刺
+        //            }
+        //            // else：已经空中冲刺过，不允许
+        //        }
+        //    }
+        //}
+
+        if (player_.inputActions.Player.Dash.WasPerformedThisFrame() && CanDash())
         {
-            dashCooldownTimer_ -= Time.deltaTime;
-            if (dashCooldownTimer_ <= 0)
-            {
-                // 冷却结束
-                isDashOnCooldown_ = false;
-            }
+            skillManager_.dash.SetSkillOnCooldown();
+            stateMachine_.ChangeState(player_.dashState);
         }
-        if (player_.isGrounded || player_.isTouchingWall)
+    }
+
+    private bool CanDash()
+    {
+        if (!skillManager_.dash.CanUseSkill())
+            return false;
+        if (player_.isTouchingWall)
         {
-            hasDashedInAir_ = false;
+            return false;
         }
-        // 处理冲刺输入
-        // 检测到冲刺输入且满足条件时切换到冲刺状态
-        if (player_.inputActions.Player.Dash.WasPerformedThisFrame())
+        if (stateMachine_.currentState == player_.dashState)
         {
-            if (!isDashOnCooldown_)
-            {
-                if (player_.isGrounded)
-                {
-                    if (!player_.isTouchingWall)
-                    {
-                        stateMachine_.ChangeState(player_.dashState);
-                        isDashOnCooldown_ = true;
-                        dashCooldownTimer_ = player_.dashCooldownTime;
-                        // 地面冲刺，不影响空中状态
-                    }
-                }
-                else // 空中
-                {
-                    if (!player_.isTouchingWall && !hasDashedInAir_)
-                    {
-                        stateMachine_.ChangeState(player_.dashState);
-                        isDashOnCooldown_ = true;
-                        dashCooldownTimer_ = player_.dashCooldownTime;
-                        hasDashedInAir_ = true; // 空中已冲刺
-                    }
-                    // else：已经空中冲刺过，不允许
-                }
-            }
+            return false;
         }
+        return true;
     }
 
     /// <summary>

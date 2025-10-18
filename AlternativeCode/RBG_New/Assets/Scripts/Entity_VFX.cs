@@ -13,7 +13,7 @@ public class Entity_VFX : MonoBehaviour
     /// 精灵渲染器引用
     /// 用于控制实体的材质和渲染效果
     /// </summary>
-    private SpriteRenderer spriteRenderer_;
+    protected SpriteRenderer spriteRenderer_;
 
     #region 受伤视觉效果配置
     [Header("受伤视觉效果配置")]

@@ -76,6 +76,8 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             if (connectionDetails_.Length == 0 || connections_.Length == 0)
             {
                 isDirty_ = false;
+                UpdateConnections();
+
                 return;
             }
 
@@ -100,6 +102,15 @@ public class UI_TreeConnectionHandler : MonoBehaviour
     /// </summary>
     public void UpdateConnections()
     {
+        var allChildConnections = GetComponentsInChildren<UI_TreeConnection>(true);
+
+        // 先将它们全部隐藏。
+        // 这样可以确保任何未在 connections_ 数组中指定的“幽灵”连接线都不会显示。
+        foreach (var conn in allChildConnections)
+        {
+            conn.DirectConnection(NodeDirType.None, 0);
+        }
+
         for (int i = 0; i < connections_.Length; i++)
         {
             var detail = connectionDetails_[i];

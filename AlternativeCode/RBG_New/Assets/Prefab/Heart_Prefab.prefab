@@ -133,9 +133,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d655260a6a31984480f7d16b1614f0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fullHeartSprite_: {fileID: 21300000, guid: 15cc575b0d9a36846838578bfb080819, type: 3}
-  halfHeartSprite_: {fileID: 21300000, guid: 11497421820b4c44f8fa0bd0cc98f1fd, type: 3}
-  emptyHeartSprite_: {fileID: 21300000, guid: df20f90b61468cf46ac30fb4d258bdc1, type: 3}
+  fullHeartSprite_: {fileID: 21300000, guid: 1f2ca4aa43e6dc24ca39ada23a0b29c7, type: 3}
+  halfHeartSprite_: {fileID: 21300000, guid: 83ce22ccb50648c408a7b1bfeb9da3aa, type: 3}
+  emptyHeartSprite_: {fileID: 21300000, guid: 6c891e6429e090048924263ff785518f, type: 3}
   heartImage_: {fileID: 6467229778305904666}
   visualsTransform_: {fileID: 9155461866082956640}
   flashDuration_: 0.2
