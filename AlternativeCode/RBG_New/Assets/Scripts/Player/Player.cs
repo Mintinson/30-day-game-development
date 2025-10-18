@@ -16,6 +16,8 @@ public class Player : Entity
 
     public Player_SkillManager skillManager { get; private set; }
 
+    public Player_VFX playerVFX_ { get; private set; }
+
     #region 静态事件
     public static Player instance;
     /// <summary>
@@ -212,6 +214,7 @@ public class Player : Entity
         ui_ = FindAnyObjectByType<UI>();
         health = GetComponent<Entity_Health>();
         skillManager = GetComponent<Player_SkillManager>();
+        playerVFX_ = GetComponent<Player_VFX>();
 
         instance = this;
         // 初始化输入系统

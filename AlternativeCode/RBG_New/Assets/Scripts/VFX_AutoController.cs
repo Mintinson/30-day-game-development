@@ -1,7 +1,9 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class VFX_AutoController : MonoBehaviour
 {
+    private SpriteRenderer spriteRenderer_;
     [SerializeField] private bool isAutoDestroy = true;
 
     [SerializeField] private float autoDestroyDelay = 1.0f;
@@ -20,8 +22,21 @@ public class VFX_AutoController : MonoBehaviour
     [SerializeField] private float minRotation = 0f;
     [SerializeField] private float maxRotation = 360f;
 
+    [Header("Fade Effect")]
+    [SerializeField] private bool canFade;
+    [SerializeField] private float fadeSpeed = 1.0f;
+
+    private void Awake()
+    {
+        spriteRenderer_ = GetComponentInChildren<SpriteRenderer>();
+    }
+
     public void Start()
     {
+        if (canFade)
+        {
+            StartCoroutine(FadeCo());
+        }
         ApplyRandomOffset();
         ApplyRandomRotation();
         if (isAutoDestroy)
@@ -46,5 +61,20 @@ public class VFX_AutoController : MonoBehaviour
             float rotation = UnityEngine.Random.Range(minRotation, maxRotation);
             transform.Rotate(0, 0, rotation);
         }
+    }
+
+    private IEnumerator FadeCo()
+    {
+        Color targetColor = Color.white;
+
+        while (targetColor.a > 0)
+        {
+            targetColor.a -= (fadeSpeed * Time.deltaTime);
+            spriteRenderer_.color = targetColor;
+            yield return null;
+        }
+
+        spriteRenderer_.color = targetColor;
+
     }
 }
