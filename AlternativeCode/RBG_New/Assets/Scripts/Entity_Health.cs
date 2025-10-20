@@ -276,14 +276,21 @@ public class Entity_Health : MonoBehaviour, IDamagable
         }
     }
 
-    public void IncreaseHp(float amount)
+    /// <summary>
+    /// 治疗实体
+    /// 恢复指定数量的生命值，不会超过最大生命值
+    /// 死亡状态下无法治疗
+    /// </summary>
+    /// <param name="amount">要恢复的生命值数量</param>
+    public void Heal(float amount)
     {
         if (isDead_)
             return;
+            
         currentHp_ = Mathf.Min(currentHp_ + amount, GetMaxHealth());
-        //currentHp_
         OnHealthUpdate?.Invoke();
-        //UpdateHealthBar();
+        
+        Debug.Log($"{gameObject.name} healed for {amount}. Current HP: {currentHp_}/{GetMaxHealth()}");
     }
 
     /// <summary>
