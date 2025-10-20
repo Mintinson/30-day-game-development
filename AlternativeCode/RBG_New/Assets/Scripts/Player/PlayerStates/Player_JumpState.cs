@@ -2,14 +2,20 @@
 
 public class Player_JumpState : Player_AirState
 {
+    private PlayerSound playerSound;  // 用于播放跳跃音效
     private bool jumping;   //设置是否处于跳跃状态，主要用于实现长按跳跃键能跳的更高的功能 
     public Player_JumpState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
+        // 从 Player 对象上获取 PlayerSound 组件
+        playerSound = player.GetComponent<PlayerSound>();
     }
     public override void Enter()
     {
         base.Enter();
-
+        if (playerSound != null)
+        {
+            playerSound.PlayJumpSound(); // 播放跳跃音效
+        }
         jumping = true;    //进入跳跃状态设置为true
         player_.SetVelocity(yVel: player_.jumpForce);
     }

@@ -6,6 +6,7 @@
 /// </summary>
 public class Player_DashState : PlayerEntityState
 {
+    private PlayerSound playerSound; // 用于播放冲刺音效
     /// <summary>
     /// 原始重力缩放值
     /// 保存进入冲刺前的重力设置，用于退出时恢复
@@ -21,6 +22,8 @@ public class Player_DashState : PlayerEntityState
     /// <param name="animBoolName">动画布尔参数名，通常为"isDash"</param>
     public Player_DashState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
+        // 从 Player 对象上获取 PlayerSound 组件
+        playerSound = player.GetComponent<PlayerSound>();
     }
 
     /// <summary>
@@ -31,7 +34,10 @@ public class Player_DashState : PlayerEntityState
     public override void Enter()
     {
         base.Enter();
-
+        if (playerSound != null)
+        {
+            playerSound.PlayDashSound(); // 播放冲刺音效
+        }
         // 设置冲刺持续时间计时器
         startTimer_ = player_.dashDuration;
 

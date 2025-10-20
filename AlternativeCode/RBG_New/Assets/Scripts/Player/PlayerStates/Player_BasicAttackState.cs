@@ -8,6 +8,7 @@
 /// </summary>
 public class Player_BasicAttackState : PlayerEntityState
 {
+    private PlayerSound playerSound; // 用于播放攻击音效
     #region 攻击系统变量
     /// <summary>
     /// 攻击持续时间
@@ -52,6 +53,8 @@ public class Player_BasicAttackState : PlayerEntityState
     public Player_BasicAttackState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
         maxCombo = Player.MaxCombo;
+        // 从 Player 对象上获取 PlayerSound 组件
+        playerSound = player.GetComponent<PlayerSound>();
     }
 
     /// <summary>
@@ -61,7 +64,10 @@ public class Player_BasicAttackState : PlayerEntityState
     public override void Enter()
     {
         base.Enter();
-
+        if (playerSound != null)
+        {
+            playerSound.PlayAttackSound(); // 播放攻击音效
+        }
         // 重置攻击队列标志
         comboAttackQueued_ = false;
 
