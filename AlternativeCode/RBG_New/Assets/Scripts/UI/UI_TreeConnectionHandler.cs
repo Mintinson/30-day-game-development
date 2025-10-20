@@ -42,54 +42,55 @@ public class UI_TreeConnectionHandler : MonoBehaviour
     [SerializeField]
     private UI_TreeConnection[] connections_;
 
+    /// <summary>
+    /// 脏标记
+    /// 当Inspector中的值发生变化时设置为true
+    /// 用于控制何时执行连接更新，避免不必要的性能消耗
+    /// </summary>
     private bool isDirty_ = false;
 
     /// <summary>
-    /// Unity 编辑器回调方法。当脚本被加载或 Inspector 中的值被修改时调用。
-    /// 主要用于在编辑器模式下即时预览布局变化。
+    /// Unity 编辑器回调方法
+    /// 当脚本被加载或 Inspector 中的值被修改时调用
+    /// 设置脏标记，延迟到LateUpdate中执行更新以提高性能
     /// </summary>
     private void OnValidate()
     {
-        //// 如果 rect_ 尚未初始化，则获取并缓存自身的 RectTransform 组件。
-        //if (rect_ == null)
-        //    rect_ = GetComponent<RectTransform>();
-
-        //if (connectionDetails_.Length != connections_.Length)
-        //{
-        //    Debug.LogWarning("Connection details length does not match connections length.");
-        //    return;
-        //}
-        //// 调用核心方法，根据 Inspector 中的最新数据更新所有连接线和子节点的位置。
-        //UpdateConnections();
+        // 设置脏标记，实际更新延迟到LateUpdate中执行
+        // 这样可以避免在Inspector编辑时的频繁更新
         isDirty_ = true;
     }
 
+    /// <summary>
+    /// 延迟更新方法
+    /// 在每帧的最后执行，用于处理UI布局更新
+    /// 只有在标记为脏时才执行更新，优化性能
+    /// </summary>
     private void LateUpdate()
     {
         // 只有在编辑器中并且标记位为 true 时才执行更新
         // Application.isPlaying 检查可以防止在运行时重复执行不必要的更新
         if (isDirty_)
         {
-            //// 首次使用时初始化 rect_
-            //if (rect_ == null)
-            //    rect_ = GetComponent<RectTransform>();
+            // 处理数组为空的情况
             if (connectionDetails_.Length == 0 || connections_.Length == 0)
             {
                 isDirty_ = false;
                 UpdateConnections();
-
                 return;
             }
 
-            // 安全检查
+            // 安全检查：确保两个数组长度一致
             if (connectionDetails_.Length != connections_.Length)
             {
-                Debug.LogWarning("Connection details length does not match connections length.");
+                Debug.LogWarning($"[{gameObject.name}] Connection details length ({connectionDetails_.Length}) " +
+                               $"does not match connections length ({connections_.Length}).");
                 // 即使配置错误，也要重置标记，避免反复打印警告
                 isDirty_ = false;
                 return;
             }
 
+            // 执行连接更新
             UpdateConnections();
 
             // 更新完成后，重置标记位，等待下一次更改
@@ -98,7 +99,9 @@ public class UI_TreeConnectionHandler : MonoBehaviour
     }
 
     /// <summary>
-    /// 更新所有连接线和子节点位置的核心方法。
+    /// 更新所有连接线和子节点位置的核心方法
+    /// 首先隐藏所有子连接，然后根据配置重新显示和定位指定的连接
+    /// 确保UI树形结构的正确显示和布局
     /// </summary>
     public void UpdateConnections()
     {
@@ -130,9 +133,17 @@ public class UI_TreeConnectionHandler : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 递归更新所有连接
+    /// 更新当前节点的连接，然后递归更新所有子节点的连接
+    /// 用于一次性更新整个树形结构
+    /// </summary>
     public void UpdateAllConnections()
     {
+        // 先更新当前节点的连接
         UpdateConnections();
+        
+        // 递归更新所有子节点的连接
         foreach (var detail in connectionDetails_)
         {
             detail?.childNode?.UpdateAllConnections();
@@ -146,9 +157,15 @@ public class UI_TreeConnectionHandler : MonoBehaviour
     /// <param name="position">目标位置（锚定位置）</param>
     public void SetPosition(Vector2 position) => rect_.anchoredPosition = position;
 
-    // Start is called before the first frame update
-    void Start() { }
+    /// <summary>
+    /// Unity初始化方法
+    /// 游戏开始时调用，预留用于运行时初始化逻辑
+    /// </summary>
+    void Start() 
+    {
+        // 预留用于运行时初始化
+    }
 
-    // Update is called once per frame
+    // Unity每帧更新方法 - 当前不需要使用
     //void Update() { }
 }
