@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -53,7 +53,7 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationDetail: -1
+  spriteTessellationDetail: 0
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -95,18 +95,51 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: "\u7CBE\u7075-\u8239-0001 1_0"
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 31
+        width: 182
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape:
+      - - {x: -44.72601, y: -25}
+        - {x: -54.420902, y: -21.311684}
+        - {x: -74.324615, y: -0.20942688}
+        - {x: 82.064575, y: -1.0471268}
+        - {x: 50.49214, y: -25}
+      tessellationDetail: 0.66
+      bones: []
+      spriteID: 293a20b9872ea2241a761d16a2dc3670
+      internalID: -651997083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
-    physicsShape: []
+    physicsShape:
+    - - {x: -53.74772, y: -64.83061}
+      - {x: -80.945656, y: -39.331585}
+      - {x: -54.463955, y: -39.497696}
+      - {x: 8.0280075, y: -39.423927}
+      - {x: 79.48863, y: -40.57555}
+      - {x: 47.64322, y: -66.033585}
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "\u7CBE\u7075-\u8239-0001 1_0": -651997083
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
