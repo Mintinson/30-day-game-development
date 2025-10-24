@@ -98,6 +98,11 @@ public class Player : Entity
     /// </summary>
     public Player_CounterPerformState counterPerformState { get; private set; }
 
+    public ClimbingRopeState climbingRopeState { get; private set; }
+    /// <summary>
+    /// 玩家进入爬绳状态
+    /// </summary>
+
 
     #endregion
 
@@ -233,6 +238,7 @@ public class Player : Entity
         deathState = new Player_DeathState(this, stateMachine, "isDead");
         counterState = new Player_CounterState(this, stateMachine, "isCounter");
         counterPerformState = new Player_CounterPerformState(this, stateMachine, "isCounterPerform");
+        climbingRopeState = new ClimbingRopeState(this, stateMachine, "isClimbing");
     }
 
     /// <summary>

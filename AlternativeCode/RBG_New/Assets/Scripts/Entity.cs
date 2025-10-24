@@ -26,7 +26,7 @@ public class Entity : MonoBehaviour
     /// 管理实体的所有行为状态（闲置、移动、攻击等）
     /// 这是实体行为逻辑的核心管理器
     /// </summary>
-    protected StateMachine stateMachine { get; private set; }
+    public StateMachine stateMachine { get; private set; }
 
     /// <summary>
     /// 2D刚体组件

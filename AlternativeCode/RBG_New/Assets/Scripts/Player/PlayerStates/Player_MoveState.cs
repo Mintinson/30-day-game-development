@@ -1,4 +1,6 @@
-﻿/// <summary>
+﻿using UnityEngine;
+
+/// <summary>
 /// 玩家移动状态
 /// 继承自Player_GroundedState，处理玩家在地面上的水平移动
 /// 根据输入系统的移动输入控制玩家的移动速度和方向
@@ -6,6 +8,9 @@
 /// </summary>
 public class Player_MoveState : Player_GroundedState
 {
+    private PlayerSound playerSound; // 用于调用播放走路音效
+    private float footstepTimer = 0f; // 当前计时
+    private float footstepInterval = 0.4f; // 每隔多久播放一次脚步声（可调整）
     /// <summary>
     /// 移动状态构造函数
     /// 初始化移动状态的基本参数
@@ -15,6 +20,8 @@ public class Player_MoveState : Player_GroundedState
     /// <param name="stateName_">动画状态名称，通常为"isMove"</param>
     public Player_MoveState(Player player, StateMachine stateMachine, string stateName_) : base(player, stateMachine, stateName_)
     {
+        // 从 Player 对象上获取 PlayerSound 组件
+        playerSound = player.GetComponent<PlayerSound>();
     }
 
     /// <summary>
@@ -51,6 +58,17 @@ public class Player_MoveState : Player_GroundedState
         if (player_.movementInput.x == 0)
         {
             stateMachine_.ChangeState(player_.idleState);
+        }
+
+        if (playerSound != null)
+        {
+            footstepTimer += Time.deltaTime;
+
+            if (footstepTimer >= footstepInterval)
+            {
+                playerSound.PlayWalkSound(); // 播放一次走路音效
+                footstepTimer = 0f;         // 重置计时器
+            }
         }
     }
 }

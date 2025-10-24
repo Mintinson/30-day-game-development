@@ -6,6 +6,7 @@
 /// </summary>
 public class Player_FallState : Player_AirState
 {
+    private PlayerSound playerSound;  // 用于播放落地音效
     /// <summary>
     /// 下落状态构造函数
     /// 初始化下落状态的基本参数
@@ -15,6 +16,8 @@ public class Player_FallState : Player_AirState
     /// <param name="animBoolName">动画布尔参数名，通常为"isJumpFall"</param>
     public Player_FallState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
+        // 从 Player 对象上获取 PlayerSound 组件
+        playerSound = player.GetComponent<PlayerSound>();
     }
 
     /// <summary>
@@ -37,6 +40,10 @@ public class Player_FallState : Player_AirState
         // 结束空中状态，回到地面行为模式
         if (player_.isGrounded)
         {
+            if (playerSound != null)
+            {
+                playerSound.PlayLandSound(); // 播放落地音效
+            }
             stateMachine_.ChangeState(player_.idleState);
         }
     }
