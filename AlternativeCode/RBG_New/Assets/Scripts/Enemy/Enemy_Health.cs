@@ -34,7 +34,7 @@ public class Enemy_Health : Entity_Health
         // 检查伤害来源是否为玩家
         // 如果是玩家造成的伤害，触发敌人的战斗反应
         if (damageDealer.GetComponent<Player>() != null)
-            enemy_.TryEnterBattleState(damageDealer);
+            enemy_.TryEnterFightState(damageDealer);
         return true;
     }
 }

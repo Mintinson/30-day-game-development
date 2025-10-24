@@ -38,13 +38,17 @@ public class Enemy : Entity
     /// 敌人死亡状态 - 死亡处理状态
     /// 播放死亡动画并处理死亡后的清理逻辑
     /// </summary>
-    public Enemy_DeathState deathState { get; protected set; }
+    public EnemyEntityState deathState { get; protected set; }
 
     /// <summary>
     /// 敌人被格挡状态 - 眩晕或硬直状态
     /// 在攻击的过程中被玩家格挡时触发
     /// </summary>
     public Enemy_StunnedState stunnedState { get; protected set; }
+
+    public EnemyEntityState OnFightState;  // 战斗状态 （不同子类可以修改该类）
+
+    public EnemyEntityState normalState;  // 普通状态 （不同子类可以修改该类）
 
     #endregion
 
@@ -170,14 +174,14 @@ public class Enemy : Entity
     /// 如果已经在战斗或攻击状态则忽略请求
     /// </summary>
     /// <param name="player">检测到的玩家Transform</param>
-    public void TryEnterBattleState(Transform player)
+    public void TryEnterFightState(Transform player)
     {
         // 避免在战斗或攻击状态时重复切换
-        if (stateMachine.currentState == battleState || stateMachine.currentState == attackState)
+        if (stateMachine.currentState == battleState || stateMachine.currentState == attackState || isDead)
             return;
 
         this.player = player;
-        stateMachine.ChangeState(battleState);
+        stateMachine.ChangeState(OnFightState);
     }
 
     /// <summary>
@@ -227,7 +231,8 @@ public class Enemy : Entity
     /// </summary>
     public void HandlePlayerDeath()
     {
-        stateMachine.ChangeState(idleState);
+
+        stateMachine.ChangeState(normalState);
     }
 
     /// <summary>

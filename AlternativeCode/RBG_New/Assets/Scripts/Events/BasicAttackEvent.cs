@@ -55,7 +55,7 @@ public class BasicAttackEvent : MonoBehaviour
     /// 触发当前状态的动画事件处理，通常用于状态切换
     /// TODO: 将此函数重命名为更有意义的名称
     /// </summary>
-    private void AttackEnds()
+    protected void AttackEnds()
     {
         Debug.Log("This is attack ends");
 
