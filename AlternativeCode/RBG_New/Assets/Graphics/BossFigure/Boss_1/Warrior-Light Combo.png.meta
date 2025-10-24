@@ -1,0 +1,545 @@
+fileFormatVersion: 2
+guid: bcbaea55762bafd48aa5e1e98bc802ea
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Warrior-Light Combo_17
+      rect:
+        serializedVersion: 2
+        x: 2234
+        y: 0
+        width: 99
+        height: 44
+      alignment: 9
+      pivot: {x: 0.28, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14255e70b7d1aff43bf5b417af683592
+      internalID: -1663674797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_6
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 0
+        width: 83
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93cb7d6354f497c4da8b47307996d013
+      internalID: -870160962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_11
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 0
+        width: 91
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 178d1bef37313404db8c1fbc3a071921
+      internalID: -1180645140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_15
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 0
+        width: 95
+        height: 44
+      alignment: 9
+      pivot: {x: 0.3, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05192b7ccb47b5148aaf7a487da53492
+      internalID: -2124419373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_1
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 0
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69b86bb05561c9643a35ab167310072b
+      internalID: -55440821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 0
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 817d9fe577eb968428ce6e07e57e384a
+      internalID: 1637804755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 33
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bad7b57d096a164d807d6d9a8b7d9c3
+      internalID: 767053229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_13
+      rect:
+        serializedVersion: 2
+        x: 1684
+        y: 0
+        width: 88
+        height: 38
+      alignment: 9
+      pivot: {x: 0.3, y: 0.3}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85ee947fbc9fe1944b00555163c25adb
+      internalID: 1815014001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_14
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 0
+        width: 92
+        height: 40
+      alignment: 9
+      pivot: {x: 0.3, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a0c3e8ea3f6f24dbf455a720d678c8
+      internalID: -676775403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_16
+      rect:
+        serializedVersion: 2
+        x: 2096
+        y: 1
+        width: 95
+        height: 44
+      alignment: 9
+      pivot: {x: 0.28, y: 0.28}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a7fbc8a1f87a8468734085dd4bc947
+      internalID: 703098260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_4
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 0
+        width: 34
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e06cfe0b5707a449aa3418c0ffb3a6f
+      internalID: 843495748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_5
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 0
+        width: 33
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557cb6f2709d4d141adbce3ac1b06ae3
+      internalID: 782559471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_7
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 0
+        width: 79
+        height: 40
+      alignment: 9
+      pivot: {x: 0.4, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa4439d2f0daac409bbbd5de70f6f29
+      internalID: -1992779183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_8
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 0
+        width: 86
+        height: 43
+      alignment: 9
+      pivot: {x: 0.4, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1469e1b838ea92840a6ef43d691b47bd
+      internalID: -28270904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_9
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 0
+        width: 90
+        height: 44
+      alignment: 9
+      pivot: {x: 0.4, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cda386257099d4294a08f2df8dc701
+      internalID: 1885132893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_10
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 1
+        width: 90
+        height: 43
+      alignment: 9
+      pivot: {x: 0.4, y: 0.25}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd4bd640c0a21db4c880cedaf4b2dd4b
+      internalID: -113907216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Warrior-Light Combo_12
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 0
+        width: 75
+        height: 36
+      alignment: 9
+      pivot: {x: 0.3, y: 0.3}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b3c9217ae64aa469cafe68b78f6949
+      internalID: 1692646986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Warrior-Light Combo_0: 485968566
+      Warrior-Light Combo_1: -55440821
+      Warrior-Light Combo_10: -113907216
+      Warrior-Light Combo_11: -1180645140
+      Warrior-Light Combo_12: 1692646986
+      Warrior-Light Combo_13: 1815014001
+      Warrior-Light Combo_14: -676775403
+      Warrior-Light Combo_15: -2124419373
+      Warrior-Light Combo_16: 703098260
+      Warrior-Light Combo_17: -1663674797
+      Warrior-Light Combo_18: -269117823
+      Warrior-Light Combo_19: -735859425
+      Warrior-Light Combo_2: 1637804755
+      Warrior-Light Combo_20: -307164967
+      Warrior-Light Combo_21: 457786214
+      Warrior-Light Combo_22: -630192888
+      Warrior-Light Combo_23: -245445542
+      Warrior-Light Combo_24: -2065682433
+      Warrior-Light Combo_27: 826977396
+      Warrior-Light Combo_28: -928325979
+      Warrior-Light Combo_29: -837926790
+      Warrior-Light Combo_3: 767053229
+      Warrior-Light Combo_30: -7407309
+      Warrior-Light Combo_31: -1691137703
+      Warrior-Light Combo_32: 1034611368
+      Warrior-Light Combo_33: 2117902452
+      Warrior-Light Combo_34: -1580230843
+      Warrior-Light Combo_35: -799063075
+      Warrior-Light Combo_36: 818318471
+      Warrior-Light Combo_38: -1557169451
+      Warrior-Light Combo_39: 249132232
+      Warrior-Light Combo_4: 843495748
+      Warrior-Light Combo_40: 784420322
+      Warrior-Light Combo_41: 799582107
+      Warrior-Light Combo_42: 71953799
+      Warrior-Light Combo_43: 1357192455
+      Warrior-Light Combo_44: 1181481323
+      Warrior-Light Combo_45: 930920706
+      Warrior-Light Combo_46: -16791024
+      Warrior-Light Combo_47: -53343655
+      Warrior-Light Combo_48: 1320651005
+      Warrior-Light Combo_49: -925440003
+      Warrior-Light Combo_5: 782559471
+      Warrior-Light Combo_50: -1076355818
+      Warrior-Light Combo_51: -532104716
+      Warrior-Light Combo_52: -2032896186
+      Warrior-Light Combo_53: 89399976
+      Warrior-Light Combo_54: 70345457
+      Warrior-Light Combo_56: -1890522009
+      Warrior-Light Combo_57: 1436387286
+      Warrior-Light Combo_6: -870160962
+      Warrior-Light Combo_61: 1249910221
+      Warrior-Light Combo_62: 935307784
+      Warrior-Light Combo_63: 1959085638
+      Warrior-Light Combo_66: -842789069
+      Warrior-Light Combo_67: -136631258
+      Warrior-Light Combo_69: -284343464
+      Warrior-Light Combo_7: -1992779183
+      Warrior-Light Combo_76: 1120127642
+      Warrior-Light Combo_78: -74957915
+      Warrior-Light Combo_79: 190388093
+      Warrior-Light Combo_8: -28270904
+      Warrior-Light Combo_80: -1268527519
+      Warrior-Light Combo_81: -1179033114
+      Warrior-Light Combo_82: -941590512
+      Warrior-Light Combo_83: 211465324
+      Warrior-Light Combo_84: -594493305
+      Warrior-Light Combo_85: -1715252162
+      Warrior-Light Combo_86: -1608128320
+      Warrior-Light Combo_87: -1521676960
+      Warrior-Light Combo_88: 1808145832
+      Warrior-Light Combo_89: -1984619898
+      Warrior-Light Combo_9: 1885132893
+      Warrior-Light Combo_90: -958231223
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

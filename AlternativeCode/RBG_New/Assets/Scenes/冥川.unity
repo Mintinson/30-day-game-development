@@ -5448,7 +5448,7 @@ Tilemap:
       - {fileID: -1984057868, guid: 02ddb535b6431e140898aa348258e793, type: 3}
       - {fileID: 1948220527, guid: 02ddb535b6431e140898aa348258e793, type: 3}
       - {fileID: -1169626050, guid: 02ddb535b6431e140898aa348258e793, type: 3}
-      m_AnimationSpeed: 10.356155
+      m_AnimationSpeed: 11.94528
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 197, y: -23, z: 0}
@@ -5473,7 +5473,7 @@ Tilemap:
       - {fileID: -1984057868, guid: 02ddb535b6431e140898aa348258e793, type: 3}
       - {fileID: 1948220527, guid: 02ddb535b6431e140898aa348258e793, type: 3}
       - {fileID: -1169626050, guid: 02ddb535b6431e140898aa348258e793, type: 3}
-      m_AnimationSpeed: 11.628511
+      m_AnimationSpeed: 13.142772
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:

@@ -41,6 +41,7 @@ public class VFX_AutoController : MonoBehaviour
         ApplyRandomRotation();
         if (isAutoDestroy)
         {
+            Debug.Log("Auto Destroy in " + autoDestroyDelay + " seconds.");
             Destroy(gameObject, autoDestroyDelay);
         }
     }

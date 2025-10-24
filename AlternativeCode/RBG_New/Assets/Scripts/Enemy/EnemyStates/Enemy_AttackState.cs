@@ -43,7 +43,10 @@ public class Enemy_AttackState : EnemyEntityState
         {
             Debug.Log("Attack animation ended, switching to battle state");
             // 攻击完成，返回战斗状态继续追击或评估下一步行动
-            stateMachine_.ChangeState(enemy_.battleState);
+            //if (enemy_.battleState != null)
+                stateMachine_.ChangeState(enemy_.OnFightState);
+            //else
+
         }
     }
 

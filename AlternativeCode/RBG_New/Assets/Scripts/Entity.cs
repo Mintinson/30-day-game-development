@@ -155,6 +155,8 @@ public class Entity : MonoBehaviour
     private Coroutine speedCo_;
     #endregion
 
+    public bool isDead { get; protected set; }
+
     /// <summary>
     /// 实体初始化
     /// 获取必要的组件引用并创建状态机
@@ -166,6 +168,7 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         stateMachine = new StateMachine();
         stats = GetComponent<Entity_Stats>();
+        isDead = false;
     }
 
     /// <summary>
@@ -368,7 +371,7 @@ public class Entity : MonoBehaviour
     /// 基类提供空实现，由继承类重写实现具体的死亡逻辑
     /// 如玩家死亡重生、敌人死亡销毁等
     /// </summary>
-    public virtual void Die() { }
+    public virtual void Die() { isDead = true; }
 
     /// <summary>
     /// 设置临时速度调节效果
@@ -398,6 +401,11 @@ public class Entity : MonoBehaviour
     {
         // 基类空实现，由子类重写具体逻辑
         yield return null;
+    }
+
+    public virtual void DestroyEntity(float delay=0.0f)
+    {
+        Destroy(gameObject, delay);
     }
 }
 

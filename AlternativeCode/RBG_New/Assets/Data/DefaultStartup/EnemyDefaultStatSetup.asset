@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 20
   healthReg: 0
-  attackPower: 1
+  attackPower: 5
   attackSpeedMultiplier: 1
   criticalChance: 0
-  criticalDamage: 1.5
+  criticalDamage: 0
   armorPenetration: 0
   elementType: 2
   fireDamage: 0
