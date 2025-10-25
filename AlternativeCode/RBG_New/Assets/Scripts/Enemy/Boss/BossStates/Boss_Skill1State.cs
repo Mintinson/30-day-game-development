@@ -136,7 +136,7 @@ public class Boss_Skill1State : EnemySkillState
         if (boss_ == null)
             return false;
 
-        // 计算冲锋方向（远离玩家的方向）
+        // 计算冲锋方向
         Vector3 directionAwayFromPlayer = GetChargeDirection();
 
         // 检查冲锋路径上是否有障碍物
@@ -168,8 +168,6 @@ public class Boss_Skill1State : EnemySkillState
         // 面向玩家
         FacePlayer();
 
-        // 计算冲锋方向和目标
-        CalculateChargeTarget();
 
         Debug.Log($"[Boss_Skill1State] {boss_.GetBossName()} 开始使用波涛冲锋技能");
     }
@@ -212,6 +210,8 @@ public class Boss_Skill1State : EnemySkillState
             currentPhase_ = Skill1Phase.Charge;
             phaseTimer_ = 0f;
 
+            // 计算冲锋方向和目标
+            CalculateChargeTarget();
             // 开始冲锋
             boss_.SetVelocity(chargeDirection_.x * boss_.waveChargeSpeed, 0);
 
@@ -268,6 +268,12 @@ public class Boss_Skill1State : EnemySkillState
 
         chargeDirection_ = GetChargeDirection();
         chargeTarget_ = boss_.transform.position + (Vector3)(chargeDirection_ * MAX_CHARGE_DISTANCE);
+        var positionLimit = boss_.GetBossPositionLimitX();
+        chargeTarget_.x = Mathf.Clamp(
+            chargeTarget_.x,
+            positionLimit[0],
+            positionLimit[1]
+        ); // 限制在允许范围内
 
         Debug.Log($"[Boss_Skill1State] 冲锋方向: {chargeDirection_}, 目标位置: {chargeTarget_}");
     }
