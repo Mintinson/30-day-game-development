@@ -39,7 +39,7 @@ public class ClimbingRopeState : PlayerEntityState
     public override void Exit()
     {
         base.Exit();
-        player_.rb.gravityScale = 1; // 恢复重力
+        player_.rb.gravityScale = 3.5f; // 恢复重力
         currentRopeTransform = null;
         Debug.Log("退出爬绳状态");
     }

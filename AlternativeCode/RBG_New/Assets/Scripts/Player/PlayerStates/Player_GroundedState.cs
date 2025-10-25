@@ -1,4 +1,7 @@
-﻿/// <summary>
+﻿using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
+
+/// <summary>
 /// 玩家地面状态基类
 /// 继承自PlayerEntityState，表示玩家在地面上的所有状态的基类
 /// 处理地面状态通用的输入逻辑：跳跃、攻击、下落检测
