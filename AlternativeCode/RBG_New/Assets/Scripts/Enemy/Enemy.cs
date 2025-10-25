@@ -121,21 +121,21 @@ public class Enemy : Entity
     /// 定义哪些层被认为是玩家对象
     /// </summary>
     [SerializeField]
-    private LayerMask whatIsPlayer_;
+    protected LayerMask whatIsPlayer_;
 
     /// <summary>
     /// 玩家检测点
     /// 用于发射玩家检测射线的起始位置
     /// </summary>
     [SerializeField]
-    private Transform playerCheck_;
+    protected Transform playerCheck_;
 
     /// <summary>
     /// 玩家检测距离
     /// 敌人能够检测到玩家的最大距离
     /// </summary>
     [SerializeField]
-    private float playerCheckDistance_ = 5.0f;
+    protected float playerCheckDistance_ = 5.0f;
 
     /// <summary>
     /// 玩家引用
@@ -163,7 +163,7 @@ public class Enemy : Entity
     {
         if (player == null)
         {
-            player = GetDetectedPlayer().transform;
+            player = GetDetectedPlayer();
         }
         return player;
     }
@@ -241,7 +241,7 @@ public class Enemy : Entity
     /// 返回检测结果，如果没有检测到玩家或被障碍物阻挡则返回空结果
     /// </summary>
     /// <returns>射线检测结果，包含玩家信息或空结果</returns>
-    public RaycastHit2D GetDetectedPlayer()
+    public virtual Transform GetDetectedPlayer()
     {
         // 发射射线检测玩家和地面
         RaycastHit2D result = Physics2D.Raycast(
@@ -258,7 +258,7 @@ public class Enemy : Entity
         {
             return default;
         }
-        return result;
+        return result.transform;
     }
 
     /// <summary>

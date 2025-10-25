@@ -7,7 +7,7 @@ using UnityEngine;
 /// 管理Boss的特殊AI行为、技能系统和战斗区域控制
 /// 与普通敌人不同，Boss具有更复杂的技能组合和战斗机制
 /// 支持战斗区域限制、血量恢复、技能冷却等高级功能
-/// 
+///
 /// Unity Inspector配置说明：
 /// 1. 继承所有Enemy的配置项
 /// 2. Boss Detection Range: Boss的玩家检测范围（触发战斗）
@@ -89,10 +89,12 @@ public class Boss : Enemy
     /// 战斗状态标志 - 是否处于战斗中
     /// </summary>
     private bool inBattle = false;
-    #endregion
 
-    #region 技能系统
-    [Header("Boss技能系统")]
+
+#endregion
+
+#region 技能系统
+[Header("Boss技能系统")]
     /// <summary>
     /// Boss技能数组 - 所有技能由此数组管理
     /// 每个技能自己管理冷却时间和触发条件
@@ -184,7 +186,6 @@ public class Boss : Enemy
         // 创建必要的Enemy状态
         attackState = new Enemy_AttackState(this, stateMachine, "isAttack");
         stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
-
 
         // 设置战斗状态
         OnFightState = chaseState;
@@ -287,8 +288,6 @@ public class Boss : Enemy
         return null;
     }
 
-
-
     /// <summary>
     /// 使用技能
     /// 切换到指定技能状态并记录使用时间
@@ -348,6 +347,12 @@ public class Boss : Enemy
 
             Debug.Log($"[Boss] {bossName} 退出战斗模式，准备回归！");
         }
+    }
+    public Vector2 GetBossPositionLimitX()
+    {
+        float leftLimit = originalPosition.x - bossBattleAreaRadius;
+        float rightLimit = originalPosition.x + bossBattleAreaRadius;
+        return new Vector2(leftLimit, rightLimit);
     }
 
     /// <summary>
@@ -436,10 +441,14 @@ public class Boss : Enemy
         }
     }
 
+
     #region 公共访问方法
     public string GetBossName() => bossName;
+
     public Vector3 GetOriginalPosition() => originalPosition;
+
     public float GetReturnSpeed() => returnSpeed;
+
     public bool IsInBattle() => inBattle;
     #endregion
 
@@ -562,4 +571,19 @@ public class Boss : Enemy
         Debug.Log($"[Boss] {bossName} 正在被销毁，堆栈如下：\n{Environment.StackTrace}", this);
     }
     #endregion
+
+    public override Transform GetDetectedPlayer()
+    {
+        //// 发射射线检测玩家和地面
+        var result = Physics2D.OverlapCircle(
+            playerCheck_.position,
+            bossDetectionRange,
+            whatIsPlayer_
+        );
+        if (result != null && result.CompareTag("Player"))
+        {
+            return result.transform;
+        }
+        return default;
+    }
 }
