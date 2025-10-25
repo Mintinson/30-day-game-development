@@ -1249,12 +1249,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a364c49b9d140a34fac1519313b96dd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossNameText: {fileID: 2477005305809120920}
-  healthBarSlider: {fileID: 0}
-  bossUIPanel: {fileID: 3390790731956011193}
-  healthText: {fileID: 0}
-  canvasGroup: {fileID: 0}
-  fadeSpeed: 2
+  bossNameText_: {fileID: 0}
+  healthBarSlider_: {fileID: 0}
+  bossUIPanel_: {fileID: 0}
+  healthText_: {fileID: 0}
+  canvasGroup_: {fileID: 0}
+  fadeSpeed_: 2
   fullHealthColor: {r: 0, g: 1, b: 0, a: 1}
   halfHealthColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lowHealthColor: {r: 1, g: 0, b: 0, a: 1}
@@ -3372,12 +3372,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a364c49b9d140a34fac1519313b96dd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossNameText: {fileID: 0}
-  healthBarSlider: {fileID: 0}
-  bossUIPanel: {fileID: 0}
-  healthText: {fileID: 0}
-  canvasGroup: {fileID: 0}
-  fadeSpeed: 2
+  bossNameText_: {fileID: 0}
+  healthBarSlider_: {fileID: 0}
+  bossUIPanel_: {fileID: 0}
+  healthText_: {fileID: 0}
+  canvasGroup_: {fileID: 0}
+  fadeSpeed_: 2
   fullHealthColor: {r: 0, g: 1, b: 0, a: 1}
   halfHealthColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lowHealthColor: {r: 1, g: 0, b: 0, a: 1}
