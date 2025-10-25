@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -201,9 +202,9 @@ public class GameManager : MonoBehaviour, ISaveable
         string currentScene = SceneManager.GetActiveScene().name;
 
         // 不保存主菜单场景的数据
-        if (currentScene == "MainMenu")
+        if (currentScene == "主界面")
         {
-            Debug.Log("Skipping save for MainMenu scene");
+            Debug.Log("Skipping save for 主界面 scene");
             return;
         }
         
@@ -275,5 +276,12 @@ public class GameManager : MonoBehaviour, ISaveable
     {
         return dataLoaded;
     }
+
     #endregion
+
+
+    internal void ContinuePlay()
+    {
+        ChangeScene(GetLastScenePlayed(), RespawnType.None);
+    }
 }

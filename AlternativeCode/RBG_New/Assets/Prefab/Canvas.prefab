@@ -1249,9 +1249,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a364c49b9d140a34fac1519313b96dd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossNameText_: {fileID: 0}
+  bossNameText_: {fileID: 2477005305809120920}
   healthBarSlider_: {fileID: 0}
-  bossUIPanel_: {fileID: 0}
+  bossUIPanel_: {fileID: 3390790731956011193}
   healthText_: {fileID: 0}
   canvasGroup_: {fileID: 0}
   fadeSpeed_: 2
@@ -1800,7 +1800,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 48.298218, y: -36.298264}
+  m_AnchoredPosition: {x: 48.298218, y: -36.298294}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6845330171261069898
@@ -2645,7 +2645,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.999924, y: -63.5}
+  m_AnchoredPosition: {x: -56.000076, y: -63.5}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2887085482327688201
@@ -3281,6 +3281,7 @@ GameObject:
   - component: {fileID: 2898969071874828269}
   - component: {fileID: 3940258660229006233}
   - component: {fileID: 861450338741976075}
+  - component: {fileID: 787893522469268999}
   m_Layer: 5
   m_Name: UI_HealthBar
   m_TagString: Untagged
@@ -3361,6 +3362,27 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &861450338741976075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7946311353137290352}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a364c49b9d140a34fac1519313b96dd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossNameText_: {fileID: 0}
+  healthBarSlider_: {fileID: 0}
+  bossUIPanel_: {fileID: 0}
+  healthText_: {fileID: 0}
+  canvasGroup_: {fileID: 0}
+  fadeSpeed_: 2
+  fullHealthColor: {r: 0, g: 1, b: 0, a: 1}
+  halfHealthColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lowHealthColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &787893522469268999
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3530,7 +3552,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -160.29834, y: -36.298233}
+  m_AnchoredPosition: {x: -160.29828, y: -36.298233}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1898587913858943520

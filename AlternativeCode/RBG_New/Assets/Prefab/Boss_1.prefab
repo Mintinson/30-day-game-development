@@ -400,7 +400,7 @@ MonoBehaviour:
   whatIsPlayer_:
     serializedVersion: 2
     m_Bits: 128
-  playerCheck_: {fileID: 5674911655549921643}
+  playerCheck_: {fileID: 5246222560361063633}
   playerCheckDistance_: 5
   stunnedDuration: 1
   stunnedVelocity: {x: 0, y: 0}
@@ -410,7 +410,7 @@ MonoBehaviour:
   bossBattleAreaRadius: 15
   returnSpeed: 3
   globalSkillInterval: 3
-  waveChargeSpeed: 10
+  waveChargeSpeed: 20
   waveChargeDamage: 3
   waveChargeCooldown: 5
   jumpHeight: 15
