@@ -5,7 +5,7 @@
 /// 用于Boss技能3的远程炮弹攻击
 /// 炮弹会向目标位置飞行，命中目标后造成伤害并销毁
 /// 支持慢速飞行，给玩家躲避的机会
-/// 
+///
 /// Unity Inspector配置说明：
 /// 1. 将此脚本添加到炮弹预制体上
 /// 2. 炮弹预制体需要包含：
@@ -161,7 +161,9 @@ public class Boss_Projectile : MonoBehaviour
 
         isInitialized_ = true;
 
-        Debug.Log($"[Boss_Projectile] 炮弹已初始化，目标位置: {target}, 伤害: {damage}，重力已关闭");
+        Debug.Log(
+            $"[Boss_Projectile] 炮弹已初始化，目标位置: {target}, 伤害: {damage}，重力已关闭"
+        );
     }
 
     /// <summary>
@@ -180,8 +182,10 @@ public class Boss_Projectile : MonoBehaviour
             HitPlayer(other);
         }
         // 检查是否碰撞地面或墙体
-        else if (other.gameObject.layer == LayerMask.NameToLayer("Ground") ||
-       other.gameObject.layer == LayerMask.NameToLayer("Wall"))
+        else if (
+            other.gameObject.layer == LayerMask.NameToLayer("Ground")
+            || other.gameObject.layer == LayerMask.NameToLayer("Wall")
+        )
         {
             HitEnvironment();
         }
@@ -253,7 +257,7 @@ public class Boss_Projectile : MonoBehaviour
             transform.position,
             explosionRadius_,
             LayerMask.GetMask("Player")
-     );
+        );
 
         foreach (Collider2D target in targetsInRange)
         {
@@ -280,7 +284,11 @@ public class Boss_Projectile : MonoBehaviour
     {
         if (hitEffectPrefab_ != null)
         {
-            GameObject effect = Instantiate(hitEffectPrefab_, transform.position, Quaternion.identity);
+            GameObject effect = Instantiate(
+                hitEffectPrefab_,
+                transform.position,
+                Quaternion.identity
+            );
 
             // 自动销毁特效（如果特效没有自己的销毁逻辑）
             Destroy(effect, 2f);
@@ -294,7 +302,11 @@ public class Boss_Projectile : MonoBehaviour
     {
         if (explosionEffectPrefab_ != null)
         {
-            GameObject effect = Instantiate(explosionEffectPrefab_, transform.position, Quaternion.identity);
+            GameObject effect = Instantiate(
+                explosionEffectPrefab_,
+                transform.position,
+                Quaternion.identity
+            );
 
             // 自动销毁特效
             Destroy(effect, 2f);
@@ -313,7 +325,9 @@ public class Boss_Projectile : MonoBehaviour
             PlayExplosionEffect();
         }
 
-        Debug.Log($"[Boss_Projectile] 炮弹销毁，命中目标: {hitTarget}，存活时间: {aliveTime_:F1}秒");
+        Debug.Log(
+            $"[Boss_Projectile] 炮弹销毁，命中目标: {hitTarget}，存活时间: {aliveTime_:F1}秒"
+        );
 
         // 销毁炮弹对象
         Destroy(gameObject);
