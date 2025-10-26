@@ -128,8 +128,8 @@ public abstract class Boss : Enemy, ICounterable
     public Action<Boss> OnBossDeath;
     #endregion
 
-    [Header("清除瓦片")]
-    public ClearAllTiles cleartiles;
+    //[Header("清除瓦片")]
+    //public ClearAllTiles cleartiles;
     /// <summary>
     /// Boss初始化
     /// </summary>
@@ -379,7 +379,7 @@ public abstract class Boss : Enemy, ICounterable
         //    Debug.LogError($"[Boss] {bossName} 死亡状态或状态机为空！");
         //}
         base.Die();
-        cleartiles.ClearAll();
+        //cleartiles.ClearAll();
         Debug.Log($"[Boss] {bossName} 已被击败！");
     }
 
