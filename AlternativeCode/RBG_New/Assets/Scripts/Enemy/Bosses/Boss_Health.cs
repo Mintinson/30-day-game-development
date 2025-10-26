@@ -129,12 +129,11 @@ public class Boss_Health : Enemy_Health
             EnterBerserkState();
         }
     }
-
     /// <summary>
     /// 中血量反应
     /// Boss血量在30%-60%之间时的反应
     /// </summary>
-    private void OnMidHealthReaction()
+    protected void OnMidHealthReaction()
     {
         Debug.Log($"{boss?.GetBossName() ?? "Boss"} 血量下降，开始认真起来！");
 
@@ -146,7 +145,7 @@ public class Boss_Health : Enemy_Health
     /// 重伤反应
     /// 单次伤害较大时的特殊反应
     /// </summary>
-    private void OnHeavyDamageReaction()
+    protected virtual void OnHeavyDamageReaction()
     {
         Debug.Log($"{boss?.GetBossName() ?? "Boss"} 受到重伤，表现出愤怒！");
 

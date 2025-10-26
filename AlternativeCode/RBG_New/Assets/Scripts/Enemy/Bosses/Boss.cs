@@ -15,7 +15,7 @@ using UnityEngine;
 /// 4. Original Position: Boss的初始位置（用于脱战后回归）
 /// 5. Skills: Boss技能数组，自动管理冷却和触发条件
 /// </summary>
-public class Boss : Enemy
+public abstract class Boss : Enemy, ICounterable
 {
     #region 单例保护
     /// <summary>
@@ -90,16 +90,15 @@ public class Boss : Enemy
     /// </summary>
     private bool inBattle = false;
 
+    #endregion
 
-#endregion
-
-#region 技能系统
-[Header("Boss技能系统")]
+    #region 技能系统
+    [Header("Boss技能系统")]
     /// <summary>
     /// Boss技能数组 - 所有技能由此数组管理
     /// 每个技能自己管理冷却时间和触发条件
     /// </summary>
-    private List<EnemySkillState> bossSkills = new List<EnemySkillState>();
+    protected List<EnemySkillState> bossSkills_ = new();
 
     /// <summary>
     /// 技能使用间隔 - 防止连续使用技能
@@ -126,29 +125,7 @@ public class Boss : Enemy
     /// <summary>
     /// Boss死亡事件
     /// </summary>
-    public System.Action<Boss> OnBossDeath;
-    #endregion
-
-    #region Boss技能参数 - 供技能状态使用
-    [Header("技能1 - 波涛冲锋")]
-    public float waveChargeSpeed = 10.0f;
-    public float waveChargeDamage = 3.0f;
-    public float waveChargeCooldown = 5.0f;
-
-    [Header("技能2 - 跳跃重击")]
-    public float jumpHeight = 8.0f;
-    public float slamRange = 3.0f;
-    public float slamDamage = 3.0f;
-    public float jumpSlamCooldown = 8.0f;
-
-    [Header("技能3 - 远程炮弹")]
-    public float floatHeight = 8.0f;
-    public GameObject projectilePrefab;
-    public Transform firePoint;
-    public int projectileCount = 3;
-    public float projectileDamage = 4.0f;
-    public float projectileInterval = 0.5f;
-    public float projectileCooldown = 10.0f;
+    public Action<Boss> OnBossDeath;
     #endregion
 
     /// <summary>
@@ -180,9 +157,6 @@ public class Boss : Enemy
         returnState = new Boss_ReturnState(this, stateMachine, "isReturning");
         deathState = new Boss_DeathState(this, stateMachine, "isDead");
 
-        // 创建Boss技能并添加到技能数组
-        InitializeBossSkills();
-
         // 创建必要的Enemy状态
         attackState = new Enemy_AttackState(this, stateMachine, "isAttack");
         stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
@@ -191,37 +165,56 @@ public class Boss : Enemy
         OnFightState = chaseState;
         normalState = guardState;
 
-        Debug.Log($"[Boss] {bossName} 初始化完成，共有 {bossSkills.Count} 个技能");
+        // 创建Boss技能并添加到技能数组
+        InitializeBossSkills();
+
+        Debug.Log($"[Boss] {bossName} 初始化完成，共有 {bossSkills_.Count} 个技能");
+    }
+
+    /// <summary>
+    /// 获取Boss技能列表
+    /// 供子类访问和扩展技能列表
+    /// </summary>
+    /// <returns>Boss技能列表</returns>
+    protected virtual List<EnemySkillState> GetBossSkillsList()
+    {
+        return bossSkills_;
     }
 
     /// <summary>
     /// 初始化Boss技能
     /// 创建所有技能实例并添加到技能数组
+    /// 子类可以重写此方法来添加自定义技能
     /// </summary>
-    private void InitializeBossSkills()
+    protected abstract void InitializeBossSkills();
+
+    /// <summary>
+    /// 处理弹反攻击
+    /// 当Boss被玩家成功弹反时调用
+    /// 子类可以重写此方法添加特殊的弹反处理逻辑
+    /// </summary>
+    public virtual void HandleCounterAttack()
     {
-        // 创建技能1 - 波涛冲锋
-        var skill1 = new Boss_Skill1State(this, stateMachine, "isUsingSkill1");
-        bossSkills.Add(skill1);
+        // 切换到眩晕状态
+        if (stunnedState != null && stateMachine != null)
+        {
+            stateMachine.ChangeState(stunnedState);
+        }
 
-        // 创建技能2 - 跳跃重击
-        var skill2 = new Boss_Skill2State(this, stateMachine, "isUsingSkill2");
-        bossSkills.Add(skill2);
-
-        // 创建技能3 - 远程炮弹
-        var skill3 = new Boss_Skill3State(this, stateMachine, "isUsingSkill3");
-        bossSkills.Add(skill3);
-
-        Debug.Log($"[Boss] 技能初始化完成: {bossSkills.Count} 个技能已创建");
+        Debug.Log($"[Boss] {bossName} 被弹反，进入眩晕状态");
     }
+    private void OnValidate()
+    {
 
+        gameObject.name = "Boss_" + bossName;
+    }
     /// <summary>
     /// Boss启动初始化
     /// </summary>
     protected override void Start()
     {
         base.Start();
-        stateMachine.Initialize(guardState);
+        stateMachine.Initialize(normalState);
     }
 
     /// <summary>
@@ -258,9 +251,9 @@ public class Boss : Enemy
         }
 
         // 收集所有可用技能
-        List<EnemySkillState> availableSkills = new List<EnemySkillState>();
+        List<EnemySkillState> availableSkills = new();
 
-        foreach (var skill in bossSkills)
+        foreach (var skill in bossSkills_)
         {
             // 检查技能冷却 - 修复逻辑错误
             if (!skill.FinishCooldown(currentTime))
@@ -310,7 +303,7 @@ public class Boss : Enemy
     public void UpdateAllSkillsCooldown()
     {
         lastGlobalSkillTime = Time.time;
-        foreach (var skill in bossSkills)
+        foreach (var skill in bossSkills_)
         {
             skill.UpdateUsedTime(lastGlobalSkillTime);
         }
@@ -348,11 +341,20 @@ public class Boss : Enemy
             Debug.Log($"[Boss] {bossName} 退出战斗模式，准备回归！");
         }
     }
-    public Vector2 GetBossPositionLimitX()
+
+    /// <summary>
+    /// 获取Boss位置X轴限制范围
+    /// 返回Boss可移动的X轴范围[最小值, 最大值]
+    /// 子类可以重写此方法自定义范围限制
+    /// </summary>
+    /// <returns>X轴位置范围数组[min, max]</returns>
+    public virtual float[] GetBossPositionLimitX()
     {
-        float leftLimit = originalPosition.x - bossBattleAreaRadius;
-        float rightLimit = originalPosition.x + bossBattleAreaRadius;
-        return new Vector2(leftLimit, rightLimit);
+        // 基于战斗区域计算位置限制
+        float minX = originalPosition.x - bossBattleAreaRadius;
+        float maxX = originalPosition.x + bossBattleAreaRadius;
+
+        return new float[] { minX, maxX };
     }
 
     /// <summary>
@@ -441,7 +443,6 @@ public class Boss : Enemy
         }
     }
 
-
     #region 公共访问方法
     public string GetBossName() => bossName;
 
@@ -468,13 +469,6 @@ public class Boss : Enemy
         Gizmos.color = Color.blue;
         Vector3 center = Application.isPlaying ? originalPosition : transform.position;
         Gizmos.DrawWireSphere(center, bossBattleAreaRadius);
-
-        // 绘制技能范围提示
-        if (slamRange > 0)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, slamRange);
-        }
     }
 
     /// <summary>
@@ -491,7 +485,7 @@ public class Boss : Enemy
             RestoreFullHealth();
 
             // 重置所有技能冷却
-            foreach (var skill in bossSkills)
+            foreach (var skill in bossSkills_)
             {
                 skill.UpdateUsedTime(-999f);
             }
@@ -586,4 +580,29 @@ public class Boss : Enemy
         }
         return default;
     }
+
+    #region ICounterable接口实现
+    /// <summary>
+    /// 是否可以被弹反
+    /// Boss在攻击状态时可以被弹反
+    /// </summary>
+    public bool CanBeCountered
+    {
+        get
+        {
+            // Boss在攻击状态或使用某些技能时可以被弹反
+            return stateMachine?.currentState == attackState
+                || (stateMachine?.currentState is EnemySkillState && canBeStunned);
+        }
+    }
+
+    /// <summary>
+    /// 处理弹反
+    /// 实现ICounterable接口，当被玩家弹反时调用
+    /// </summary>
+    public void HandleCounter()
+    {
+        HandleCounterAttack();
+    }
+    #endregion
 }

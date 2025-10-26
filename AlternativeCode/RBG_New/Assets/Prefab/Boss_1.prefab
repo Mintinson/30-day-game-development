@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6176ad0ff2f4c5747b5db97cacc165dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetBoss_: {fileID: 1628563096231597283}
+  targetBoss_: {fileID: 0}
   autoFindBoss: 1
   eventDelay_: 2
   triggerOnce_: 1
@@ -271,13 +271,13 @@ GameObject:
   - component: {fileID: 5246222560361063633}
   - component: {fileID: 5908093255076314341}
   - component: {fileID: 7123725698791374561}
-  - component: {fileID: 1628563096231597283}
   - component: {fileID: 7718559759954812480}
   - component: {fileID: 2699571179341189934}
   - component: {fileID: 4878061126654236055}
   - component: {fileID: 8455129339033702449}
+  - component: {fileID: 2644426468295202943}
   m_Layer: 8
-  m_Name: Boss_1
+  m_Name: Boss_Ghost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -365,65 +365,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.59420824, y: 0.038559854}
   m_Size: {x: 1.1552095, y: 1.9598862}
   m_Direction: 0
---- !u!114 &1628563096231597283
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046579010907772332}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc6bec784dc85cb44843a1e4ef153d3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isTouchingWall: 0
-  groundDistance: 1.1
-  wallDistance: 1.3
-  whatIsGround_:
-    serializedVersion: 2
-    m_Bits: 64
-  groundCheck_: {fileID: 3666672836514469817}
-  primaryWallCheck_: {fileID: 2947665850336963725}
-  secondaryWallCheck_: {fileID: 2947665850336963725}
-  wallDamping: 0.5
-  wallJumpForce: {x: 5, y: 10}
-  speed: {x: 0, y: 0}
-  moveSpeed: 1.5
-  idleDuration: 2
-  moveAnimSpeed: 1
-  battleMoveSpeed: 3
-  attackDistance: 1.5
-  battleTimeDuration: 5
-  minRetreatDistance: 1
-  retreatVelocity: {x: 0, y: 0}
-  whatIsPlayer_:
-    serializedVersion: 2
-    m_Bits: 128
-  playerCheck_: {fileID: 5246222560361063633}
-  playerCheckDistance_: 5
-  stunnedDuration: 1
-  stunnedVelocity: {x: 0, y: 0}
-  enableSingleton: 0
-  bossName: Ghost
-  bossDetectionRange: 8
-  bossBattleAreaRadius: 15
-  returnSpeed: 3
-  globalSkillInterval: 3
-  waveChargeSpeed: 20
-  waveChargeDamage: 3
-  waveChargeCooldown: 5
-  jumpHeight: 15
-  slamRange: 3
-  slamDamage: 4
-  jumpSlamCooldown: 8
-  floatHeight: 8
-  projectilePrefab: {fileID: 8140786702492834450, guid: 8dd1b08b984691f4787efb45948cb3ac, type: 3}
-  firePoint: {fileID: 5246222560361063633}
-  projectileCount: 3
-  projectileDamage: 4
-  projectileInterval: 0.5
-  projectileCooldown: 10
 --- !u!114 &7718559759954812480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,6 +498,65 @@ MonoBehaviour:
   chillVFX_: {r: 0, g: 1, b: 1, a: 1}
   burnVFX_: {r: 1, g: 0, b: 0, a: 1}
   attackAlert_: {fileID: 0}
+--- !u!114 &2644426468295202943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046579010907772332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d70e99d18334e9e4ab91e76cd35bc31b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTouchingWall: 0
+  groundDistance: 1.3
+  wallDistance: 1.3
+  whatIsGround_:
+    serializedVersion: 2
+    m_Bits: 0
+  groundCheck_: {fileID: 3666672836514469817}
+  primaryWallCheck_: {fileID: 2947665850336963725}
+  secondaryWallCheck_: {fileID: 2947665850336963725}
+  wallDamping: 0.5
+  wallJumpForce: {x: 5, y: 10}
+  speed: {x: 0, y: 0}
+  moveSpeed: 1.5
+  idleDuration: 2
+  moveAnimSpeed: 1
+  battleMoveSpeed: 3
+  attackDistance: 1.5
+  battleTimeDuration: 5
+  minRetreatDistance: 1
+  retreatVelocity: {x: 0, y: 0}
+  whatIsPlayer_:
+    serializedVersion: 2
+    m_Bits: 0
+  playerCheck_: {fileID: 5674911655549921643}
+  playerCheckDistance_: 5
+  stunnedDuration: 1
+  stunnedVelocity: {x: 0, y: 0}
+  enableSingleton: 0
+  bossName: Ghost
+  bossDetectionRange: 8
+  bossBattleAreaRadius: 15
+  returnSpeed: 2
+  globalSkillInterval: 2
+  waveChargeSpeed: 10
+  waveChargeDamage: 3
+  waveChargeCooldown: 5
+  jumpHeight: 8
+  slamRange: 3
+  slamDamage: 3
+  jumpSlamCooldown: 8
+  floatHeight: 8
+  projectilePrefab: {fileID: 8140786702492834450, guid: 8dd1b08b984691f4787efb45948cb3ac, type: 3}
+  firePoint: {fileID: 5246222560361063633}
+  projectileCount: 3
+  projectileDamage: 4
+  projectileInterval: 0.5
+  projectileCooldown: 10
 --- !u!1 &3564774560544335393
 GameObject:
   m_ObjectHideFlags: 0

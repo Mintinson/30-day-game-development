@@ -10,7 +10,7 @@
 /// 2. 冲锋阶段：Boss高速移动并检测碰撞伤害
 /// 3. 恢复阶段：Boss从冲锋状态恢复，返回Chase状态
 /// </summary>
-public class Boss_Skill1State : EnemySkillState
+public class GhostSkill_ChargeState : EnemySkillState
 {
     #region 技能阶段枚举
     /// <summary>
@@ -54,7 +54,7 @@ public class Boss_Skill1State : EnemySkillState
     /// <summary>
     /// Boss引用
     /// </summary>
-    private Boss boss_;
+    private GhostBoss boss_;
     #endregion
 
     #region 技能参数
@@ -85,10 +85,10 @@ public class Boss_Skill1State : EnemySkillState
     /// <param name="enemy">敌人对象引用</param>
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">动画布尔参数名</param>
-    public Boss_Skill1State(Enemy enemy, StateMachine stateMachine, string animBoolName)
+    public GhostSkill_ChargeState(Enemy enemy, StateMachine stateMachine, string animBoolName)
         : base(enemy, stateMachine, animBoolName)
     {
-        boss_ = enemy as Boss;
+        boss_ = enemy as GhostBoss;
 
         // 设置冷却时间
         coolDown_ = boss_?.waveChargeCooldown ?? 5f;

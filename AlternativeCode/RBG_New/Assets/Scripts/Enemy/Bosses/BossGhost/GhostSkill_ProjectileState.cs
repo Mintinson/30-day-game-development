@@ -13,7 +13,7 @@ using UnityEngine;
 /// 4. 下降阶段：Boss从空中降落
 /// 5. 恢复阶段：Boss恢复后返回Chase状态
 /// </summary>
-public class Boss_Skill3State : EnemySkillState
+public class GhostSkill_ProjectileState : EnemySkillState
 {
     #region 技能阶段枚举
     /// <summary>
@@ -63,7 +63,7 @@ public class Boss_Skill3State : EnemySkillState
     /// <summary>
     /// Boss引用
     /// </summary>
-    private Boss boss_;
+    private GhostBoss boss_;
 
     /// <summary>
     /// 原始重力系数
@@ -114,15 +114,15 @@ public class Boss_Skill3State : EnemySkillState
     /// <param name="enemy">敌人对象引用</param>
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">动画布尔参数名</param>
-    public Boss_Skill3State(Enemy enemy, StateMachine stateMachine, string animBoolName)
+    public GhostSkill_ProjectileState(Enemy enemy, StateMachine stateMachine, string animBoolName)
             : base(enemy, stateMachine, animBoolName)
     {
-        boss_ = enemy as Boss;
+        boss_ = enemy as GhostBoss;
 
         // 设置冷却时间
         coolDown_ = boss_?.projectileCooldown ?? 10f;
 
-        Debug.Log($"[Boss_Skill3State] 远程炮弹技能创建，冷却时间: {coolDown_}秒");
+        Debug.Log($"[GhostSkill_ProjectileState] 远程炮弹技能创建，冷却时间: {coolDown_}秒");
     }
 
     /// <summary>
