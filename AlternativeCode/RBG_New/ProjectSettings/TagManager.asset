@@ -60,3 +60,6 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: SortingTexture
+    uniqueID: 2170987531
+    locked: 0
