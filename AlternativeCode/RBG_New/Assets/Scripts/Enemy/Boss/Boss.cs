@@ -151,6 +151,8 @@ public class Boss : Enemy
     public float projectileCooldown = 10.0f;
     #endregion
 
+    [Header("清除瓦片")]
+    public ClearAllTiles cleartiles;
     /// <summary>
     /// Boss初始化
     /// </summary>
@@ -375,7 +377,7 @@ public class Boss : Enemy
         //    Debug.LogError($"[Boss] {bossName} 死亡状态或状态机为空！");
         //}
         base.Die();
-
+        cleartiles.ClearAll();
         Debug.Log($"[Boss] {bossName} 已被击败！");
     }
 
