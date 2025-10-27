@@ -533,21 +533,21 @@ MonoBehaviour:
   retreatVelocity: {x: 0, y: 0}
   whatIsPlayer_:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   playerCheck_: {fileID: 5674911655549921643}
-  playerCheckDistance_: 5
+  playerCheckDistance_: 4.85
   stunnedDuration: 1
   stunnedVelocity: {x: 0, y: 0}
   enableSingleton: 0
   bossName: Ghost
-  bossDetectionRange: 8
-  bossBattleAreaRadius: 15
+  bossDetectionRange: 11.1
+  bossBattleAreaRadius: 14.4
   returnSpeed: 2
   globalSkillInterval: 2
   waveChargeSpeed: 10
   waveChargeDamage: 3
   waveChargeCooldown: 5
-  jumpHeight: 8
+  jumpHeight: 15
   slamRange: 3
   slamDamage: 3
   jumpSlamCooldown: 8

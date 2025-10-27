@@ -211,6 +211,7 @@ public class Boss_Projectile : MonoBehaviour
 
                 // 播放命中特效
                 PlayHitEffect();
+                PlayExplosionEffect();
 
                 // 处理爆炸伤害（如果有）
                 if (explosionRadius_ > 0)

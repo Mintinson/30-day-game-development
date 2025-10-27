@@ -344,6 +344,16 @@ public abstract class Boss : Enemy, ICounterable
         }
     }
 
+    protected override bool IsInFighting()
+    {
+        //if (stateMachine.currentState == OnFightState
+        //    || stateMachine.currentState == attackState
+        //    || isDead)
+        //return true;
+        return IsInBattle();
+
+    }
+
     /// <summary>
     /// 获取Boss位置X轴限制范围
     /// 返回Boss可移动的X轴范围[最小值, 最大值]

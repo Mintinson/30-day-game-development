@@ -5611,22 +5611,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss_Ghost
       objectReference: {fileID: 0}
-    - target: {fileID: 2644426468295202943, guid: 8876ad787feae83409db647dff3c3600, type: 3}
-      propertyPath: bossDetectionRange
-      value: 11.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2644426468295202943, guid: 8876ad787feae83409db647dff3c3600, type: 3}
-      propertyPath: bossBattleAreaRadius
-      value: 14.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2644426468295202943, guid: 8876ad787feae83409db647dff3c3600, type: 3}
-      propertyPath: playerCheckDistance_
-      value: 4.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 2644426468295202943, guid: 8876ad787feae83409db647dff3c3600, type: 3}
-      propertyPath: whatIsPlayer_.m_Bits
-      value: 128
-      objectReference: {fileID: 0}
     - target: {fileID: 3187907927451310940, guid: 8876ad787feae83409db647dff3c3600, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

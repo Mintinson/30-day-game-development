@@ -177,11 +177,20 @@ public class Enemy : Entity
     public void TryEnterFightState(Transform player)
     {
         // 避免在战斗或攻击状态时重复切换
-        if (stateMachine.currentState == battleState || stateMachine.currentState == attackState || isDead)
+        //if (stateMachine.currentState == battleState || stateMachine.currentState == attackState || isDead)
+        //    return;
+        if (IsInFighting())
+        {
             return;
+        }
 
         this.player = player;
         stateMachine.ChangeState(OnFightState);
+    }
+
+    protected virtual bool IsInFighting()
+    {
+        return stateMachine.currentState == OnFightState || stateMachine.currentState == attackState || isDead;
     }
 
     /// <summary>
