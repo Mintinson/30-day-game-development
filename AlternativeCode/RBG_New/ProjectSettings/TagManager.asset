@@ -18,7 +18,7 @@ TagManager:
   - Chest
   - PlayerInteractable
   - EnemyProjectile
-  - 
+  - Environment
   - 
   - 
   - 
@@ -48,6 +48,9 @@ TagManager:
   - name: ground
     uniqueID: 1667565337
     locked: 0
+  - name: environment
+    uniqueID: 2454392479
+    locked: 0
   - name: chest
     uniqueID: 1831494383
     locked: 0
@@ -57,9 +60,9 @@ TagManager:
   - name: player
     uniqueID: 4250984727
     locked: 0
-  - name: Default
-    uniqueID: 0
-    locked: 0
   - name: SortingTexture
     uniqueID: 2170987531
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
