@@ -87,14 +87,18 @@ public class IceBoss_Health : Boss_Health
         if (attacker == null || iceBoss == null)
             return false;
 
-        Vector3 toAttacker = (attacker.position - transform.position).normalized;
-        Vector3 bossForward = iceBoss.faceRight_ ? Vector3.right : Vector3.left;
+        //Vector3 toAttacker = (attacker.position - transform.position).normalized;
+        //Vector3 bossForward = iceBoss.faceRight_ ? Vector3.right : Vector3.left;
 
-        // 计算攻击方向与Boss朝向的点积
-        float dot = Vector3.Dot(toAttacker, bossForward);
+        //// 计算攻击方向与Boss朝向的点积
+        //float dot = Vector3.Dot(toAttacker, bossForward);
+
+        float threshold = 0.3f;
+        return iceBoss.faceRight_ ? attacker.position.x < transform.position.x - threshold
+                                  : attacker.position.x > transform.position.x + threshold;
 
         // 如果点积小于0，说明攻击来自背后
-        return dot < 0;
+        //return dot < 0;
     }
 
     /// <summary>

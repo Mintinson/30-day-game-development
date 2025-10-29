@@ -73,7 +73,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -43982569
-  m_SortingLayer: -1
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Sprite: {fileID: -1451064116, guid: 4a37e19d313e862438563d966a4e0227, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -336,7 +336,7 @@ MonoBehaviour:
   attackComboWindow: 1
   jumpAttackVelocity: {x: 10, y: -5}
   moveSpeed: 8
-  jumpForce: 11
+  jumpForce: 13
   airDragCoeff: 0.8
   dashSpeed: 20
   dashDuration: 0.25

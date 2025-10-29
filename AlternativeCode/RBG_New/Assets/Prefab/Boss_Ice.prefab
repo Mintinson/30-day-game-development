@@ -31,6 +31,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4785923811146174869}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &623082215391624330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7850977985257654446}
+  - component: {fileID: 4304905679704953017}
+  m_Layer: 8
+  m_Name: AttackAlert
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &7850977985257654446
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623082215391624330}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.04, y: 1.25, z: 0}
+  m_LocalScale: {x: 1.47, y: 1.47, z: 1.47}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 4785923811146174869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &4304905679704953017
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623082215391624330}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: -2005172081
+  m_SortingLayer: -3
+  m_SortingOrder: -1
+  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Color: {r: 0.9748427, g: 0.24217775, b: 0.24217775, a: 0.77254903}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &900853452787589504
 GameObject:
   m_ObjectHideFlags: 0
@@ -42,11 +126,11 @@ GameObject:
   - component: {fileID: 4785923811146174869}
   - component: {fileID: 7113196721447403980}
   - component: {fileID: 975881107918934447}
-  - component: {fileID: 2836320514314146236}
   - component: {fileID: 2428046044889121331}
   - component: {fileID: 3559445997078512167}
   - component: {fileID: 4411177678010925621}
   - component: {fileID: 1624160838610000225}
+  - component: {fileID: 2333374285685722229}
   m_Layer: 8
   m_Name: Boss_Ice
   m_TagString: Untagged
@@ -69,6 +153,7 @@ Transform:
   m_Children:
   - {fileID: 8429010006265457694}
   - {fileID: 5527726060532962305}
+  - {fileID: 7850977985257654446}
   - {fileID: 1292572784602752698}
   - {fileID: 379342235044833188}
   - {fileID: 8992686145256623425}
@@ -136,28 +221,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.0386405, y: -0.23922348}
   m_Size: {x: 3.007102, y: 3.6973515}
   m_Direction: 0
---- !u!114 &2836320514314146236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900853452787589504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2664f9d15cf0bf428aed6aa10bb436a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  stats_: {fileID: 0}
-  currentHp_: 0
-  isDead_: 0
-  knockbackDuration_: 0.2
-  onKnockbackVelocity_: {x: 1.5, y: 2.5}
-  heavyKockbackThreshold_: 0.3
-  headvyKnockbackDuration_: 0.5
-  onHeavyKnockbackVelocity_: {x: 5, y: 5}
-  canRegenerate: 0
-  regenInterval: 1
 --- !u!114 &2428046044889121331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -268,7 +331,7 @@ MonoBehaviour:
   hitVFXColor_: {r: 0.0960997, g: 0.51761955, b: 0.7106918, a: 1}
   chillVFX_: {r: 0, g: 1, b: 1, a: 1}
   burnVFX_: {r: 1, g: 0, b: 0, a: 1}
-  attackAlert_: {fileID: 0}
+  attackAlert_: {fileID: 623082215391624330}
 --- !u!114 &1624160838610000225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,18 +381,40 @@ MonoBehaviour:
   tripleSlashDamageMultiplier: 1.5
   tripleSlashInterval: 0.3
   tripleSlashChargeTime: 1
-  tripleSlashCooldown: 1
+  tripleSlashCooldown: 999
   tripleSlashRange: 4.23
   blinkDistance: 5
   dashSpeed: 12
   dashDamage: 30
   blinkDashCooldown: 999
-  frostWavePrefab: {fileID: 0}
-  frostWaveDuration: 8
-  frostWaveRange: 3
+  frostWavePrefab: {fileID: 8848807375184778078, guid: 3d64835cdcde1fa4aa86d1e36117feb0, type: 3}
+  frostWaveDuration: 3
+  frostWaveRange: 0.7
   backstabProtectionThreshold: 0.33
-  counterStunDuration: 3
-  protectionEffectPrefab: {fileID: 0}
+  counterStunDuration: 1
+  protectionEffect_: {fileID: 0}
+--- !u!114 &2333374285685722229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900853452787589504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fabbf0fc18df4458248eabf2546dec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats_: {fileID: 0}
+  currentHp_: 0
+  isDead_: 0
+  knockbackDuration_: 0.2
+  onKnockbackVelocity_: {x: 1.5, y: 2.5}
+  heavyKockbackThreshold_: 0.3
+  headvyKnockbackDuration_: 0.5
+  onHeavyKnockbackVelocity_: {x: 5, y: 5}
+  canRegenerate: 0
+  regenInterval: 1
 --- !u!1 &3188673224978741260
 GameObject:
   m_ObjectHideFlags: 0

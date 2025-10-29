@@ -29,6 +29,8 @@ public class Boss_AttackEvent : BasicAttackEvent
     /// </summary>
     private Entity_Coombat bossEntityCombat;
 
+    private Enemy_VFX enemyVFX_;
+
     /// <summary>
     /// Boss攻击事件组件初始化
     /// 重写基类的Awake方法，确保获取正确的组件引用
@@ -39,7 +41,9 @@ public class Boss_AttackEvent : BasicAttackEvent
         
         // 直接获取战斗组件引用
         bossEntityCombat = GetComponentInParent<Entity_Coombat>();
-        
+
+        enemyVFX_ = GetComponentInParent<Enemy_VFX>();
+
         // 验证是否正确获取了Boss组件
         if (boss == null)
         {
@@ -276,5 +280,19 @@ public class Boss_AttackEvent : BasicAttackEvent
         
         // 可以添加受伤时的特殊效果
         // 例如：Boss愤怒表现、防御姿态等
+    }
+
+    private void EnableCounterWindow()
+    {
+        boss.SetCounterable(true);
+        enemyVFX_.SetAttackAlert(true);
+
+    }
+
+    private void DisableCounterWindow()
+    {
+        boss.SetCounterable(false);
+        enemyVFX_.SetAttackAlert(false);
+
     }
 }
