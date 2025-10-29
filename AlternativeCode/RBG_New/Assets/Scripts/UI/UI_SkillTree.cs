@@ -52,4 +52,10 @@ public class UI_SkillTree : MonoBehaviour
             node.UpdateAllConnections();
         }
     }
+
+    // 新增：提供一个公共方法，返回当前技能点数
+    public int GetSkillPoints()
+    {
+        return skillPoints;
+    }
 }
