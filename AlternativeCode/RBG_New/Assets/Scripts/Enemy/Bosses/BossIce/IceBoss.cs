@@ -230,12 +230,13 @@ public class IceBoss : Boss
         backstabProtectionActive_ = true;
 
         // 创建防护特效
-        //if (protectionEffectPrefab != null)
-        //{
+        if (protectionEffect_ != null)
+        { 
+            //{
             protectionEffect_?.SetActive(true);
             //protectionEffect_ = Instantiate(protectionEffectPrefab, effectPosition_.position, Quaternion.identity);
             //position, Quaternion.identity
-        //}
+        }
 
         OnBackstabProtectionActivated?.Invoke(this);
         Debug.Log($"[IceBoss] 背刺防护已激活！");
@@ -252,11 +253,11 @@ public class IceBoss : Boss
         // 销毁防护特效
         if (protectionEffect_ != null)
         {
-            //Destroy(protectionEffect_);
-            protectionEffect_.SetActive(false);
+            Destroy(protectionEffect_);
+            //protectionEffect_.SetActive(false);
             //protectionEffect_ = null;
+            GetComponentInChildren<Enemy_VFX>().SetAttackAlert(false);
         }
-
         OnBackstabProtectionDeactivated?.Invoke(this);
 
         if (duration > 0f)

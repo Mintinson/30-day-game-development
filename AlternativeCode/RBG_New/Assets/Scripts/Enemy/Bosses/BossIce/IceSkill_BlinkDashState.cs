@@ -121,7 +121,7 @@ public class IceSkill_BlinkDashState : EnemySkillState
     /// 波纹生成时间间隔
     /// 防止波纹生成过于频繁
     /// </summary>
-    private const float WAVE_CREATE_INTERVAL = 0.2f;
+    private const float WAVE_CREATE_INTERVAL = 0.1f;
     #endregion
 
     /// <summary>
@@ -153,8 +153,8 @@ public class IceSkill_BlinkDashState : EnemySkillState
 
         // 获取到玩家的距离
         float distanceToPlayer = Vector3.Distance(
-       iceBoss_.transform.position,
-        iceBoss_.player.position
+            iceBoss_.transform.position,
+            iceBoss_.player.position
         );
 
         // 极近距离条件
@@ -171,7 +171,7 @@ public class IceSkill_BlinkDashState : EnemySkillState
         if (canUse)
         {
             Debug.Log(
-      $"[IceSkill_BlinkDashState] 闪烁冲刺触发条件满足: 距离={distanceToPlayer:F1}, 在地面={isGrounded}, 有闪烁空间={hasBlinkSpace}"
+                $"[IceSkill_BlinkDashState] 闪烁冲刺触发条件满足: 距离={distanceToPlayer:F1}, 在地面={isGrounded}, 有闪烁空间={hasBlinkSpace}"
             );
         }
 
@@ -194,10 +194,10 @@ public class IceSkill_BlinkDashState : EnemySkillState
         // 检查闪烁位置是否有障碍物
         RaycastHit2D hit = Physics2D.Raycast(
             iceBoss_.transform.position,
- awayDirection,
-  iceBoss_.blinkDistance,
-LayerMask.GetMask("Ground", "Wall")
-  );
+            awayDirection,
+            iceBoss_.blinkDistance,
+            LayerMask.GetMask("Ground", "Wall")
+        );
 
         return hit.collider == null;
     }
@@ -212,8 +212,8 @@ LayerMask.GetMask("Ground", "Wall")
             return Vector3.left;
 
         Vector3 awayFromPlayer = (
-                iceBoss_.transform.position - iceBoss_.player.position
-            ).normalized;
+            iceBoss_.transform.position - iceBoss_.player.position
+        ).normalized;
 
         return new Vector3(awayFromPlayer.x, 0, 0); // 只考虑水平方向
     }
@@ -356,15 +356,15 @@ LayerMask.GetMask("Ground", "Wall")
         if (phaseTimer_ >= CHARGE_DURATION)
         {
             // 计算冲刺目标位置（玩家当前位置）
-            dashTarget_ = iceBoss_.player.position;
-            dashDirection_ = (dashTarget_ - iceBoss_.transform.position).normalized;
+            dashDirection_ = (iceBoss_.player.position - iceBoss_.transform.position).normalized;
+            dashTarget_ = iceBoss_.player.position + 0.3f * (Vector3)dashDirection_;
 
             currentPhase_ = BlinkDashPhase.Dash;
             phaseTimer_ = 0f;
 
             Debug.Log(
-            $"[IceSkill_BlinkDashState] {iceBoss_.GetBossName()} 开始冲刺向: {dashTarget_}"
-                 );
+                $"[IceSkill_BlinkDashState] {iceBoss_.GetBossName()} 开始冲刺向: {dashTarget_}"
+            );
         }
     }
 
@@ -376,8 +376,8 @@ LayerMask.GetMask("Ground", "Wall")
     {
         // 高速冲刺移动
         iceBoss_.SetVelocity(
-    dashDirection_.x * iceBoss_.dashSpeed,
-       dashDirection_.y * iceBoss_.dashSpeed
+            dashDirection_.x * iceBoss_.dashSpeed,
+            dashDirection_.y * iceBoss_.dashSpeed
         );
 
         // 在冲刺路径上生成寒冰波纹
@@ -450,25 +450,27 @@ LayerMask.GetMask("Ground", "Wall")
         iceBoss_.SetVelocity(0, 0);
 
         // 在终点创建最后一个寒冰波纹（如果没有重叠）
-        Vector3 impactPos = iceBoss_.transform.position;
-        bool shouldCreateFinalWave = true;
+        //Vector3 impactPos = iceBoss_.transform.position;
+        //bool shouldCreateFinalWave = true;
 
-        foreach (Vector3 existingPos in frostWavePositions_)
-        {
-            if (Vector3.Distance(impactPos, existingPos) < iceBoss_.frostWaveRange * 0.8f)
-            {
-                shouldCreateFinalWave = false;
-                break;
-            }
-        }
+        //foreach (Vector3 existingPos in frostWavePositions_)
+        //{
+        //    if (Vector3.Distance(impactPos, existingPos) < iceBoss_.frostWaveRange * 0.8f)
+        //    {
+        //        shouldCreateFinalWave = false;
+        //        break;
+        //    }
+        //}
 
-        if (shouldCreateFinalWave)
-        {
-            iceBoss_.CreateFrostWave(impactPos);
-            frostWavePositions_.Add(impactPos);
-        }
+        //if (shouldCreateFinalWave)
+        //{
+        //    iceBoss_.CreateFrostWave(impactPos);
+        //    frostWavePositions_.Add(impactPos);
+        //}
 
-        Debug.Log($"[IceSkill_BlinkDashState] {iceBoss_.GetBossName()} 冲刺冲击！创建了 {frostWavePositions_.Count} 个寒冰波纹");
+        Debug.Log(
+            $"[IceSkill_BlinkDashState] {iceBoss_.GetBossName()} 冲刺冲击！创建了 {frostWavePositions_.Count} 个寒冰波纹"
+        );
     }
 
     /// <summary>
@@ -512,13 +514,14 @@ LayerMask.GetMask("Ground", "Wall")
             return;
 
         float distanceToPlayer = Vector3.Distance(
-   iceBoss_.transform.position,
+            iceBoss_.transform.position,
             iceBoss_.player.position
         );
-
+        Debug.Log($"距离玩家 ： {distanceToPlayer}");
         // 如果距离玩家很近，造成伤害
-        if (distanceToPlayer <= 0.5f)
+        if (distanceToPlayer <= 1.5f)
         {
+
             var playerHealth = iceBoss_.player.GetComponent<IDamagable>();
             if (playerHealth != null)
             {
@@ -528,8 +531,8 @@ LayerMask.GetMask("Ground", "Wall")
                     hasDamaged_ = true;
 
                     Debug.Log(
-                 $"[IceSkill_BlinkDashState] 闪烁冲刺命中玩家，造成 {iceBoss_.dashDamage} 伤害"
-                   );
+                        $"[IceSkill_BlinkDashState] 闪烁冲刺命中玩家，造成 {iceBoss_.dashDamage} 伤害"
+                    );
                 }
             }
         }
@@ -542,11 +545,11 @@ LayerMask.GetMask("Ground", "Wall")
     private bool HasHitWall()
     {
         RaycastHit2D hit = Physics2D.Raycast(
-   iceBoss_.transform.position,
+            iceBoss_.transform.position,
             dashDirection_,
-1.5f,
+            1.5f,
             LayerMask.GetMask("Ground", "Wall")
-   );
+        );
 
         return hit.collider != null;
     }

@@ -360,12 +360,15 @@ public class Player : Entity
         Vector2 originalWallJump = wallJumpForce;
         Vector2 originalJumpAttack = jumpAttackVelocity;
         Vector2[] originalAttackVelocies = attackVelocities;
+        float originalAttackSpeedMultiplier = stats.attackStats.attackSpeedMultiplier.GetValue();
+        //stats.attackStats.attackSpeedMultiplier
 
         moveSpeed *= speedMultiplier;
         jumpForce *= speedMultiplier;
         animator.speed = originalSpeed;
         wallJumpForce *= speedMultiplier;
         jumpAttackVelocity *= speedMultiplier;
+        stats.attackStats.attackSpeedMultiplier.SetBaseValue(originalAttackSpeedMultiplier * speedMultiplier);
 
         for (int i = 0; i < attackVelocities.Length; i++)
         {
@@ -382,6 +385,8 @@ public class Player : Entity
         {
             attackVelocities[i] = originalAttackVelocies[i];
         }
+        stats.attackStats.attackSpeedMultiplier.SetBaseValue(originalAttackSpeedMultiplier);
+
 
 
     }
