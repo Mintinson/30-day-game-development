@@ -600,12 +600,13 @@ public abstract class Boss : Enemy, ICounterable
     /// </summary>
     public bool CanBeCountered
     {
-        get
-        {
-            // Boss在攻击状态或使用某些技能时可以被弹反
-            return stateMachine?.currentState == attackState
-                || (stateMachine?.currentState is EnemySkillState && canBeStunned);
-        }
+        //get
+        //{
+        //    // Boss在攻击状态或使用某些技能时可以被弹反
+        //    return stateMachine?.currentState == attackState
+        //        || (stateMachine?.currentState is EnemySkillState && canBeStunned);
+        //}
+        get { return canBeStunned; }
     }
 
     /// <summary>

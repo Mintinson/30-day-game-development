@@ -44,11 +44,11 @@ public class Enemy : Entity
     /// 敌人被格挡状态 - 眩晕或硬直状态
     /// 在攻击的过程中被玩家格挡时触发
     /// </summary>
-    public Enemy_StunnedState stunnedState { get; protected set; }
+    public EnemyEntityState stunnedState { get; protected set; }
 
-    public EnemyEntityState OnFightState;  // 战斗状态 （不同子类可以修改该类）
+    public EnemyEntityState OnFightState { get; protected set; } // 战斗状态 （不同子类可以修改该类）
 
-    public EnemyEntityState normalState;  // 普通状态 （不同子类可以修改该类）
+    public EnemyEntityState normalState { get; protected set; } // 普通状态 （不同子类可以修改该类）
 
     #endregion
 

@@ -1,5 +1,8 @@
-﻿using System.Collections;
+﻿using JetBrains.Annotations;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// 冰霜Boss - 继承自Boss基类
@@ -112,17 +115,21 @@ public class IceBoss : Boss
     /// 弹反眩晕持续时间
     /// 弹反成功后Boss失去防护的时间
     /// </summary>
-    public float counterStunDuration = 3f;
+    public float counterStunDuration = 1f;
 
-    /// <summary>
-    /// 防护状态特效预制体
-    /// </summary>
-    public GameObject protectionEffectPrefab;
+    ///// <summary>
+    ///// 防护状态特效预制体
+    ///// </summary>
+    //public GameObject protectionEffectPrefab;
 
     /// <summary>
     /// 当前防护特效实例
     /// </summary>
-    private GameObject currentProtectionEffect_;
+    [SerializeField]
+    private GameObject protectionEffect_;
+
+    //[SerializeField]
+    //private Transform effectPosition_;
     #endregion
 
     #region 事件系统
@@ -154,7 +161,9 @@ public class IceBoss : Boss
     {
         // 先执行基类初始化
         base.Awake();
-
+        stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
+        //protectionEffect_ = Instantiate(protectionEffectPrefab, effectPosition_.position, Quaternion.identity);
+        protectionEffect_?.SetActive(false);
         // 创建IceBoss特有技能状态
         //CreateIceBossSkills();
 
@@ -221,9 +230,12 @@ public class IceBoss : Boss
         backstabProtectionActive_ = true;
 
         // 创建防护特效
-        if (protectionEffectPrefab != null)
-        {
-            currentProtectionEffect_ = Instantiate(protectionEffectPrefab, transform);
+        if (protectionEffect_ != null)
+        { 
+            //{
+            protectionEffect_?.SetActive(true);
+            //protectionEffect_ = Instantiate(protectionEffectPrefab, effectPosition_.position, Quaternion.identity);
+            //position, Quaternion.identity
         }
 
         OnBackstabProtectionActivated?.Invoke(this);
@@ -239,12 +251,13 @@ public class IceBoss : Boss
         backstabProtectionActive_ = false;
 
         // 销毁防护特效
-        if (currentProtectionEffect_ != null)
+        if (protectionEffect_ != null)
         {
-            Destroy(currentProtectionEffect_);
-            currentProtectionEffect_ = null;
+            Destroy(protectionEffect_);
+            //protectionEffect_.SetActive(false);
+            //protectionEffect_ = null;
+            GetComponentInChildren<Enemy_VFX>().SetAttackAlert(false);
         }
-
         OnBackstabProtectionDeactivated?.Invoke(this);
 
         if (duration > 0f)

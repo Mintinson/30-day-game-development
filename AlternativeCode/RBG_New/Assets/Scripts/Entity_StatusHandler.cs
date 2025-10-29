@@ -323,6 +323,7 @@ public class Entity_StatusHandler : MonoBehaviour
         currentElementEffectCo_ = null;
 
         Debug.Log($"[Entity_StatusHandler] {gameObject.name} 的冰冻效果自然结束");
+        //entity_.SetEntitySpeed(duration, 1.0f);
     }
 
     private IEnumerator BurnedEffectCo(float duration, float totalDamage)

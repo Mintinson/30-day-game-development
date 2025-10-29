@@ -22,7 +22,7 @@ public class Enemy_StunnedState : EnemyEntityState
 
         if (startTimer_ < 0)
         {
-            stateMachine_.ChangeState(enemy_.battleState);
+            stateMachine_.ChangeState(enemy_.OnFightState);
         }
     }
     public override void Exit()

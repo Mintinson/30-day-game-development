@@ -1,12 +1,12 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// 寒冰波纹效果类
 /// 冰霜Boss闪烁冲刺技能留下的寒冰区域效果
 /// 对玩家产生寒冷减速效果，对Boss和其他敌人产生加速效果
-/// 
+///
 /// Unity Inspector配置说明：
 /// 1. 将此脚本添加到寒冰波纹预制体上
 /// 2. 寒冰波纹预制体需要包含：
@@ -36,7 +36,7 @@ public class IceBoss_FrostWave : MonoBehaviour
     /// </summary>
     [SerializeField]
     [Range(0.1f, 1f)]
-    private float playerSlowMultiplier_ = 0.6f;
+    private float playerSlowMultiplier_ = 0.3f;
 
     /// <summary>
     /// 敌人加速倍率
@@ -162,7 +162,9 @@ public class IceBoss_FrostWave : MonoBehaviour
 
         isInitialized_ = true;
 
-        Debug.Log($"[IceBoss_FrostWave] 寒冰波纹已初始化，范围: {waveRange_}, 持续时间: {waveDuration_}");
+        Debug.Log(
+            $"[IceBoss_FrostWave] 寒冰波纹已初始化，范围: {waveRange_}, 持续时间: {waveDuration_}"
+        );
     }
 
     /// <summary>
@@ -247,7 +249,10 @@ public class IceBoss_FrostWave : MonoBehaviour
         // 特别对源Boss应用效果
         if (sourceBoss_ != null)
         {
-            float distanceToBoss = Vector3.Distance(transform.position, sourceBoss_.transform.position);
+            float distanceToBoss = Vector3.Distance(
+                transform.position,
+                sourceBoss_.transform.position
+            );
             if (distanceToBoss <= waveRange_)
             {
                 ApplyEnemySpeedEffect(sourceBoss_);
@@ -256,41 +261,43 @@ public class IceBoss_FrostWave : MonoBehaviour
     }
 
     /// <summary>
- /// 对玩家应用减速效果
-  /// </summary>
+    /// 对玩家应用减速效果
+    /// </summary>
     /// <param name="player">玩家对象</param>
     private void ApplyPlayerSlowEffect(Player player)
     {
-      if (player == null)
-        return;
+        if (player == null)
+            return;
 
         // 优先使用StatusHandler系统的ApplyChilledEffect
-      var statusHandler = player.GetComponent<Entity_StatusHandler>();
-   if (statusHandler != null)
-  {
-   // 检查是否已经有冰冻效果，避免叠加
-       if (statusHandler.GetCurrentElementEffect() == ElementType.Ice)
-            {
-   // 已经有冰冻效果，不需要重新应用
-     Debug.Log($"[IceBoss_FrostWave] 玩家 {player.name} 已有冰冻效果，跳过应用");
-              return;
-     }
-      
-   // 使用ApplyChilledEffect应用减速效果
-   float slowPercentage = 1f - playerSlowMultiplier_; // 转换为减速百分比
-    statusHandler.ApplyChilledEffect(effectInterval_ + 0.1f, slowPercentage);
-        
-            Debug.Log($"[IceBoss_FrostWave] 对玩家 {player.name} 应用寒冰减速: {slowPercentage * 100}%");
-        }
-   else
+        var statusHandler = player.GetComponent<Entity_StatusHandler>();
+        if (statusHandler != null)
         {
-         // 兼容旧系统：如果没有StatusHandler，使用原来的SetEntitySpeed方法
-player.SetEntitySpeed(effectInterval_ + 0.1f, playerSlowMultiplier_);
- Debug.Log($"[IceBoss_FrostWave] 使用旧系统对玩家 {player.name} 应用减速");
+            // 检查是否已经有冰冻效果，避免叠加
+            if (statusHandler.GetCurrentElementEffect() == ElementType.Ice)
+            {
+                // 已经有冰冻效果，不需要重新应用
+                Debug.Log($"[IceBoss_FrostWave] 玩家 {player.name} 已有冰冻效果，跳过应用");
+                return;
+            }
+
+            // 使用ApplyChilledEffect应用减速效果
+            float slowPercentage = 1f - playerSlowMultiplier_; // 转换为减速百分比
+            statusHandler.ApplyChilledEffect(effectInterval_ + 0.1f, slowPercentage);
+
+            Debug.Log(
+                $"[IceBoss_FrostWave] 对玩家 {player.name} 应用寒冰减速: {slowPercentage * 100}%"
+            );
+        }
+        else
+        {
+            // 兼容旧系统：如果没有StatusHandler，使用原来的SetEntitySpeed方法
+            player.SetEntitySpeed(effectInterval_ + 0.1f, playerSlowMultiplier_);
+            Debug.Log($"[IceBoss_FrostWave] 使用旧系统对玩家 {player.name} 应用减速");
         }
 
- // 可以添加寒冷视觉效果
-     ApplyPlayerFrostEffect(player);
+        // 可以添加寒冷视觉效果
+        ApplyPlayerFrostEffect(player);
     }
 
     /// <summary>
@@ -300,27 +307,27 @@ player.SetEntitySpeed(effectInterval_ + 0.1f, playerSlowMultiplier_);
     private void RemovePlayerSlowEffect(Player player)
     {
         if (player == null)
-     return;
+            return;
 
         // 优先使用StatusHandler系统
-   var statusHandler = player.GetComponent<Entity_StatusHandler>();
+        var statusHandler = player.GetComponent<Entity_StatusHandler>();
         if (statusHandler != null)
-     {
-         // 只有当前有冰冻效果时才移除
-       if (statusHandler.GetCurrentElementEffect() == ElementType.Ice)
-    {
-        statusHandler.RemoveCurrentElementEffect();
-      Debug.Log($"[IceBoss_FrostWave] 移除玩家 {player.name} 的冰冻效果");
-     }
+        {
+            // 只有当前有冰冻效果时才移除
+            if (statusHandler.GetCurrentElementEffect() == ElementType.Ice)
+            {
+                statusHandler.RemoveCurrentElementEffect();
+                Debug.Log($"[IceBoss_FrostWave] 移除玩家 {player.name} 的冰冻效果");
+            }
         }
         else
         {
-  // 兼容旧系统：恢复正常速度
+            // 兼容旧系统：恢复正常速度
             player.SetEntitySpeed(0.1f, 1f);
-     Debug.Log($"[IceBoss_FrostWave] 使用旧系统恢复玩家 {player.name} 正常速度");
- }
+            Debug.Log($"[IceBoss_FrostWave] 使用旧系统恢复玩家 {player.name} 正常速度");
+        }
 
-    // 移除寒冷视觉效果
+        // 移除寒冷视觉效果
         RemovePlayerFrostEffect(player);
     }
 
@@ -331,61 +338,67 @@ player.SetEntitySpeed(effectInterval_ + 0.1f, playerSlowMultiplier_);
     private void ApplyEnemySpeedEffect(Enemy enemy)
     {
         if (enemy == null)
-  return;
+            return;
 
         // 优先使用StatusHandler系统
         var statusHandler = enemy.GetComponent<Entity_StatusHandler>();
-   if (statusHandler != null)
-  {
-     // 检查是否已经有寒冰加速效果，避免叠加
-            if (statusHandler.HasStatusEffect("FrostBoost"))
-   {
-     // 只刷新持续时间，不叠加效果
-      statusHandler.RefreshStatusEffect("FrostBoost", effectInterval_ + 0.1f);
-     Debug.Log($"[IceBoss_FrostWave] 刷新敌人 {enemy.name} 的寒冰加速效果");
-   return;
-            }
-            
-          // 应用新的加速效果
-        statusHandler.ApplyStatusEffect("FrostBoost", effectInterval_ + 0.1f, enemySpeedMultiplier_);
-   Debug.Log($"[IceBoss_FrostWave] 对敌人 {enemy.name} 应用寒冰加速: {enemySpeedMultiplier_}x");
-      }
-   else
+        if (statusHandler != null)
         {
-      // 兼容旧系统：如果没有StatusHandler，使用原来的SetEntitySpeed方法
-  enemy.SetEntitySpeed(effectInterval_ + 0.1f, enemySpeedMultiplier_);
-      Debug.Log($"[IceBoss_FrostWave] 使用旧系统对敌人 {enemy.name} 应用加速");
+            // 检查是否已经有寒冰加速效果，避免叠加
+            if (statusHandler.HasStatusEffect("FrostBoost"))
+            {
+                // 只刷新持续时间，不叠加效果
+                statusHandler.RefreshStatusEffect("FrostBoost", effectInterval_ + 0.1f);
+                Debug.Log($"[IceBoss_FrostWave] 刷新敌人 {enemy.name} 的寒冰加速效果");
+                return;
+            }
+
+            // 应用新的加速效果
+            statusHandler.ApplyStatusEffect(
+                "FrostBoost",
+                effectInterval_ + 0.1f,
+                enemySpeedMultiplier_
+            );
+            Debug.Log(
+                $"[IceBoss_FrostWave] 对敌人 {enemy.name} 应用寒冰加速: {enemySpeedMultiplier_}x"
+            );
+        }
+        else
+        {
+            // 兼容旧系统：如果没有StatusHandler，使用原来的SetEntitySpeed方法
+            enemy.SetEntitySpeed(effectInterval_ + 0.1f, enemySpeedMultiplier_);
+            Debug.Log($"[IceBoss_FrostWave] 使用旧系统对敌人 {enemy.name} 应用加速");
         }
 
         // 可以添加冰霜强化视觉效果
-ApplyEnemyFrostBoostEffect(enemy);
+        ApplyEnemyFrostBoostEffect(enemy);
     }
 
     /// <summary>
-  /// 移除敌人加速效果
+    /// 移除敌人加速效果
     /// </summary>
     /// <param name="enemy">敌人对象</param>
-  private void RemoveEnemySpeedEffect(Enemy enemy)
+    private void RemoveEnemySpeedEffect(Enemy enemy)
     {
         if (enemy == null)
             return;
 
         // 优先使用StatusHandler系统
- var statusHandler = enemy.GetComponent<Entity_StatusHandler>();
+        var statusHandler = enemy.GetComponent<Entity_StatusHandler>();
         if (statusHandler != null)
-{
-            statusHandler.RemoveStatusEffect("FrostBoost");
-  Debug.Log($"[IceBoss_FrostWave] 移除敌人 {enemy.name} 的寒冰加速效果");
-}
-  else
         {
-   // 兼容旧系统：恢复正常速度
-     enemy.SetEntitySpeed(0.1f, 1f);
+            statusHandler.RemoveStatusEffect("FrostBoost");
+            Debug.Log($"[IceBoss_FrostWave] 移除敌人 {enemy.name} 的寒冰加速效果");
+        }
+        else
+        {
+            // 兼容旧系统：恢复正常速度
+            enemy.SetEntitySpeed(0.1f, 1f);
             Debug.Log($"[IceBoss_FrostWave] 使用旧系统恢复敌人 {enemy.name} 正常速度");
         }
 
         // 移除冰霜强化视觉效果
-   RemoveEnemyFrostBoostEffect(enemy);
+        RemoveEnemyFrostBoostEffect(enemy);
     }
 
     /// <summary>
