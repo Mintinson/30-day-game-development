@@ -282,6 +282,48 @@ public class GameManager : MonoBehaviour, ISaveable
 
     internal void ContinuePlay()
     {
-        ChangeScene(GetLastScenePlayed(), RespawnType.None);
+        //ChangeScene(GetLastScenePlayed(), RespawnType.None);
+        // 1. 加载存档数据
+        SaveManager.instance.LoadGame();
+
+        // 2. 获取存档数据
+        GameData data = SaveManager.instance.GetGameData();
+
+        // 3. 检查是否存档有效（有场景名 + 存档点位置）
+        if (data == null || string.IsNullOrEmpty(data.lastScenePlayed) || data.savedCheckpoint == Vector3.zero)
+        {
+            Debug.LogWarning("没有有效的存档（场景或存档点），无法继续游戏。");
+            return;
+        }
+
+        // 4. 加载玩家死亡时所在的场景
+        string lastScene = data.lastScenePlayed;
+        SceneManager.LoadScene(lastScene);
+
+        // 5. 等待场景加载后，设置玩家位置（通过协程）
+        // 由于我们不能直接用协程，这里用一个简易方法：加载完场景后，下一帧查找玩家并传送
+        StartCoroutine(SetPlayerToCheckpointAfterLoad(data.savedCheckpoint));
+    }
+
+    /// <summary>
+    /// 在场景加载后，设置玩家位置到存档点
+    /// </summary>
+    /// <param name="checkpointPos">存档点位置</param>
+    private IEnumerator SetPlayerToCheckpointAfterLoad(Vector3 checkpointPos)
+    {
+        // 等待一帧，确保新场景加载完成
+        yield return null;
+
+        // 查找玩家（现在场景中应该有了）
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            player.transform.position = checkpointPos;
+            Debug.Log($"玩家已复活到存档点: {checkpointPos}");
+        }
+        else
+        {
+            Debug.LogWarning("未找到玩家（Tag: Player）。请确保玩家存在并设置了 Player 标签。");
+        }
     }
 }

@@ -95,7 +95,7 @@ public class SaveManager : MonoBehaviour
     /// 从文件中读取存档数据，如果没有存档则创建新的游戏数据
     /// 然后通知所有可保存对象加载它们的数据
     /// </summary>
-    private void LoadGame()
+    public void LoadGame()
     {
         // 尝试从文件加载游戏数据
         gameData = dataHandler.LoadData();
