@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 
 /// <summary>
 /// 检查点对象
@@ -21,6 +22,12 @@ public class Object_Checkpoint : MonoBehaviour, ISaveable
     /// 用于控制检查点激活/未激活状态的动画播放
     /// </summary>
     private Animator anim;
+
+    [Header("开关音效")]
+    public AudioClip checkpointsClip;
+    private AudioSource audioSource;   // 用于播放音效的 AudioSource 组件
+
+    public TextMeshProUGUI activationTextMeshPro; // 拖入你 Canvas 下创建好的 TMP 文本
     #endregion
 
     /// <summary>
@@ -34,6 +41,18 @@ public class Object_Checkpoint : MonoBehaviour, ISaveable
         
         // 查找场景中所有的检查点对象
         allCheckpoints = FindObjectsByType<Object_Checkpoint>(FindObjectsSortMode.None);
+
+        // 获取或添加一个 AudioSource 组件
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        // 设置为 2D 音效，不循环，不自动播放
+        audioSource.spatialBlend = 0; // 2D 音频
+        audioSource.loop = false;
+        audioSource.playOnAwake = false;
     }
 
     /// <summary>
@@ -57,7 +76,7 @@ public class Object_Checkpoint : MonoBehaviour, ISaveable
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // 检查是否是玩家触发（可以根据标签或组件进行更精确的判断）
-        // if (!collision.CompareTag("Player")) return; // 可以添加这行进行玩家检测
+        if (!collision.CompareTag("Player")) return; // 可以添加这行进行玩家检测
 
         // 关闭所有检查点的激活状态
         foreach (var point in allCheckpoints)
@@ -68,11 +87,31 @@ public class Object_Checkpoint : MonoBehaviour, ISaveable
         
         // 激活当前检查点的视觉效果
         ActivateCheckpoint(true);
-        
+
         // 可以在这里添加音效播放
         // AudioManager.instance?.PlayCheckpointSound();
-        
+        if (checkpointsClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(checkpointsClip);
+        }
+
+        // 显示 TMP 文本提示（Inspector 拖入的那个）
+        if (activationTextMeshPro != null)
+        {
+            activationTextMeshPro.gameObject.SetActive(true);      // 显示
+
+            // 2 秒后隐藏
+            Invoke(nameof(HideActivationText), 2f);
+        }
         Debug.Log($"Checkpoint activated at position: {transform.position}");
+    }
+
+    void HideActivationText()
+    {
+        if (activationTextMeshPro != null)
+        {
+            activationTextMeshPro.gameObject.SetActive(false);
+        }
     }
 
     /// <summary>
