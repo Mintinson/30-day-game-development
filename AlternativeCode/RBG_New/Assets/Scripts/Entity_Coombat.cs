@@ -68,16 +68,22 @@ public class Entity_Coombat : MonoBehaviour
             // 如果目标有生命值组件，则对其造成伤害
             if (targetHealth.TakeDamage(stats_.GetPhysicalDamage(), this.transform))
             {
-                // TODO: 可以在这里添加攻击反馈效果，如击中音效、粒子效果等 (根据 TakeDamage 的返回值决定)
-                ElementType element = stats_.GetElementType();
-                entityVFX_.UpdateOnHitColor(element);
-                entityVFX_.CreateOnHitVFX(collider.transform);
-
-                if (element != ElementType.None)
-                {
-                    ApplyStatusEffect(collider.transform, element);
-                }
+                ApplyAttackEffect(collider);
             }
+        }
+    }
+
+    public void ApplyAttackEffect(Collider2D attackee)
+    {
+        // TODO: 可以在这里添加攻击反馈效果，如击中音效、粒子效果等 (根据 TakeDamage 的返回值决定)
+        ElementType element = stats_.GetElementType();
+
+        entityVFX_.UpdateOnHitColor(element);
+        entityVFX_.CreateOnHitVFX(attackee.transform);
+
+        if (element != ElementType.None)
+        {
+            ApplyStatusEffect(attackee.transform, element);
         }
     }
 

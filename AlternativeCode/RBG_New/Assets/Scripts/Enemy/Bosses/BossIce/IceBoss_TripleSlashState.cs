@@ -94,13 +94,13 @@ public class IceBoss_TripleSlashState : EnemySkillState
     /// <returns>是否满足触发条件</returns>
     public override bool SatisfyConditions()
     {
-        if (iceBoss_ == null || iceBoss_.player == null)
+        if (iceBoss_ == null || iceBoss_.playerTransform == null)
             return false;
 
         // 获取到玩家的距离
         float distanceToPlayer = Vector3.Distance(
             iceBoss_.transform.position,
-            iceBoss_.player.position
+            iceBoss_.playerTransform.position
         );
 
         // 近距离条件
@@ -130,10 +130,10 @@ public class IceBoss_TripleSlashState : EnemySkillState
     /// <returns>是否面向玩家</returns>
     private bool IsFacingPlayer()
     {
-        if (iceBoss_?.player == null)
+        if (iceBoss_?.playerTransform == null)
             return false;
 
-        Vector3 toPlayer = iceBoss_.player.position - iceBoss_.transform.position;
+        Vector3 toPlayer = iceBoss_.playerTransform.position - iceBoss_.transform.position;
         bool playerOnRight = toPlayer.x > 0;
 
         return iceBoss_.faceRight_ == playerOnRight;
@@ -314,6 +314,9 @@ public class IceBoss_TripleSlashState : EnemySkillState
 
                 if (hit)
                 {
+                    var combat = iceBoss_.GetComponent<Entity_Coombat>();
+                    combat.ApplyAttackEffect(target);
+                    //}
                     slashDamageDealt_[slashIndex] = true;
 
                     // 触发命中事件
@@ -378,10 +381,10 @@ public class IceBoss_TripleSlashState : EnemySkillState
     /// </summary>
     private void FacePlayer()
     {
-        if (iceBoss_?.player == null)
+        if (iceBoss_?.playerTransform == null)
             return;
 
-        Vector3 directionToPlayer = iceBoss_.player.position - iceBoss_.transform.position;
+        Vector3 directionToPlayer = iceBoss_.playerTransform.position - iceBoss_.transform.position;
         iceBoss_.HandleFlip(directionToPlayer.x);
     }
 

@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17612a4627c9dd343abe3c278cc6d059, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultStatSetup_: {fileID: 11400000, guid: e4ba1b5590745784e9c27c9152110c70, type: 2}
+  defaultStatSetup_: {fileID: 11400000, guid: 1957beb517c7f734282e2800fbed1342, type: 2}
   resources:
     maxHealth:
       baseValue: 0
@@ -368,26 +368,27 @@ MonoBehaviour:
   whatIsPlayer_:
     serializedVersion: 2
     m_Bits: 128
-  playerCheck_: {fileID: 1292572784602752698}
+  playerCheck_: {fileID: 8429010006265457694}
   playerCheckDistance_: 5
   stunnedDuration: 1
   stunnedVelocity: {x: 0, y: 0}
   enableSingleton: 0
   bossName: Ice
-  bossDetectionRange: 8
-  bossBattleAreaRadius: 15
+  bossDetectionRange: 8.65
+  bossBattleAreaRadius: 14.1
   returnSpeed: 2
   globalSkillInterval: 2
   tripleSlashBaseDamage: 2
   tripleSlashDamageMultiplier: 1.5
   tripleSlashInterval: 0.3
   tripleSlashChargeTime: 1
-  tripleSlashCooldown: 999
+  tripleSlashCooldown: 5
   tripleSlashRange: 4.23
-  blinkDistance: 5
+  blinkDistance: 2
+  dashDistanceOverPlayer: 4
   dashSpeed: 18
   dashDamage: 2
-  blinkDashCooldown: 1
+  blinkDashCooldown: 5
   frostWavePrefab: {fileID: 8848807375184778078, guid: 3d64835cdcde1fa4aa86d1e36117feb0, type: 3}
   frostWaveDuration: 3
   frostWaveRange: 0.7

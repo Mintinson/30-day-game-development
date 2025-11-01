@@ -23,7 +23,7 @@
         // 玩家检测逻辑
         // 如果检测到玩家，立即切换到战斗状态
         // 这是敌人AI的核心反应机制，从被动巡逻转为主动追击
-        if (enemy_.GetDetectedPlayer())
+        if (enemy_.GetPlayerTransformInCircle())
         {
             stateMachine_.ChangeState(enemy_.battleState);
         }

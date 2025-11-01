@@ -148,13 +148,13 @@ public class IceSkill_BlinkDashState : EnemySkillState
     /// <returns>是否满足触发条件</returns>
     public override bool SatisfyConditions()
     {
-        if (iceBoss_ == null || iceBoss_.player == null)
+        if (iceBoss_ == null || iceBoss_.playerTransform == null)
             return false;
 
         // 获取到玩家的距离
         float distanceToPlayer = Vector3.Distance(
             iceBoss_.transform.position,
-            iceBoss_.player.position
+            iceBoss_.playerTransform.position
         );
 
         // 极近距离条件
@@ -188,14 +188,17 @@ public class IceSkill_BlinkDashState : EnemySkillState
             return false;
 
         // 计算远离玩家的方向
-        Vector3 awayDirection = GetBlinkDirection();
-        Vector3 blinkPos = iceBoss_.transform.position + awayDirection * iceBoss_.blinkDistance;
+        //Vector3 awayDirection = GetBlinkDirection();
+        //Vector3 blinkPos = iceBoss_.transform.position + awayDirection * iceBoss_.blinkDistance;
+        Vector3 blinkPos = GetBlinkPosition();
+        float distance = Vector3.Distance(iceBoss_.transform.position, blinkPos);
+        Vector3 awayDirection = blinkPos - iceBoss_.transform.position;
 
         // 检查闪烁位置是否有障碍物
         RaycastHit2D hit = Physics2D.Raycast(
             iceBoss_.transform.position,
             awayDirection,
-            iceBoss_.blinkDistance,
+            distance,
             LayerMask.GetMask("Ground", "Wall")
         );
 
@@ -203,19 +206,34 @@ public class IceSkill_BlinkDashState : EnemySkillState
     }
 
     /// <summary>
-    /// 获取闪烁方向远离玩家
+    /// 获取闪烁方向在玩家身后
     /// </summary>
     /// <returns>闪烁方向向量</returns>
-    private Vector3 GetBlinkDirection()
+    //private Vector3 GetBlinkDirection()
+    //{
+    //    if (iceBoss_?.playerTransform == null)
+    //        return Vector3.left;
+
+    //    Vector3 awayFromPlayer = (
+    //        iceBoss_.transform.position - iceBoss_.playerTransform.position * (iceBoss_.IsPlayerFacingRight() ? 1 : -1)
+    //    ).normalized;
+
+    //    //iceBoss_.GetPlayerReference()
+
+    //    return new Vector3(awayFromPlayer.x, 0, 0); // 只考虑水平方向
+    //}
+
+    private Vector3 GetBlinkPosition()
     {
-        if (iceBoss_?.player == null)
-            return Vector3.left;
-
-        Vector3 awayFromPlayer = (
-            iceBoss_.transform.position - iceBoss_.player.position
-        ).normalized;
-
-        return new Vector3(awayFromPlayer.x, 0, 0); // 只考虑水平方向
+        if (iceBoss_?.playerTransform == null)
+        {
+            iceBoss_.GetPlayerReference();
+        }
+        Vector3 targetPosition =
+            iceBoss_.playerTransform.position
+            + (iceBoss_.IsPlayerFacingRight() ? Vector3.left : Vector3.right)
+                * iceBoss_.blinkDistance;
+        return targetPosition;
     }
 
     /// <summary>
@@ -300,8 +318,11 @@ public class IceSkill_BlinkDashState : EnemySkillState
     private void ExecuteBlink()
     {
         // 计算闪烁目标位置
-        Vector3 blinkDirection = GetBlinkDirection();
-        blinkTarget_ = originalPosition_ + blinkDirection * iceBoss_.blinkDistance;
+        //Vector3 blinkDirection = GetBlinkDirection();
+        //blinkTarget_ =
+        //    iceBoss_.GetPlayerTransformInCircle().position
+        //    + blinkDirection * iceBoss_.blinkDistance;
+        blinkTarget_ = GetBlinkPosition();
 
         // 确保闪烁位置在合理范围内
         var positionLimit = iceBoss_.GetBossPositionLimitX();
@@ -356,8 +377,14 @@ public class IceSkill_BlinkDashState : EnemySkillState
         if (phaseTimer_ >= CHARGE_DURATION)
         {
             // 计算冲刺目标位置（玩家当前位置）
-            dashDirection_ = (iceBoss_.player.position - iceBoss_.transform.position).normalized;
-            dashTarget_ = iceBoss_.player.position + 0.3f * (Vector3)dashDirection_;
+            dashDirection_ = (
+                iceBoss_.playerTransform.position - iceBoss_.transform.position
+            ).normalized;
+            dashTarget_ =
+                iceBoss_.playerTransform.position
+                + iceBoss_.dashDistanceOverPlayer * (Vector3)dashDirection_;
+            var positionLimit = iceBoss_.GetBossPositionLimitX();
+            dashTarget_.x = Mathf.Clamp(dashTarget_.x, positionLimit[0], positionLimit[1]);
 
             currentPhase_ = BlinkDashPhase.Dash;
             phaseTimer_ = 0f;
@@ -381,15 +408,20 @@ public class IceSkill_BlinkDashState : EnemySkillState
         );
 
         // 在冲刺路径上生成寒冰波纹
-        CreateFrostWaveAlongPath();
+        //CreateFrostWaveAlongPath();
 
         // 检测与玩家的碰撞
         CheckPlayerCollision();
 
         // 检查是否到达目标位置或撞墙
-        float distanceToTarget = Vector3.Distance(iceBoss_.transform.position, dashTarget_);
-        if (distanceToTarget <= 1f || HasHitWall() || iceBoss_.isGrounded == false)
+        //float distanceToTarget = Vector3.Distance(iceBoss_.transform.position, dashTarget_);
+        bool isOverTarget =
+            dashDirection_.x > 0
+                ? iceBoss_.transform.position.x >= dashTarget_.x
+                : iceBoss_.transform.position.x <= dashTarget_.x;
+        if (isOverTarget || HasHitWall() || iceBoss_.isGrounded == false)
         {
+            //Debug.Log($"距离冲刺目标位置 ： {distanceToTarget}");
             ExecuteImpact();
         }
     }
@@ -510,19 +542,18 @@ public class IceSkill_BlinkDashState : EnemySkillState
     /// </summary>
     private void CheckPlayerCollision()
     {
-        if (hasDamaged_ || iceBoss_?.player == null)
+        if (hasDamaged_ || iceBoss_?.playerTransform == null)
             return;
 
         float distanceToPlayer = Vector3.Distance(
             iceBoss_.transform.position,
-            iceBoss_.player.position
+            iceBoss_.playerTransform.position
         );
         Debug.Log($"距离玩家 ： {distanceToPlayer}");
         // 如果距离玩家很近，造成伤害
         if (distanceToPlayer <= 1.5f)
         {
-
-            var playerHealth = iceBoss_.player.GetComponent<IDamagable>();
+            var playerHealth = iceBoss_.playerTransform.GetComponent<IDamagable>();
             if (playerHealth != null)
             {
                 bool hit = playerHealth.TakeDamage(iceBoss_.dashDamage, iceBoss_.transform);
@@ -568,10 +599,10 @@ public class IceSkill_BlinkDashState : EnemySkillState
     /// </summary>
     private void FacePlayer()
     {
-        if (iceBoss_?.player == null)
+        if (iceBoss_?.playerTransform == null)
             return;
 
-        Vector3 directionToPlayer = iceBoss_.player.position - iceBoss_.transform.position;
+        Vector3 directionToPlayer = iceBoss_.playerTransform.position - iceBoss_.transform.position;
         iceBoss_.HandleFlip(directionToPlayer.x);
     }
 
@@ -606,7 +637,7 @@ public class IceSkill_BlinkDashState : EnemySkillState
         else if (currentPhase_ == BlinkDashPhase.Charge)
         {
             // 动画触发可以提前开始冲刺
-            dashTarget_ = iceBoss_.player.position;
+            dashTarget_ = iceBoss_.playerTransform.position;
             dashDirection_ = (dashTarget_ - iceBoss_.transform.position).normalized;
             currentPhase_ = BlinkDashPhase.Dash;
             phaseTimer_ = 0f;

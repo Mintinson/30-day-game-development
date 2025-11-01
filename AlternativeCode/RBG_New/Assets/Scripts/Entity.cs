@@ -209,6 +209,17 @@ public class Entity : MonoBehaviour
         HandleFlip(); // 根据移动方向处理翻转
     }
 
+    public void AddVelocity(float? deltaX = null, float? deltaY = null)
+    {
+        // 击退期间禁用速度设置
+        if (isKnockbackActive_)
+            return;
+        float newXVel = rb.velocity.x + (deltaX ?? 0);
+        float newYVel = rb.velocity.y + (deltaY ?? 0);
+        rb.velocity = new Vector2(newXVel, newYVel);
+        HandleFlip(); // 根据移动方向处理翻转
+    }
+
     /// <summary>
     /// 处理实体翻转（基于当前速度）
     /// 根据刚体的X方向速度自动判断并执行翻转

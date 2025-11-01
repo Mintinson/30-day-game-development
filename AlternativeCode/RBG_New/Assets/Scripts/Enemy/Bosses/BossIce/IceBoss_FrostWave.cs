@@ -86,7 +86,7 @@ public class IceBoss_FrostWave : MonoBehaviour
     /// <summary>
     /// 是否已初始化
     /// </summary>
-    private bool isInitialized_ = false;
+    //private bool isInitialized_ = false;
     #endregion
 
     /// <summary>
@@ -113,8 +113,8 @@ public class IceBoss_FrostWave : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (!isInitialized_)
-            return;
+        //if (!isInitialized_)
+        //    return;
 
         // 更新存活时间
         aliveTime_ += Time.deltaTime;
@@ -160,7 +160,7 @@ public class IceBoss_FrostWave : MonoBehaviour
             }
         }
 
-        isInitialized_ = true;
+        //isInitialized_ = true;
 
         Debug.Log(
             $"[IceBoss_FrostWave] 寒冰波纹已初始化，范围: {waveRange_}, 持续时间: {waveDuration_}"
@@ -173,8 +173,8 @@ public class IceBoss_FrostWave : MonoBehaviour
     /// <param name="other">进入的碰撞体</param>
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!isInitialized_)
-            return;
+        //if (!isInitialized_)
+        //    return;
 
         // 检查玩家
         var player = other.GetComponent<Player>();
@@ -201,8 +201,8 @@ public class IceBoss_FrostWave : MonoBehaviour
     /// <param name="other">离开的碰撞体</param>
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (!isInitialized_)
-            return;
+        //if (!isInitialized_)
+        //    return;
 
         // 检查玩家
         var player = other.GetComponent<Player>();
@@ -501,12 +501,12 @@ public class IceBoss_FrostWave : MonoBehaviour
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, waveRange_);
 
-        if (isInitialized_)
-        {
+        //if (isInitialized_)
+        //{
             // 显示剩余时间
             Gizmos.color = Color.blue;
             float remainingPercent = 1f - (aliveTime_ / waveDuration_);
             Gizmos.DrawSphere(transform.position, waveRange_ * remainingPercent * 0.1f);
-        }
+        //}
     }
 }

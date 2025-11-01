@@ -19,6 +19,8 @@ public class Player : Entity
 
     public Player_VFX playerVFX_ { get; private set; }
 
+    public bool hasJumpAttacked { get; private set; } = false; // 标记是否已经执行过跳跃攻击
+
     #region 静态事件
     public static Player instance;
     /// <summary>
@@ -99,10 +101,10 @@ public class Player : Entity
     /// </summary>
     public Player_CounterPerformState counterPerformState { get; private set; }
 
-    public ClimbingRopeState climbingRopeState { get; private set; }
     /// <summary>
     /// 玩家进入爬绳状态
     /// </summary>
+    public ClimbingRopeState climbingRopeState { get; private set; }
 
 
     #endregion
@@ -156,6 +158,7 @@ public class Player : Entity
     /// 通常包含向下的分量以实现下压攻击效果
     /// </summary>
     public Vector2 jumpAttackVelocity;
+    public Vector2 jumpAttackVelocityDelta;
 
     /// <summary>
     /// 攻击队列协程引用
@@ -390,6 +393,9 @@ public class Player : Entity
 
 
     }
-
+    public void SetHasJumpAttack(bool val)
+    {
+        hasJumpAttacked = val;
+    }
     public void TeleportPlayer(Vector3 position) => transform.position = position;
 }

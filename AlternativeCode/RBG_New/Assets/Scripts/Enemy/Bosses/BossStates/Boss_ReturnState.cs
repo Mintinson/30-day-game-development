@@ -36,7 +36,7 @@ public class Boss_ReturnState : BossEntityState
     /// <summary>
     /// 到达目标位置的容错距离
     /// </summary>
-    private float arrivalThreshold_ = 0.5f;
+    private float arrivalThreshold_ = 1.0f;
 
     /// <summary>
     /// Boss回归状态构造函数
@@ -75,7 +75,20 @@ public class Boss_ReturnState : BossEntityState
         base.Update();
         
         phaseTimer_ += Time.deltaTime;
-        
+        // 检测玩家是否进入范围
+        if (boss.IsPlayerInDetectionRange() && !boss.isDead)
+        {
+            // 获取玩家引用并进入战斗
+            boss.GetPlayerReference();
+            //boss.EnterBattle();
+
+            // 面向玩家
+            FacePlayer();
+
+            // 切换到追击状态
+            stateMachine_.ChangeState(boss.chaseState);
+        }
+
         switch (currentPhase_)
         {
             case ReturnPhase.Returning:

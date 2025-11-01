@@ -46,7 +46,7 @@ public class Enemy : Entity
     /// </summary>
     public EnemyEntityState stunnedState { get; protected set; }
 
-    public EnemyEntityState OnFightState { get; protected set; } // 战斗状态 （不同子类可以修改该类）
+    public EnemyEntityState onFightState { get; protected set; } // 战斗状态 （不同子类可以修改该类）
 
     public EnemyEntityState normalState { get; protected set; } // 普通状态 （不同子类可以修改该类）
 
@@ -142,7 +142,7 @@ public class Enemy : Entity
     /// 当前检测到的玩家Transform引用
     /// 用于追踪和攻击目标
     /// </summary>
-    public Transform player { get; private set; }
+    public Transform playerTransform { get; protected set; }
     #endregion
 
     #region 被反击参数
@@ -161,11 +161,11 @@ public class Enemy : Entity
     /// <returns>玩家Transform引用</returns>
     public Transform GetPlayerReference()
     {
-        if (player == null)
+        if (playerTransform == null)
         {
-            player = GetDetectedPlayer();
+            playerTransform = GetPlayerTransformInCircle();
         }
-        return player;
+        return playerTransform;
     }
 
     /// <summary>
@@ -184,13 +184,13 @@ public class Enemy : Entity
             return;
         }
 
-        this.player = player;
-        stateMachine.ChangeState(OnFightState);
+        this.playerTransform = player;
+        stateMachine.ChangeState(onFightState);
     }
 
     protected virtual bool IsInFighting()
     {
-        return stateMachine.currentState == OnFightState || stateMachine.currentState == attackState || isDead;
+        return stateMachine.currentState == onFightState || stateMachine.currentState == attackState || isDead;
     }
 
     /// <summary>
@@ -250,7 +250,7 @@ public class Enemy : Entity
     /// 返回检测结果，如果没有检测到玩家或被障碍物阻挡则返回空结果
     /// </summary>
     /// <returns>射线检测结果，包含玩家信息或空结果</returns>
-    public virtual Transform GetDetectedPlayer()
+    public virtual Transform GetPlayerTransformInCircle()
     {
         // 发射射线检测玩家和地面
         RaycastHit2D result = Physics2D.Raycast(
