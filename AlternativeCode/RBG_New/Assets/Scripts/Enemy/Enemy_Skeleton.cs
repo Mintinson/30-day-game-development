@@ -27,7 +27,7 @@ public class Enemy_Skeleton : Enemy, ICounterable
         deathState = new Enemy_DeathState(this, stateMachine, "isDead");
         stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
 
-        OnFightState = battleState;
+        onFightState = battleState;
         normalState = idleState;
     }
 

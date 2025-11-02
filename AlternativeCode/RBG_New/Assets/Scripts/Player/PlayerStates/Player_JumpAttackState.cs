@@ -4,7 +4,7 @@
     /// 地面接触标志
     /// 标记是否已经接触地面，用于防止重复触发着陆逻辑
     /// </summary>
-    private bool isTouchingGround;
+    //private bool isTouchingGround;
 
     /// <summary>
     /// 跳跃攻击状态构造函数
@@ -26,14 +26,20 @@
         base.Enter();
 
         // 重置地面接触标志，准备检测新的着陆
-        isTouchingGround = false;
+        //isTouchingGround = false;
 
         // 施加跳跃攻击速度：
         // 水平分量：根据面向方向决定攻击方向
         // 垂直分量：通常为负值，实现向下冲击效果
-        player_.SetVelocity(
-            player_.jumpAttackVelocity.x * (player_.faceRight_ ? 1 : -1),
-            player_.jumpAttackVelocity.y
+        //player_.SetVelocity(
+            //player_.jumpAttackVelocity.x * (player_.faceRight_ ? 1 : -1),
+        //    player_.jumpAttackVelocity.y
+        //);
+        player_.AddVelocity(
+            player_.jumpAttackVelocityDelta.x * (player_.faceRight_ ? 1 : -1),
+            player_.jumpAttackVelocityDelta.y
+
+            //player_.jumpAttackVelocity.y
         );
     }
 
@@ -46,25 +52,30 @@
     {
         base.Update();
 
-        // 着陆检测：检测到地面接触且之前未接触时
-        if (player_.isGrounded && !isTouchingGround)
+        //// 着陆检测：检测到地面接触且之前未接触时
+        //if (player_.isGrounded && !isTouchingGround)
+        //{
+        //    // 标记已着陆，防止重复触发
+        //    isTouchingGround = true;
+
+        //    // 触发着陆攻击动画
+        //    // 这通常会播放地面冲击效果和攻击判定
+        //    animator_.SetTrigger("JumpAttackTrigger");
+
+        //    // 停止水平移动，着陆后保持位置
+        //    player_.SetVelocity(xVel: 0);
+        //}
+
+        //// 着陆动画完成检测：已着陆且收到动画触发事件时
+        //if (isTouchingGround && triggerCalled_)
+        //{
+        //    // 跳跃攻击完成，返回闲置状态
+        //    stateMachine_.ChangeState(player_.idleState);
+        //}
+
+        if (triggerCalled_)
         {
-            // 标记已着陆，防止重复触发
-            isTouchingGround = true;
-
-            // 触发着陆攻击动画
-            // 这通常会播放地面冲击效果和攻击判定
-            animator_.SetTrigger("JumpAttackTrigger");
-
-            // 停止水平移动，着陆后保持位置
-            player_.SetVelocity(xVel: 0);
-        }
-
-        // 着陆动画完成检测：已着陆且收到动画触发事件时
-        if (isTouchingGround && triggerCalled_)
-        {
-            // 跳跃攻击完成，返回闲置状态
-            stateMachine_.ChangeState(player_.idleState);
+            stateMachine_.ChangeState(player_.fallState);
         }
     }
 }

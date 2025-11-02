@@ -139,6 +139,7 @@ public class Boss_Health : Enemy_Health
 
         // 中血量时的特殊效果
         // 例如：增加移动速度、改变攻击模式等
+        boss.OnMidHealthReaction();
     }
 
     /// <summary>

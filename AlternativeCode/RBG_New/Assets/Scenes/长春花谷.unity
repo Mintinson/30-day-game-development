@@ -96041,6 +96041,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1271570518163841334, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
+      propertyPath: jumpAttackVelocity.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271570518163841334, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
+      propertyPath: jumpAttackVelocity.y
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271570518163841334, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
+      propertyPath: jumpAttackVelocityDelta.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1271570518163841334, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
+      propertyPath: jumpAttackVelocityDelta.y
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2248927129599721540, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
       propertyPath: m_Name
       value: Player

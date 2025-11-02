@@ -29,14 +29,14 @@ public class IceBoss : Boss
     /// 三段斩击基础伤害
     /// 第一段使用此伤害，后续段数递增
     /// </summary>
-    public float tripleSlashBaseDamage = 25f;
+    public float tripleSlashBaseDamage = 2;
 
     /// <summary>
     /// 伤害递增倍率
     /// 第二段: baseDamage * damageMultiplier
     /// 第三段: baseDamage * damageMultiplier^2
     /// </summary>
-    public float tripleSlashDamageMultiplier = 1.3f;
+    public float tripleSlashDamageMultiplier = 1.5f;
 
     /// <summary>
     /// 每段攻击间隔
@@ -65,6 +65,11 @@ public class IceBoss : Boss
     /// 闪烁距离
     /// </summary>
     public float blinkDistance = 5f;
+
+    /// <summary>
+    /// 冲刺超出玩家距离
+    /// </summary>
+    public float dashDistanceOverPlayer = 3f;
 
     /// <summary>
     /// 冲刺速度
@@ -398,6 +403,15 @@ public class IceBoss : Boss
         }
     }
 
+    public override void OnMidHealthReaction()
+    {
+        base.OnMidHealthReaction();
+
+        stats.attackStats.elementType = ElementType.Ice;
+
+        Debug.Log($"[IceBoss] {bossName} 进入中血量阶段，攻击属性变为冰霜");
+    }
+
     #region 调试功能
     /// <summary>
     /// 强制激活背刺防护（调试用）
@@ -426,4 +440,6 @@ public class IceBoss : Boss
         CreateFrostWave(transform.position);
     }
     #endregion
+
+
 }

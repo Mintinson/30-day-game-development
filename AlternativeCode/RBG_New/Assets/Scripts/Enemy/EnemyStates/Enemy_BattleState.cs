@@ -71,7 +71,7 @@ public class Enemy_BattleState : EnemyEntityState
         //Debug.Log("Player position: " + (playerRef_ != null ? playerRef_.position.ToString() : "null"));
 
         // 检测玩家并更新战斗时间
-        if (enemy_.GetDetectedPlayer())
+        if (enemy_.GetPlayerTransformInCircle())
         {
             //Debug.Log("Detected Player!");
             UpdateBattleTime();
@@ -84,7 +84,7 @@ public class Enemy_BattleState : EnemyEntityState
         }
 
         // 攻击判定：检测到玩家且在攻击范围内
-        if (enemy_.GetDetectedPlayer() && WithinAttackRangeX())
+        if (enemy_.GetPlayerTransformInCircle() && WithinAttackRangeX())
         {
             // 进入攻击状态
             //Debug.Log("Distance to Player X: " + DistanceToPlayerX());

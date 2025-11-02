@@ -6,6 +6,8 @@
 /// </summary>
 public class Player_AirState : PlayerEntityState
 {
+    //private bool hasJumpAttacked = false; // 标记是否已经执行过跳跃攻击
+
     /// <summary>
     /// 空中状态构造函数
     /// 初始化空中状态的基本参数
@@ -15,6 +17,13 @@ public class Player_AirState : PlayerEntityState
     /// <param name="animBoolName">动画布尔参数名</param>
     public Player_AirState(Player player, StateMachine stateMachine, string animBoolName) : base(player, stateMachine, animBoolName)
     {
+    }
+
+    public override void Enter()
+    {
+        base.Enter();
+
+        //hasJumpAttacked = false; // 重置跳跃攻击标志
     }
 
     /// <summary>
@@ -33,9 +42,11 @@ public class Player_AirState : PlayerEntityState
 
         // 空中攻击输入处理：检测到攻击输入时切换到跳跃攻击状态
         // 跳跃攻击通常有特殊的攻击效果，如下砸攻击
-        if (player_.inputActions.Player.BasicAttack.WasPerformedThisFrame())
+        if (!player_.hasJumpAttacked && player_.inputActions.Player.BasicAttack.WasPerformedThisFrame())
         {
+            player_.SetHasJumpAttack(true); // 标记已执行跳跃攻击，防止重复触发
             stateMachine_.ChangeState(player_.jumpAttackState);
         }
     }
+
 }

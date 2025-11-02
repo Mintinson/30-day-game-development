@@ -48,7 +48,7 @@ public class BossEntityState : EnemyEntityState
     /// <returns>玩家是否存在且有效</returns>
     protected bool IsPlayerValid()
     {
-        return boss.player != null && boss.player.gameObject.activeInHierarchy;
+        return boss.playerTransform != null && boss.playerTransform.gameObject.activeInHierarchy;
     }
 
     /// <summary>
@@ -61,7 +61,7 @@ public class BossEntityState : EnemyEntityState
         if (!IsPlayerValid())
             return float.MaxValue;
             
-        return UnityEngine.Vector3.Distance(boss.transform.position, boss.player.position);
+        return UnityEngine.Vector3.Distance(boss.transform.position, boss.playerTransform.position);
     }
 
     /// <summary>
@@ -74,7 +74,7 @@ public class BossEntityState : EnemyEntityState
         if (!IsPlayerValid())
             return UnityEngine.Vector3.zero;
             
-        return (boss.player.position - boss.transform.position).normalized;
+        return (boss.playerTransform.position - boss.transform.position).normalized;
     }
 
     /// <summary>
@@ -87,7 +87,7 @@ public class BossEntityState : EnemyEntityState
         if (!IsPlayerValid())
             return false;
 
-        bool playerOnRight = boss.player.position.x > boss.transform.position.x;
+        bool playerOnRight = boss.playerTransform.position.x > boss.transform.position.x;
         return (playerOnRight && !boss.faceRight_) || (!playerOnRight && boss.faceRight_);
     }
 

@@ -36,6 +36,11 @@ public abstract class Boss : Enemy, ICounterable
     private bool isBeingDestroyed = false;
     #endregion
 
+    #region 玩家信息（让boss更有针对性）
+    private Player player_;
+    #endregion
+
+
     #region Boss状态集合
     /// <summary>
     /// Boss守卫状态 - 等待玩家进入检测范围
@@ -150,6 +155,8 @@ public abstract class Boss : Enemy, ICounterable
 
         base.Awake();
 
+        player_ = FindObjectOfType<Player>();
+
         // 记录Boss初始位置
         originalPosition = transform.position;
 
@@ -164,7 +171,7 @@ public abstract class Boss : Enemy, ICounterable
         stunnedState = new Enemy_StunnedState(this, stateMachine, "isStunned");
 
         // 设置战斗状态
-        OnFightState = chaseState;
+        onFightState = chaseState;
         normalState = guardState;
 
         // 创建Boss技能并添加到技能数组
@@ -205,11 +212,12 @@ public abstract class Boss : Enemy, ICounterable
 
         Debug.Log($"[Boss] {bossName} 被弹反，进入眩晕状态");
     }
+
     private void OnValidate()
     {
-
         gameObject.name = "Boss_" + bossName;
     }
+
     /// <summary>
     /// Boss启动初始化
     /// </summary>
@@ -231,7 +239,7 @@ public abstract class Boss : Enemy, ICounterable
         base.Update();
 
         // 检查玩家是否离开战斗区域
-        if (inBattle && !IsPlayerInBattleArea())
+        if (!isDead && inBattle && !IsPlayerInBattleArea())
         {
             ExitBattle();
         }
@@ -346,12 +354,11 @@ public abstract class Boss : Enemy, ICounterable
 
     protected override bool IsInFighting()
     {
-        //if (stateMachine.currentState == OnFightState
+        //if (stateMachine.currentState == onFightState
         //    || stateMachine.currentState == attackState
         //    || isDead)
         //return true;
         return IsInBattle();
-
     }
 
     /// <summary>
@@ -415,13 +422,25 @@ public abstract class Boss : Enemy, ICounterable
     /// </summary>
     private float GetPlayerDistance()
     {
-        if (player == null)
+        if (playerTransform == null)
             GetPlayerReference();
 
-        if (player == null)
+        if (playerTransform == null)
             return float.MaxValue;
 
-        float distance = Vector3.Distance(transform.position, player.position);
+        float distance = Vector3.Distance(transform.position, playerTransform.position);
+        return distance;
+    }
+
+    private float GetPlayerDistanceToBattleArea()
+    {
+        if (playerTransform == null)
+            GetPlayerReference();
+
+        if (playerTransform == null)
+            return float.MaxValue;
+
+        float distance = Vector3.Distance(originalPosition, playerTransform.position);
         return distance;
     }
 
@@ -432,7 +451,7 @@ public abstract class Boss : Enemy, ICounterable
     {
         try
         {
-            float distance = GetPlayerDistance();
+            float distance = GetPlayerDistanceToBattleArea();
             return distance <= bossBattleAreaRadius;
         }
         catch (System.Exception e)
@@ -458,6 +477,11 @@ public abstract class Boss : Enemy, ICounterable
     #region 公共访问方法
     public string GetBossName() => bossName;
 
+    public bool IsPlayerFacingRight()
+    {
+        return player_.faceRight_;
+    }
+
     public Vector3 GetOriginalPosition() => originalPosition;
 
     public float GetReturnSpeed() => returnSpeed;
@@ -473,11 +497,11 @@ public abstract class Boss : Enemy, ICounterable
     {
         base.OnDrawGizmos();
 
-        // 绘制Boss检测范围（黄色）
+        // 绘制 Boss检测范围（黄色）
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, bossDetectionRange);
 
-        // 绘制Boss战斗区域（蓝色）
+        // 绘制Boss战斗区域（比检测范围大，蓝色）
         Gizmos.color = Color.blue;
         Vector3 center = Application.isPlaying ? originalPosition : transform.position;
         Gizmos.DrawWireSphere(center, bossBattleAreaRadius);
@@ -578,7 +602,7 @@ public abstract class Boss : Enemy, ICounterable
     }
     #endregion
 
-    public override Transform GetDetectedPlayer()
+    public override Transform GetPlayerTransformInCircle()
     {
         //// 发射射线检测玩家和地面
         var result = Physics2D.OverlapCircle(
@@ -588,8 +612,10 @@ public abstract class Boss : Enemy, ICounterable
         );
         if (result != null && result.CompareTag("Player"))
         {
+            playerTransform = result.transform;
             return result.transform;
         }
+        playerTransform = null;
         return default;
     }
 
@@ -617,5 +643,12 @@ public abstract class Boss : Enemy, ICounterable
     {
         HandleCounterAttack();
     }
+
+    public virtual void OnMidHealthReaction() { }
+
+    public virtual void OnLowHealthReaction() { }
+
+    public virtual void OnHeavyDamageReaction() { }
+
     #endregion
 }

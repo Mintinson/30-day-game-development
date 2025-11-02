@@ -122,11 +122,11 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     /// <returns>是否满足触发条件</returns>
     public override bool SatisfyConditions()
     {
-        if (boss_ == null || boss_.player == null)
+        if (boss_ == null || boss_.playerTransform == null)
             return false;
 
         // 获取到玩家的距离
-        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.player.position);
+        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.playerTransform.position);
 
         // 中等距离条件
         bool isMediumDistance =
@@ -231,9 +231,9 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     private void HandleJumpPhase()
     {
         // 在空中时稍微调整水平位置向目标移动
-        if (!hasLockedTarget_ && boss_?.player != null)
+        if (!hasLockedTarget_ && boss_?.playerTransform != null)
         {
-            Vector3 directionToPlayer = (boss_.player.position - boss_.transform.position);
+            Vector3 directionToPlayer = (boss_.playerTransform.position - boss_.transform.position);
             float horizontalSpeed = directionToPlayer.x * 2f; // 轻微的水平调整
             boss_.SetVelocity(horizontalSpeed, null); // 保持垂直速度不变
         }
@@ -264,10 +264,10 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     /// </summary>
     private void LockTargetPosition()
     {
-        if (boss_?.player == null) return;
+        if (boss_?.playerTransform == null) return;
 
         // 获取玩家当前位置作为目标
-        targetPosition_ = boss_.player.position;
+        targetPosition_ = boss_.playerTransform.position;
         hasLockedTarget_ = true;
 
         // 面向目标位置
@@ -349,10 +349,10 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     /// </summary>
     private void FacePlayer()
     {
-        if (boss_?.player == null)
+        if (boss_?.playerTransform == null)
             return;
 
-        Vector3 directionToPlayer = boss_.player.position - boss_.transform.position;
+        Vector3 directionToPlayer = boss_.playerTransform.position - boss_.transform.position;
         boss_.HandleFlip(directionToPlayer.x);
     }
 

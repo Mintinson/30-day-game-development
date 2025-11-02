@@ -103,11 +103,11 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// <returns>是否满足触发条件</returns>
     public override bool SatisfyConditions()
     {
-        if (boss_ == null || boss_.player == null)
+        if (boss_ == null || boss_.playerTransform == null)
             return false;
 
         // 获取到玩家的距离
-        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.player.position);
+        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.playerTransform.position);
 
         // 近距离条件
         bool isCloseDistance = distanceToPlayer <= CLOSE_DISTANCE_THRESHOLD;
@@ -263,7 +263,7 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// </summary>
     private void CalculateChargeTarget()
     {
-        if (boss_?.player == null)
+        if (boss_?.playerTransform == null)
             return;
 
         chargeDirection_ = GetChargeDirection();
@@ -284,12 +284,12 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// <returns>冲锋方向向量</returns>
     private Vector2 GetChargeDirection()
     {
-        if (boss_?.player == null)
+        if (boss_?.playerTransform == null)
             return Vector2.right;
 
 
         //return new Vector2(directionFromPlayer.x, 0).normalized;
-        return boss_.player.position.x < boss_.transform.position.x
+        return boss_.playerTransform.position.x < boss_.transform.position.x
             ? Vector2.left
             : Vector2.right;
     }
@@ -299,10 +299,10 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// </summary>
     private void FacePlayer()
     {
-        if (boss_?.player == null)
+        if (boss_?.playerTransform == null)
             return;
 
-        Vector3 directionToPlayer = boss_.player.position - boss_.transform.position;
+        Vector3 directionToPlayer = boss_.playerTransform.position - boss_.transform.position;
         boss_.HandleFlip(directionToPlayer.x);
     }
 
@@ -311,15 +311,15 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// </summary>
     private void CheckPlayerCollision()
     {
-        if (hasDamaged_ || boss_?.player == null)
+        if (hasDamaged_ || boss_?.playerTransform == null)
             return;
 
-        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.player.position);
+        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.playerTransform.position);
 
         // 如果距离玩家很近，造成伤害
         if (distanceToPlayer <= 1.5f)
         {
-            var playerHealth = boss_.player.GetComponent<IDamagable>();
+            var playerHealth = boss_.playerTransform.GetComponent<IDamagable>();
             if (playerHealth != null)
             {
                 bool hit = playerHealth.TakeDamage(boss_.waveChargeDamage, boss_.transform);

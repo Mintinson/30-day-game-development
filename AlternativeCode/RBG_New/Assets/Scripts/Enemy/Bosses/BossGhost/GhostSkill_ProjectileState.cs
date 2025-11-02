@@ -132,11 +132,11 @@ public class GhostSkill_ProjectileState : EnemySkillState
     /// <returns>是否满足触发条件</returns>
     public override bool SatisfyConditions()
     {
-        if (boss_ == null || boss_.player == null)
+        if (boss_ == null || boss_.playerTransform == null)
             return false;
 
         // 获取到玩家的距离
-        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.player.position);
+        float distanceToPlayer = Vector3.Distance(boss_.transform.position, boss_.playerTransform.position);
 
         // 远距离条件
         bool isLongDistance = distanceToPlayer >= LONG_DISTANCE_THRESHOLD;
@@ -341,14 +341,14 @@ public class GhostSkill_ProjectileState : EnemySkillState
     /// </summary>
     private void FireProjectile()
     {
-        if (boss_.projectilePrefab == null || boss_.firePoint == null || boss_.player == null)
+        if (boss_.projectilePrefab == null || boss_.firePoint == null || boss_.playerTransform == null)
             return;
 
         // 创建炮弹
         GameObject projectile = Object.Instantiate(boss_.projectilePrefab, boss_.firePoint.position, Quaternion.identity);
 
         // 获取玩家当前位置作为目标（不再进行预测）
-        Vector3 currentPlayerPosition = boss_.player.position;
+        Vector3 currentPlayerPosition = boss_.playerTransform.position;
 
         // 配置炮弹
         var projectileScript = projectile.GetComponent<Boss_Projectile>();
@@ -376,10 +376,10 @@ public class GhostSkill_ProjectileState : EnemySkillState
     /// </summary>
     private void FacePlayer()
     {
-        if (boss_?.player == null)
+        if (boss_?.playerTransform == null)
             return;
 
-        Vector3 directionToPlayer = boss_.player.position - boss_.transform.position;
+        Vector3 directionToPlayer = boss_.playerTransform.position - boss_.transform.position;
         boss_.HandleFlip(directionToPlayer.x);
     }
 

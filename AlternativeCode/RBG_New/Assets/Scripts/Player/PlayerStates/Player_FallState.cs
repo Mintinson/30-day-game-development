@@ -44,6 +44,7 @@ public class Player_FallState : Player_AirState
             {
                 playerSound.PlayLandSound(); // 播放落地音效
             }
+            player_.SetHasJumpAttack(false); // 重置跳跃攻击标志
             stateMachine_.ChangeState(player_.idleState);
         }
     }
