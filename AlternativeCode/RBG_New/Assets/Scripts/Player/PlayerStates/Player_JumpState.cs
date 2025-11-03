@@ -26,12 +26,12 @@ public class Player_JumpState : Player_AirState
     {
         base.Update();
         // ======================
-        // ✅ 按住跳跃键跳得更高逻辑
+        // 按住跳跃键跳得更高逻辑
         // ======================
 
         // 只有在跳跃上升阶段（y 速度 > 0），并且玩家按住跳跃键时，才追加速度
         if (jumping && player_.rb.velocity.y > 0 &&
-            player_.inputActions.Player.Jump.IsPressed()) // ✅ 使用新 Input System 检测是否按住
+            player_.inputActions.Player.Jump.IsPressed()) // 使用新 Input System 检测是否按住
         {
             // 追加一个额外的向上速度（每帧叠加，直到松开或达到最大值）
             float newVelocityY = player_.rb.velocity.y + extraJumpForce * Time.deltaTime;
@@ -42,7 +42,7 @@ public class Player_JumpState : Player_AirState
             // 直接设置 Y 速度（推荐，避免累加误差）
             player_.rb.velocity = new Vector2(player_.rb.velocity.x, newVelocityY);
 
-            // Debug.Log("🔼 按住跳跃中，当前 Y 速度 = " + newVelocityY);
+            // Debug.Log("按住跳跃中，当前 Y 速度 = " + newVelocityY);
         }
 
         // =========================

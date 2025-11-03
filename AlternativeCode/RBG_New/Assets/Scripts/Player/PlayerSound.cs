@@ -17,6 +17,9 @@ public class PlayerSound : MonoBehaviour
     [Header("落地音效")]
     public AudioClip landClip;
 
+    [Header("受击音效")]
+    public AudioClip hitClip;
+
     private AudioSource audioSource;   // 用于播放音效的 AudioSource 组件
 
     void Start()
@@ -86,6 +89,17 @@ public class PlayerSound : MonoBehaviour
         if (landClip != null && audioSource != null)
         {
             audioSource.PlayOneShot(landClip);
+        }
+    }
+
+    /// <summary>
+    /// 播放受击音效
+    /// </summary>
+    public void PlayHitSound()
+    {
+        if (hitClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitClip);
         }
     }
 }

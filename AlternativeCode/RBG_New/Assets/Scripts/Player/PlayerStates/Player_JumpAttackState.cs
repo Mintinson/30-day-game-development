@@ -1,5 +1,8 @@
-﻿public class Player_JumpAttackState : PlayerEntityState
+﻿
+using UnityEngine;
+public class Player_JumpAttackState : PlayerEntityState
 {
+    private PlayerSound playerSound; // 用于播放攻击音效
     /// <summary>
     /// 地面接触标志
     /// 标记是否已经接触地面，用于防止重复触发着陆逻辑
@@ -14,7 +17,9 @@
     /// <param name="stateMachine">状态机引用</param>
     /// <param name="animBoolName">动画布尔参数名，通常为"isJumpAttack"</param>
     public Player_JumpAttackState(Player player, StateMachine stateMachine, string animBoolName)
-        : base(player, stateMachine, animBoolName) { }
+        : base(player, stateMachine, animBoolName) {
+        playerSound = player.GetComponent<PlayerSound>();
+    }
 
     /// <summary>
     /// 进入跳跃攻击状态
@@ -24,23 +29,30 @@
     public override void Enter()
     {
         base.Enter();
+        if (playerSound != null)
+        {
+            playerSound.PlayAttackSound(); // 播放攻击音效
+        }
+        else
+        {
+            Debug.Log("未检测到音效");
+        }
+            // 重置地面接触标志，准备检测新的着陆
+            //isTouchingGround = false;
 
-        // 重置地面接触标志，准备检测新的着陆
-        //isTouchingGround = false;
-
-        // 施加跳跃攻击速度：
-        // 水平分量：根据面向方向决定攻击方向
-        // 垂直分量：通常为负值，实现向下冲击效果
-        //player_.SetVelocity(
+            // 施加跳跃攻击速度：
+            // 水平分量：根据面向方向决定攻击方向
+            // 垂直分量：通常为负值，实现向下冲击效果
+            //player_.SetVelocity(
             //player_.jumpAttackVelocity.x * (player_.faceRight_ ? 1 : -1),
-        //    player_.jumpAttackVelocity.y
-        //);
-        player_.AddVelocity(
-            player_.jumpAttackVelocityDelta.x * (player_.faceRight_ ? 1 : -1),
-            player_.jumpAttackVelocityDelta.y
+            //    player_.jumpAttackVelocity.y
+            //);
+            player_.AddVelocity(
+                player_.jumpAttackVelocityDelta.x * (player_.faceRight_ ? 1 : -1),
+                player_.jumpAttackVelocityDelta.y
 
             //player_.jumpAttackVelocity.y
-        );
+            );
     }
 
     /// <summary>

@@ -118,7 +118,6 @@ public class GhostSkill_ProjectileState : EnemySkillState
             : base(enemy, stateMachine, animBoolName)
     {
         boss_ = enemy as GhostBoss;
-
         // 设置冷却时间
         coolDown_ = boss_?.projectileCooldown ?? 10f;
 

@@ -229,6 +229,12 @@ public class Boss_Health : Enemy_Health
     /// </summary>
     private void OnDestroy()
     {
+        // 通知 TriggerZone：Boss 已击败，可以开门 / 恢复音乐
+        var triggerZone = FindObjectOfType<BossTriggerZone>();
+        if (triggerZone != null)
+        {
+            triggerZone.OnBossDefeated(); // 调用开门 & 恢复音乐
+        }
         // 取消事件订阅
         if (boss != null)
         {
