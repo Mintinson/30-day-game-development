@@ -472,7 +472,7 @@ MonoBehaviour:
   onDamagedMaterial_: {fileID: 2100000, guid: 1e3c78cc6ff62f34d8abdd04b38f18c9, type: 2}
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 4074775958058174144, guid: 86311b0191442f04d93b4906553eddfe, type: 3}
-  hitVFXColor_: {r: 0.0960997, g: 0.51761955, b: 0.7106918, a: 1}
+  hitVFXColor_: {r: 0.85746205, g: 0.89483494, b: 0.91194963, a: 1}
   chillVFX_: {r: 0, g: 1, b: 1, a: 1}
   burnVFX_: {r: 1, g: 0, b: 0, a: 1}
   attackAlert_: {fileID: 4368249980455869044}

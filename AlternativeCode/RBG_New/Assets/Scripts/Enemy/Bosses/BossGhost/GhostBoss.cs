@@ -26,6 +26,15 @@ public class GhostBoss : Boss
     public float projectileCooldown = 10.0f;
     #endregion
 
+    public GhostSound soundManager;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        soundManager = GetComponent<GhostSound>();
+    }
+
     protected override void InitializeBossSkills()
     {
         // 创建技能1 - 波涛冲锋
