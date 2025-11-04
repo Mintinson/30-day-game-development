@@ -1,115 +1,105 @@
-ï»¿using System.Collections;
 using UnityEngine;
 
 public class GhostSound : MonoBehaviour
 {
-    private AudioSource audioSource_;
+    [Header("×ßÂ·ÒôĞ§")]
+    public AudioClip walkClip;
 
-    [Header("æ”»å‡»éŸ³æ•ˆ")]
-    public AudioClip attackClip;
+    [Header("ÌøÔ¾ÒôĞ§")]
+    public AudioClip jumpClip;
 
-    [Header("å†²åˆºéŸ³æ•ˆ")]
+    [Header("³å´ÌÒôĞ§")]
     public AudioClip dashClip;
 
-    [Header("çˆ†ç‚¸éŸ³æ•ˆ")]
-    public AudioClip explosionClip;
+    [Header("¹¥»÷ÒôĞ§")]
+    public AudioClip attackClip;
 
-    [Header("æˆ˜æ–—èƒŒæ™¯éŸ³ä¹")]
-    public AudioClip bossBattleMusic;
-    private AudioSource BGMSource_;
-    Coroutine BGMCoroutine_;
+    [Header("ÂäµØÒôĞ§")]
+    public AudioClip landClip;
 
-    public float fadeDuration = 2.0f;
-    private float originalVolume_;
+    [Header("ÊÜ»÷ÒôĞ§")]
+    public AudioClip hitClip;
+
+    private AudioSource audioSource;   // ÓÃÓÚ²¥·ÅÒôĞ§µÄ AudioSource ×é¼ş
 
     void Start()
     {
-        // è·å–æˆ–æ·»åŠ ä¸€ä¸ª AudioSource ç»„ä»¶
+        // »ñÈ¡»òÌí¼ÓÒ»¸ö AudioSource ×é¼ş
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
 
-            audioSource_ = gameObject.AddComponent<AudioSource>();
-
-        // è®¾ç½®ä¸º 2D éŸ³æ•ˆï¼Œä¸å¾ªç¯ï¼Œä¸è‡ªåŠ¨æ’­æ”¾
-        audioSource_.spatialBlend = 0; // 2D éŸ³é¢‘
-        audioSource_.loop = false;
-        audioSource_.playOnAwake = false;
-
-        BGMSource_ = gameObject.AddComponent<AudioSource>();
-        BGMSource_.clip = bossBattleMusic;
-        BGMSource_.loop = true;
-        BGMSource_.volume = 0;
-        //originalVolume_ = BGMSource_.volume;
-
+        // ÉèÖÃÎª 2D ÒôĞ§£¬²»Ñ­»·£¬²»×Ô¶¯²¥·Å
+        audioSource.spatialBlend = 0; // 2D ÒôÆµ
+        audioSource.loop = false;
+        audioSource.playOnAwake = false;
     }
 
     /// <summary>
-    /// æ’­æ”¾å†²åˆºéŸ³æ•ˆ
+    /// ²¥·Å×ßÂ·ÒôĞ§
+    /// </summary>
+    public void PlayWalkSound()
+    {
+        if (walkClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(walkClip);
+        }
+    }
+
+    /// <summary>
+    /// ²¥·ÅÌøÔ¾ÒôĞ§
+    /// </summary>
+    public void PlayJumpSound()
+    {
+        if (jumpClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(jumpClip);
+        }
+    }
+
+    /// <summary>
+    /// ²¥·Å³å´ÌÒôĞ§
     /// </summary>
     public void PlayDashSound()
     {
-        if (dashClip != null && audioSource_ != null)
+        if (dashClip != null && audioSource != null)
         {
-            audioSource_.PlayOneShot(dashClip);
+            audioSource.PlayOneShot(dashClip);
         }
     }
 
     /// <summary>
-    /// æ’­æ”¾æ”»å‡»éŸ³æ•ˆ
+    /// ²¥·Å¹¥»÷ÒôĞ§
     /// </summary>
     public void PlayAttackSound()
     {
-        if (attackClip != null && audioSource_ != null)
+        if (attackClip != null && audioSource != null)
         {
-            audioSource_.PlayOneShot(attackClip);
+            audioSource.PlayOneShot(attackClip);
         }
     }
 
-    // è¿›å…¥æˆ˜æ–—æ—¶è°ƒç”¨
-    public void EnterCombat()
+    /// <summary>
+    /// ²¥·ÅÂäµØÒôĞ§
+    /// </summary>
+    public void PlayLandSound()
     {
-
-        if (bossBattleMusic == null || BGMSource_ == null)
+        if (landClip != null && audioSource != null)
         {
-            Debug.LogWarning("æˆ˜æ–—èƒŒæ™¯éŸ³ä¹æˆ–éŸ³é¢‘æºæœªè®¾ç½®ï¼");
-            return;
+            audioSource.PlayOneShot(landClip);
         }
-
-        BGMSource_.Play();
-        BGMSource_.volume = 1.0f;
-        
     }
 
-    // é€€å‡ºæˆ˜æ–—æ—¶è°ƒç”¨
-    public void ExitCombat()
+    /// <summary>
+    /// ²¥·ÅÊÜ»÷ÒôĞ§
+    /// </summary>
+    public void PlayHitSound()
     {
-        if (bossBattleMusic == null || BGMSource_ == null)
+        if (hitClip != null && audioSource != null)
         {
-            Debug.LogWarning("æˆ˜æ–—èƒŒæ™¯éŸ³ä¹æˆ–éŸ³é¢‘æºæœªè®¾ç½®ï¼");
-            return;
+            audioSource.PlayOneShot(hitClip);
         }
-        if (BGMCoroutine_ != null)
-        {
-            StopCoroutine(BGMCoroutine_);
-        }
-        originalVolume_ = BGMSource_.volume;
-
-        BGMCoroutine_ = StartCoroutine(FadeOutBGM());
-
-    }
-
-    // èƒŒæ™¯éŸ³ä¹æ·¡å‡º
-    private IEnumerator FadeOutBGM()
-    {
-        float startVolume = BGMSource_.volume;
-        float timer = 0f;
-
-        while (timer < fadeDuration)
-        {
-            timer += Time.deltaTime;
-            BGMSource_.volume = Mathf.Lerp(startVolume, 0, timer / fadeDuration);
-            yield return null;
-        }
-
-        BGMSource_.volume = 0;
-        BGMSource_.Stop();
     }
 }
