@@ -1,10 +1,11 @@
 using UnityEngine;
-
+using TMPro;
 public class GainDashAbility : MonoBehaviour
 {
     [Header("拾取物品音效")]
     public AudioClip ItemCollectClip;
 
+    public TextMeshProUGUI activationTextMeshPro;
     private AudioSource audioSource;   // 用于播放音效的 AudioSource 组件
 
     private void Start()
@@ -51,30 +52,46 @@ public class GainDashAbility : MonoBehaviour
 
             if (dashSkill != null)
             {
-                // ? 解锁冲刺技能
+                //解锁冲刺技能
                 dashSkill.isUnlocked = true;
-                Debug.Log("?? 玩家获得了冲刺技能！(Skill_Dash.IsUnlocked = true)");
+                Debug.Log("玩家获得了冲刺技能！(Skill_Dash.IsUnlocked = true)");
             }
             else
             {
-                Debug.LogWarning("?? 玩家有 Player_SkillManager，但未找到 Skill_Dash 组件！");
+                Debug.LogWarning("玩家有 Player_SkillManager，但未找到 Skill_Dash 组件！");
             }
         }
         else
         {
-            Debug.LogWarning("?? 未找到 Player_SkillManager 组件！请确保玩家 GameObject 上挂载了它。");
+            Debug.LogWarning("未找到 Player_SkillManager 组件！请确保玩家 GameObject 上挂载了它。");
         }
+
+        // 显示 TMP 文本提示（Inspector 拖入的那个）
+        if (activationTextMeshPro != null)
+        {
+            activationTextMeshPro.gameObject.SetActive(true);      // 显示
+
+            // 1 秒后隐藏
+            Invoke(nameof(HideActivationText), 1f);
+        }
+
 
         // 销毁宝石
         Debug.Log("宝石即将被销毁！");
         GetComponent<Renderer>().enabled = false; // 禁用显示
         StartCoroutine(DestroyAfterDelay());
     }
-
+    void HideActivationText()
+    {
+        if (activationTextMeshPro != null)
+        {
+            activationTextMeshPro.gameObject.SetActive(false);
+        }
+    }
     //  新增：一个协程，延时（足够播放短音效）后销毁
     private System.Collections.IEnumerator DestroyAfterDelay()
     {
-        yield return new WaitForSeconds(0.7f);
+        yield return new WaitForSeconds(1f);
 
         Debug.Log("延时后，现在销毁宝石！");
         Destroy(gameObject);

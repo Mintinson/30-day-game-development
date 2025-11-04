@@ -63,7 +63,14 @@ public class SaveManager : MonoBehaviour
     private void Awake()
     {
         // 设置单例实例
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     /// <summary>
