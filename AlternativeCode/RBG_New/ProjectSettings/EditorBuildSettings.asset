@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: "Assets/Scenes/\u5854\u5854\u52D2\u65AF.unity"
     guid: 2296661da38c0344bbc79950d176e2a1
   - enabled: 1
+    path: "Assets/Scenes/\u5BA1\u5224\u4E4B\u5730.unity"
+    guid: 9da8644818192f64ebfea79c3bec48d6
+  - enabled: 1
     path: "Assets/Scenes/\u6B7B\u4EA1\u754C\u9762.unity"
     guid: 253c34671ff0086449ce7c16e770ab62
   m_configObjects: {}
