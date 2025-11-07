@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class Skill_Base : MonoBehaviour
+public abstract class Skill_Base : MonoBehaviour
 {
     [Header("General Details")]
     [SerializeField]
@@ -12,6 +12,10 @@ public class Skill_Base : MonoBehaviour
     [SerializeField]
     private float coolDown_;
     private float lastTimeUsed_;
+
+    public bool isUnlocked = false; // ✅ 新增字段：是否解锁
+
+    public bool IsUnlocked => isUnlocked; // ✅ 公开访问器
 
     protected virtual void Awake()
     {
@@ -41,6 +45,13 @@ public class Skill_Base : MonoBehaviour
             Debug.Log(gameObject.name + " is on cooldown.");
             return false;
         }
+
+        if (!IsUnlocked) // ✅ 可以复用 IsUnlocked
+        {
+            Debug.Log(gameObject.name + " is not unlocked.");
+            return false;
+        }
+
         return true;
     }
 }

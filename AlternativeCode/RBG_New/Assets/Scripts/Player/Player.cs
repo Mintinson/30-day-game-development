@@ -225,7 +225,6 @@ public class Player : Entity
         skillManager = GetComponent<Player_SkillManager>();
         playerVFX_ = GetComponent<Player_VFX>();
 
-        instance = this;
         // 初始化输入系统
         inputActions = new PlayerInputSet();
 
@@ -243,6 +242,15 @@ public class Player : Entity
         counterState = new Player_CounterState(this, stateMachine, "isCounter");
         counterPerformState = new Player_CounterPerformState(this, stateMachine, "isCounterPerform");
         climbingRopeState = new ClimbingRopeState(this, stateMachine, "isClimbing");
+
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     /// <summary>

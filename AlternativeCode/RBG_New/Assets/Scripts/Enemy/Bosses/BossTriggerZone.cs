@@ -5,6 +5,7 @@ public class BossTriggerZone : MonoBehaviour
     [Header("Boss 和 UI 相关")]
     public GameObject boss;               // Boss 对象（可拖入 Inspector）
     public GameObject blockingDoor;       // 要封锁的道路，比如门（可拖入）
+    public GameObject blockingDoor2;       // 要封锁的道路，比如门（可拖入）
 
     [Header("音乐相关")]
     public AudioClip bossBGM;             // Boss 战背景音乐
@@ -62,6 +63,10 @@ public class BossTriggerZone : MonoBehaviour
             blockingDoor.SetActive(false); // 打开门，或者调用开门方法
         }
 
+        if (blockingDoor2 != null)
+        {
+            blockingDoor2.SetActive(false); // 打开门，或者调用开门方法
+        }
         // 2. 播放默认背景音乐
         PlayDefaultBGM();
     }

@@ -13,10 +13,17 @@ public class UI : MonoBehaviour
 
     private void Awake()
     {
-        instance = this;
         skillToolTip = GetComponentInChildren<UI_SkillToolTip>();
         skillTree = GetComponentInChildren<UI_SkillTree>(true);
         fadeScreen = GetComponentInChildren<UI_FadeScreen>(true);
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public void ToggleSkillTreeUI()
