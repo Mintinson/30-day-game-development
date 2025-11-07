@@ -47,6 +47,7 @@ public class Entity_VFX : MonoBehaviour
     #region 击打粒子效果
     [Header("On Hit VFX")]
     [SerializeField] private GameObject hitVFX_;
+    private GameObject defaultHitVFX_;
     [SerializeField] private Color hitVFXColor_ = Color.yellow;  // 可以在运行时更换颜色
 
 
@@ -69,11 +70,26 @@ public class Entity_VFX : MonoBehaviour
         spriteRenderer_ = GetComponentInChildren<SpriteRenderer>();
         originalMaterial_ = spriteRenderer_.material;  // 保存原始材质用于恢复
         originalHitVFXColor_ = hitVFXColor_;
+        defaultHitVFX_ = hitVFX_;
     }
 
-    public void CreateOnHitVFX(Transform target)
+    public void CreateOnHitVFX(Transform target, Quaternion? quaternion = null)
     {
-        GameObject obj = Instantiate(hitVFX_, target.position, Quaternion.identity);
+        if (quaternion == null)
+        {
+            quaternion = Quaternion.identity;
+        }
+        GameObject obj = Instantiate(hitVFX_, target.position, quaternion.Value);
+        obj.GetComponentInChildren<SpriteRenderer>().color = hitVFXColor_;
+    }
+
+    public void CreateOnHitVFX(GameObject newVFX_,  Transform target, Quaternion? quaternion =null)
+    {
+        if (quaternion == null)
+        {
+            quaternion = Quaternion.identity;
+        }
+        GameObject obj = Instantiate(newVFX_, target.position, quaternion.Value);
         obj.GetComponentInChildren<SpriteRenderer>().color = hitVFXColor_;
     }
 
@@ -91,6 +107,15 @@ public class Entity_VFX : MonoBehaviour
         {
             hitVFXColor_ = originalHitVFXColor_;
         }
+    }
+
+    public void UpdateOnHitVFX(GameObject newVFX)
+    {
+        hitVFX_ = newVFX;
+    }
+    public void ResetOnHitVFX()
+    {
+        hitVFX_ = defaultHitVFX_;
     }
 
     /// <summary>

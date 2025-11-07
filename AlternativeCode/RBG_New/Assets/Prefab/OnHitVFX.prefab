@@ -55,6 +55,8 @@ MonoBehaviour:
   isRandomRotation: 1
   minRotation: 0
   maxRotation: 360
+  canFade: 0
+  fadeSpeed: 1
 --- !u!1 &8198146453848246333
 GameObject:
   m_ObjectHideFlags: 0

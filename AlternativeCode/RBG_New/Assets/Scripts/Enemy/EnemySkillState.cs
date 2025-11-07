@@ -12,6 +12,8 @@ public abstract class EnemySkillState : EnemyEntityState
     /// </summary>
     private float lastUseTime_ = -999f; // 初始化为很久之前，确保第一次可以使用
 
+    protected Entity_Coombat bossCombat_;
+
     /// <summary>
     /// 敌人技能状态构造函数
     /// </summary>
@@ -20,6 +22,7 @@ public abstract class EnemySkillState : EnemyEntityState
     /// <param name="animBoolName">动画布尔参数名</param>
     public EnemySkillState(Enemy enemy, StateMachine stateMachine, string animBoolName) : base(enemy, stateMachine, animBoolName)
     {
+        bossCombat_ = enemy.GetComponent<Entity_Coombat>();
     }
 
     /// <summary>

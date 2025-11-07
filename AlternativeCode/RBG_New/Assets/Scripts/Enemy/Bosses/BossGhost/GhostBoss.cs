@@ -9,12 +9,15 @@ public class GhostBoss : Boss
     public float waveChargeSpeed = 10.0f;
     public float waveChargeDamage = 3.0f;
     public float waveChargeCooldown = 5.0f;
+    public GameObject dashAttackHitVFX_;
+
 
     [Header("技能2 - 跳跃重击")]
     public float jumpHeight = 8.0f;
     public float slamRange = 3.0f;
     public float slamDamage = 3.0f;
     public float jumpSlamCooldown = 8.0f;
+    public GameObject jumpAttackHitVFX;
 
     [Header("技能3 - 远程炮弹")]
     public float floatHeight = 8.0f;
@@ -26,13 +29,11 @@ public class GhostBoss : Boss
     public float projectileCooldown = 10.0f;
     #endregion
 
-    public GhostSound soundManager;
 
     protected override void Awake()
     {
         base.Awake();
 
-        soundManager = GetComponent<GhostSound>();
     }
 
     protected override void InitializeBossSkills()

@@ -611,6 +611,9 @@ MonoBehaviour:
   autoFindBoss: 1
   eventDelay_: 2
   triggerOnce_: 1
+  OnBossInFight_:
+    m_PersistentCalls:
+      m_Calls: []
   OnBossDefeated_:
     m_PersistentCalls:
       m_Calls: []

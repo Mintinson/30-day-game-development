@@ -59,6 +59,12 @@ public class Boss_Projectile : MonoBehaviour
     /// </summary>
     [SerializeField]
     private GameObject explosionEffectPrefab_;
+
+    [SerializeField]
+    private AudioSource audioSource_;
+
+    public AudioClip launchClip_;
+    public AudioClip explosionClip_;
     #endregion
 
     #region 内部状态
@@ -98,6 +104,11 @@ public class Boss_Projectile : MonoBehaviour
     /// 是否已初始化
     /// </summary>
     private bool isInitialized_ = false;
+
+    /// <summary>
+    /// 是否正在Dest
+    /// </summary>
+    private bool isDying_ = false;
     #endregion
 
     /// <summary>
@@ -111,6 +122,18 @@ public class Boss_Projectile : MonoBehaviour
         {
             Debug.LogError("Boss_Projectile 需要 Rigidbody2D 组件！");
         }
+
+        if (audioSource_ == null)
+        {
+            audioSource_ = GetComponent<AudioSource>();
+            if (audioSource_ == null)
+            {
+                audioSource_ = gameObject.AddComponent<AudioSource>();
+            }
+        }
+        audioSource_.spatialBlend = 0;
+        audioSource_.loop = false;
+        audioSource_.playOnAwake = false;
     }
 
     /// <summary>
@@ -145,6 +168,9 @@ public class Boss_Projectile : MonoBehaviour
         this.damage_ = damage;
         this.sourceBoss_ = source;
 
+        if (launchClip_ != null && audioSource_ != null)
+            audioSource_.PlayOneShot(launchClip_);
+
         // 计算移动方向
         direction_ = (targetPosition_ - transform.position).normalized;
 
@@ -173,7 +199,7 @@ public class Boss_Projectile : MonoBehaviour
     /// <param name="other">碰撞的其他碰撞体</param>
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!isInitialized_)
+        if (!isInitialized_ || isDying_)
             return; // 未初始化时不处理碰撞
 
         // 检查是否碰撞玩家
@@ -210,8 +236,8 @@ public class Boss_Projectile : MonoBehaviour
                 Debug.Log($"[Boss_Projectile] Boss炮弹命中玩家，造成 {damage_} 点伤害");
 
                 // 播放命中特效
-                PlayHitEffect();
-                PlayExplosionEffect();
+                //PlayHitEffect();
+                //PlayExplosionEffect();
 
                 // 处理爆炸伤害（如果有）
                 if (explosionRadius_ > 0)
@@ -233,7 +259,7 @@ public class Boss_Projectile : MonoBehaviour
         Debug.Log("[Boss_Projectile] Boss炮弹命中环境");
 
         // 播放爆炸特效
-        PlayExplosionEffect();
+        //PlayExplosionEffect();
 
         // 处理爆炸伤害（如果有）
         if (explosionRadius_ > 0)
@@ -301,6 +327,10 @@ public class Boss_Projectile : MonoBehaviour
     /// </summary>
     private void PlayExplosionEffect()
     {
+        //if (explosionClip_ != null && audioSource_ != null)
+        //{
+        //    audioSource_.PlayOneShot(explosionClip_);
+        //}
         if (explosionEffectPrefab_ != null)
         {
             GameObject effect = Instantiate(
@@ -320,18 +350,58 @@ public class Boss_Projectile : MonoBehaviour
     /// <param name="hitTarget">是否命中目标</param>
     private void DestroyProjectile(bool hitTarget)
     {
-        // 如果没有命中目标且有爆炸效果，播放爆炸特效
-        if (!hitTarget && explosionEffectPrefab_ != null)
+        //// 如果没有命中目标且有爆炸效果，播放爆炸特效
+        //if (!hitTarget && explosionEffectPrefab_ != null)
+        //{
+        //    PlayExplosionEffect();
+        //}
+
+        //Debug.Log(
+        //    $"[Boss_Projectile] 炮弹销毁，命中目标: {hitTarget}，存活时间: {aliveTime_:F1}秒"
+        //);
+
+        //// 销毁炮弹对象
+        //Destroy(gameObject);
+
+        // 8. (重构) 整个方法替换为以下内容
+
+        if (isDying_)
+            return; // 防止重复调用
+        isDying_ = true;
+        isInitialized_ = false; // 停止 Update 和 OnTrigger
+
+        // 停止移动和碰撞
+        if (rb_ != null)
+            rb_.velocity = Vector2.zero;
+        var collider = GetComponent<Collider2D>();
+        if (collider != null)
+            collider.enabled = false;
+
+        // 隐藏视觉
+        var renderer = GetComponentInChildren<SpriteRenderer>();
+        if (renderer != null)
+            renderer.enabled = false;
+
+        // 播放所有命中/爆炸效果
+        if (hitTarget)
+            PlayHitEffect();
+        PlayExplosionEffect(); // 播放粒子
+
+        // 播放音效并计算销毁延迟
+        float destroyDelay = 0f;
+        if (explosionClip_ != null && audioSource_ != null)
         {
-            PlayExplosionEffect();
+            // 播放你设置的 2D 音效
+            audioSource_.PlayOneShot(explosionClip_);
+            destroyDelay = explosionClip_.length; // 延迟时间 = 音频长度
         }
 
         Debug.Log(
             $"[Boss_Projectile] 炮弹销毁，命中目标: {hitTarget}，存活时间: {aliveTime_:F1}秒"
         );
 
-        // 销毁炮弹对象
-        Destroy(gameObject);
+        // 在音效播放完毕后销毁 GameObject
+        Destroy(gameObject, destroyDelay);
     }
 
     /// <summary>

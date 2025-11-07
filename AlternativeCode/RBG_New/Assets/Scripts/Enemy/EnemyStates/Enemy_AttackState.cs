@@ -8,7 +8,7 @@
 /// </summary>
 public class Enemy_AttackState : EnemyEntityState
 {
-    private EnemySound enemySound;
+    //private EnemySound enemySound;
     /// <summary>
     /// 敌人攻击状态构造函数
     /// 初始化攻击状态的基本参数
@@ -18,7 +18,7 @@ public class Enemy_AttackState : EnemyEntityState
     /// <param name="animBoolName">动画布尔参数名，通常为"isAttack"</param>
     public Enemy_AttackState(Enemy enemy, StateMachine stateMachine, string animBoolName)
         : base(enemy, stateMachine, animBoolName) {
-        enemySound = enemy.GetComponent<EnemySound>();
+        //enemySound = enemy.GetComponent<EnemySound>();
     }
 
     /// <summary>
@@ -28,15 +28,10 @@ public class Enemy_AttackState : EnemyEntityState
     public override void Enter()
     {
         base.Enter();
-        if (enemySound != null)
-        {
-            enemySound.PlayAttackSound(); // 播放攻击音效
-        }
-        else
-        {
-            Debug.Log("未检测到音效");
-        }
+
         SyncAttackSpeed();
+        Debug.Log($"{enemy_.gameObject.name} 进入攻击状态");
+
         //Debug.Log("Attack Enter");
     }
 

@@ -287,6 +287,8 @@ GameObject:
   - component: {fileID: 5435774979494772904}
   - component: {fileID: 4330587853628844643}
   - component: {fileID: 7635240693564519459}
+  - component: {fileID: 5767363719304622803}
+  - component: {fileID: 3512973989434312672}
   m_Layer: 8
   m_Name: Enemy_1
   m_TagString: Untagged
@@ -560,6 +562,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46a474ebc70985c4992ef2ee3d0eae0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5767363719304622803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826972253060237129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93582d9a301d6164987da4706b6990b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundBank:
+  - soundName: Attack
+    audioClip: {fileID: 8300000, guid: 8c98736af40d33d4cb2898dbe0d19a6c, type: 3}
+    volume: 1
+--- !u!114 &3512973989434312672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826972253060237129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93582d9a301d6164987da4706b6990b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundBank:
+  - soundName: Attack
+    audioClip: {fileID: 8300000, guid: 8c98736af40d33d4cb2898dbe0d19a6c, type: 3}
+    volume: 1
 --- !u!1 &4368249980455869044
 GameObject:
   m_ObjectHideFlags: 0

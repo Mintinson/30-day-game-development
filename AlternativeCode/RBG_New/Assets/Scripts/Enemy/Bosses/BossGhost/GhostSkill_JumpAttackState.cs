@@ -96,6 +96,8 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     /// 下落速度
     /// </summary>
     private const float FALL_SPEED = -15f;
+
+    private GameObject jumpAttackVFX_;
     #endregion
 
     /// <summary>
@@ -108,6 +110,7 @@ public class GhostSkill_JumpAttackState : EnemySkillState
         : base(enemy, stateMachine, animBoolName)
     {
         boss_ = enemy as GhostBoss;
+        jumpAttackVFX_ = boss_.jumpAttackHitVFX;
 
         // 设置冷却时间
         coolDown_ = boss_?.jumpSlamCooldown ?? 8f;
@@ -217,6 +220,9 @@ public class GhostSkill_JumpAttackState : EnemySkillState
             currentPhase_ = Skill2Phase.Jump;
             phaseTimer_ = 0f;
 
+            //boss_.soundManager.PlayJumpSound();
+            boss_.soundManager.PlaySoundOnce("Jump");
+
             // 开始跳跃
             boss_.SetVelocity(0, boss_.jumpHeight);
 
@@ -264,7 +270,8 @@ public class GhostSkill_JumpAttackState : EnemySkillState
     /// </summary>
     private void LockTargetPosition()
     {
-        if (boss_?.playerTransform == null) return;
+        if (boss_?.playerTransform == null)
+            return;
 
         // 获取玩家当前位置作为目标
         targetPosition_ = boss_.playerTransform.position;
@@ -302,6 +309,10 @@ public class GhostSkill_JumpAttackState : EnemySkillState
         {
             currentPhase_ = Skill2Phase.Impact;
             phaseTimer_ = 0f;
+
+            //boss_.soundManager.PlayLandSound();
+            boss_.soundManager.PlaySoundOnce("Land");
+
 
             // 立即造成范围伤害
             DealImpactDamage();
@@ -382,10 +393,13 @@ public class GhostSkill_JumpAttackState : EnemySkillState
                 if (hit)
                 {
                     hasDamaged_ = true;
+
                     Debug.Log(
                         $"[Boss_Skill2State] 跳跃重击命中 {target.name}，造成 {boss_.slamDamage} 伤害"
                     );
+                    PlayHitEffects(target);
 
+                    //ApplyAttackEffect(collider);
                     // 可以添加击退效果
                     var targetRb = target.GetComponent<Rigidbody2D>();
                     if (targetRb != null)
@@ -401,6 +415,19 @@ public class GhostSkill_JumpAttackState : EnemySkillState
 
         // 播放冲击特效（如果有的话）
         PlayImpactEffects();
+    }
+
+    private void PlayHitEffects(Collider2D target)
+    {
+        if (jumpAttackVFX_ != null)
+        {
+            bossCombat_.ApplyAttackEffect(target, jumpAttackVFX_);
+        }
+        else
+        {
+            bossCombat_.ApplyAttackEffect(target);
+
+        }
     }
 
     /// <summary>

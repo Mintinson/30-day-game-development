@@ -45,8 +45,16 @@
 
         // 计算战斗动画速度倍率：战斗移动速度与普通移动速度的比值
         // 这样可以让动画播放速度与实际移动速度保持一致
-        float battleAnimSpeed = enemy_.battleMoveSpeed / enemy_.moveSpeed;
-        animator_.SetFloat("battleAnimationSpeed", battleAnimSpeed);
+        if (enemy_.battleMoveSpeed == 0 || enemy_.moveSpeed == 0)
+        {
+            animator_.SetFloat("battleAnimationSpeed", 1f); // 避免除以零
+        }
+        else
+        {
+            float battleAnimSpeed = enemy_.battleMoveSpeed / enemy_.moveSpeed;
+            animator_.SetFloat("battleAnimationSpeed", battleAnimSpeed);
+
+        }
 
         // 设置移动动画速度倍率
         // 控制移动动画的播放速度，影响视觉效果

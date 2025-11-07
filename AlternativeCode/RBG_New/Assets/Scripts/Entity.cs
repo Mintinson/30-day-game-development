@@ -21,6 +21,7 @@ public class Entity : MonoBehaviour
     /// </summary>
     public Animator animator { get; private set; }
 
+    public EntitySoundManager soundManager { get; private set; }
     /// <summary>
     /// 状态机系统
     /// 管理实体的所有行为状态（闲置、移动、攻击等）
@@ -168,6 +169,8 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         stateMachine = new StateMachine();
         stats = GetComponent<Entity_Stats>();
+        soundManager = GetComponent<EntitySoundManager>();
+
         isDead = false;
     }
 

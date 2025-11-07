@@ -1,44 +1,49 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class GhostSound : MonoBehaviour
 {
-    [Header("×ßÂ·ÒôĞ§")]
+    [Header("èµ°è·¯éŸ³æ•ˆ")]
     public AudioClip walkClip;
 
-    [Header("ÌøÔ¾ÒôĞ§")]
+    [Header("è·³è·ƒéŸ³æ•ˆ")]
     public AudioClip jumpClip;
 
-    [Header("³å´ÌÒôĞ§")]
+    [Header("å†²åˆºéŸ³æ•ˆ")]
     public AudioClip dashClip;
 
-    [Header("¹¥»÷ÒôĞ§")]
+    [Header("æ”»å‡»éŸ³æ•ˆ")]
     public AudioClip attackClip;
 
-    [Header("ÂäµØÒôĞ§")]
+    [Header("è½åœ°éŸ³æ•ˆ")]
     public AudioClip landClip;
 
-    [Header("ÊÜ»÷ÒôĞ§")]
+    [Header("å—å‡»éŸ³æ•ˆ")]
     public AudioClip hitClip;
 
-    private AudioSource audioSource;   // ÓÃÓÚ²¥·ÅÒôĞ§µÄ AudioSource ×é¼ş
+    [Header("æŠ€èƒ½è“„åŠ›")]
+    public AudioClip skillChargeClip;
+    [Header("æŠ€èƒ½å†²åˆº")]
+    public AudioClip skillDashClip;
+
+    private AudioSource audioSource;   // ç”¨äºæ’­æ”¾éŸ³æ•ˆçš„ AudioSource ç»„ä»¶
 
     void Start()
     {
-        // »ñÈ¡»òÌí¼ÓÒ»¸ö AudioSource ×é¼ş
+        // è·å–æˆ–æ·»åŠ ä¸€ä¸ª AudioSource ç»„ä»¶
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
 
-        // ÉèÖÃÎª 2D ÒôĞ§£¬²»Ñ­»·£¬²»×Ô¶¯²¥·Å
-        audioSource.spatialBlend = 0; // 2D ÒôÆµ
+        // è®¾ç½®ä¸º 2D éŸ³æ•ˆï¼Œä¸å¾ªç¯ï¼Œä¸è‡ªåŠ¨æ’­æ”¾
+        audioSource.spatialBlend = 0; // 2D éŸ³é¢‘
         audioSource.loop = false;
         audioSource.playOnAwake = false;
     }
 
     /// <summary>
-    /// ²¥·Å×ßÂ·ÒôĞ§
+    /// æ’­æ”¾èµ°è·¯éŸ³æ•ˆ
     /// </summary>
     public void PlayWalkSound()
     {
@@ -49,7 +54,7 @@ public class GhostSound : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÌøÔ¾ÒôĞ§
+    /// æ’­æ”¾è·³è·ƒéŸ³æ•ˆ
     /// </summary>
     public void PlayJumpSound()
     {
@@ -60,7 +65,7 @@ public class GhostSound : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·Å³å´ÌÒôĞ§
+    /// æ’­æ”¾å†²åˆºéŸ³æ•ˆ
     /// </summary>
     public void PlayDashSound()
     {
@@ -71,7 +76,7 @@ public class GhostSound : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·Å¹¥»÷ÒôĞ§
+    /// æ’­æ”¾æ”»å‡»éŸ³æ•ˆ
     /// </summary>
     public void PlayAttackSound()
     {
@@ -82,7 +87,7 @@ public class GhostSound : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÂäµØÒôĞ§
+    /// æ’­æ”¾è½åœ°éŸ³æ•ˆ
     /// </summary>
     public void PlayLandSound()
     {
@@ -93,7 +98,7 @@ public class GhostSound : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÊÜ»÷ÒôĞ§
+    /// æ’­æ”¾å—å‡»éŸ³æ•ˆ
     /// </summary>
     public void PlayHitSound()
     {
@@ -102,4 +107,22 @@ public class GhostSound : MonoBehaviour
             audioSource.PlayOneShot(hitClip);
         }
     }
+
+    public void PlayChargeSound()
+    {
+        if (skillChargeClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(skillChargeClip, 0.5f);
+        }
+    }
+
+    public void PlaySkillDashSound()
+    {
+        if (skillDashClip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(skillDashClip, 0.5f);
+        }
+    }
+
+
 }

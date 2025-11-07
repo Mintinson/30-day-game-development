@@ -177,7 +177,13 @@ public abstract class Boss : Enemy, ICounterable
         // 创建Boss技能并添加到技能数组
         InitializeBossSkills();
 
+        OnBossEnterBattle += (boss) => AudioManager.Instance.PlayBossBGM();
+        OnBossDeath += (boss) => AudioManager.Instance.FadeOutBossBGM();
+        OnBossExitBattle += () => AudioManager.Instance.FadeOutBossBGM();
+
         Debug.Log($"[Boss] {bossName} 初始化完成，共有 {bossSkills_.Count} 个技能");
+
+
     }
 
     /// <summary>
@@ -396,6 +402,7 @@ public abstract class Boss : Enemy, ICounterable
         //    Debug.LogError($"[Boss] {bossName} 死亡状态或状态机为空！");
         //}
         base.Die();
+        soundManager.PlaySoundOnce("Die");
         //cleartiles.ClearAll();
         Debug.Log($"[Boss] {bossName} 已被击败！");
     }
