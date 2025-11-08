@@ -314,8 +314,9 @@ public class IceBoss_TripleSlashState : EnemySkillState
 
                 if (hit)
                 {
-                    var combat = iceBoss_.GetComponent<Entity_Coombat>();
-                    combat.ApplyAttackEffect(target);
+                    //var combat = iceBoss_.GetComponent<Entity_Coombat>();
+                    //combat.ApplyAttackEffect(target);
+                    bossCombat_.ApplyAttackEffect(target);
                     //}
                     slashDamageDealt_[slashIndex] = true;
 

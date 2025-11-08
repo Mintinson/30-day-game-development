@@ -8,7 +8,10 @@
         enemy_ = GetComponentInParent<Enemy>();
         enemyVFX_ = GetComponentInParent<Enemy_VFX>();
     }
-
+    private void PlayAttackSound()
+    {
+        enemy_.soundManager.PlaySoundOnce("Attack");
+    }
     private void EnableCounterWindow()
     {
         enemy_.SetCounterable(true);

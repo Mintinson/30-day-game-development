@@ -293,6 +293,18 @@ public class Enemy : Entity
                 playerCheck_.position,
                 playerCheck_.position + (faceRight_ ? 1 : -1) * minRetreatDistance * Vector3.right
             );
+
+            // 普攻距离
+            Gizmos.color = new Color(1, 0.5f, 0.5f); 
+            //Gizmos.DrawLine(
+            //    transform.position,
+            //    transform.position + (faceRight_ ? 1 : -1) * attackDistance * Vector3.right
+            //);
+            Gizmos.DrawCube(
+                transform.position + (faceRight_ ? 1 : -1) * attackDistance * Vector3.right,
+                new Vector3(0.5f, 0.5f, 0.5f)
+            );
+            //Gizmos.DrawLine()
         }
     }
 

@@ -287,6 +287,8 @@ GameObject:
   - component: {fileID: 5435774979494772904}
   - component: {fileID: 4330587853628844643}
   - component: {fileID: 7635240693564519459}
+  - component: {fileID: 5767363719304622803}
+  - component: {fileID: 3512973989434312672}
   m_Layer: 8
   m_Name: Enemy_1
   m_TagString: Untagged
@@ -472,7 +474,7 @@ MonoBehaviour:
   onDamagedMaterial_: {fileID: 2100000, guid: 1e3c78cc6ff62f34d8abdd04b38f18c9, type: 2}
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 4074775958058174144, guid: 86311b0191442f04d93b4906553eddfe, type: 3}
-  hitVFXColor_: {r: 0.0960997, g: 0.51761955, b: 0.7106918, a: 1}
+  hitVFXColor_: {r: 0.85746205, g: 0.89483494, b: 0.91194963, a: 1}
   chillVFX_: {r: 0, g: 1, b: 1, a: 1}
   burnVFX_: {r: 1, g: 0, b: 0, a: 1}
   attackAlert_: {fileID: 4368249980455869044}
@@ -560,6 +562,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46a474ebc70985c4992ef2ee3d0eae0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5767363719304622803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826972253060237129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93582d9a301d6164987da4706b6990b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundBank:
+  - soundName: Attack
+    audioClip: {fileID: 8300000, guid: 8c98736af40d33d4cb2898dbe0d19a6c, type: 3}
+    volume: 1
+--- !u!114 &3512973989434312672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826972253060237129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93582d9a301d6164987da4706b6990b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundBank:
+  - soundName: Attack
+    audioClip: {fileID: 8300000, guid: 8c98736af40d33d4cb2898dbe0d19a6c, type: 3}
+    volume: 1
 --- !u!1 &4368249980455869044
 GameObject:
   m_ObjectHideFlags: 0

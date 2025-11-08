@@ -41,7 +41,7 @@ public class Boss_EventTrigger : MonoBehaviour
     /// Boss死亡后延迟多少秒触发事件，用于播放死亡动画
     /// </summary>
     [SerializeField]
-    private float eventDelay_ = 2f;
+    private float eventDelay_ = 3f;
 
     /// <summary>
     /// 是否只触发一次
@@ -54,6 +54,10 @@ public class Boss_EventTrigger : MonoBehaviour
     #region Unity Events
     [Header("Boss事件响应")]
     /// <summary>
+    [SerializeField]
+    private UnityEvent OnBossInFight_;
+
+
     /// Boss被击败时触发的事件
     /// 可以连接任意数量的响应方法
     /// </summary>
@@ -115,6 +119,9 @@ public class Boss_EventTrigger : MonoBehaviour
     /// </summary>
     [SerializeField]
     private Transform[] itemSpawnPoints_;
+
+    //[SerializeField]
+    //private GameObject[] itemsInFightCreated_;
     #endregion
 
     #region 内部状态
@@ -159,6 +166,7 @@ public class Boss_EventTrigger : MonoBehaviour
         if (targetBoss_ != null)
         {
             targetBoss_.OnBossDeath += HandleBossDeath;
+            targetBoss_.OnBossEnterBattle += (boss) => HandleBossBattle();
             Debug.Log($"Boss事件触发器已绑定到: {targetBoss_.GetBossName()}");
         }
         else
@@ -183,6 +191,13 @@ public class Boss_EventTrigger : MonoBehaviour
 
         // 延迟触发事件
         Invoke(nameof(TriggerBossDefeatedEvents), eventDelay_);
+    }
+    private void HandleBossBattle()
+    {
+        foreach(GameObject item in wallsToRemove_)
+        {
+            item.SetActive(true);
+        }
     }
 
     /// <summary>
@@ -386,6 +401,7 @@ public class Boss_EventTrigger : MonoBehaviour
         if (targetBoss_ != null)
         {
             targetBoss_.OnBossDeath -= HandleBossDeath;
+            targetBoss_.OnBossEnterBattle -= (boss) => HandleBossBattle();
         }
     }
 }

@@ -334,7 +334,8 @@ MonoBehaviour:
   - {x: 8, y: 0}
   attackDuration: 0.1
   attackComboWindow: 1
-  jumpAttackVelocity: {x: 10, y: -5}
+  jumpAttackVelocity: {x: 5, y: -10}
+  jumpAttackVelocityDelta: {x: 5, y: -1}
   moveSpeed: 8
   jumpForce: 13
   airDragCoeff: 0.8
@@ -579,6 +580,7 @@ MonoBehaviour:
   dashClip: {fileID: 8300000, guid: fe0b1f9aeb45b41b089175aeeabd5d95, type: 3}
   attackClip: {fileID: 8300000, guid: 323e15cfe809e114ab92c9f4b25e8bc2, type: 3}
   landClip: {fileID: 8300000, guid: eaae8fe8d600e1f459f34aa5757fa3b8, type: 3}
+  hitClip: {fileID: 8300000, guid: dd3643f2ec574514c9e53ad6ddb7ab35, type: 3}
 --- !u!1 &3263828268906191402
 GameObject:
   m_ObjectHideFlags: 0
@@ -826,6 +828,7 @@ MonoBehaviour:
   skillType: 0
   upgradeType: 0
   coolDown_: 3
+  isUnlocked: 0
 --- !u!1 &7463965367286216667
 GameObject:
   m_ObjectHideFlags: 0

@@ -55,6 +55,7 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// Boss引用
     /// </summary>
     private GhostBoss boss_;
+    private GameObject dashAttackVFX_;
     #endregion
 
     #region 技能参数
@@ -89,7 +90,7 @@ public class GhostSkill_ChargeState : EnemySkillState
         : base(enemy, stateMachine, animBoolName)
     {
         boss_ = enemy as GhostBoss;
-
+        dashAttackVFX_ = boss_.dashAttackHitVFX_;
         // 设置冷却时间
         coolDown_ = boss_?.waveChargeCooldown ?? 5f;
 
@@ -167,8 +168,9 @@ public class GhostSkill_ChargeState : EnemySkillState
 
         // 面向玩家
         FacePlayer();
-
-
+        // 1. 蓄力音效应该在“进入准备阶段”时播放一次
+        //boss_.soundManager.PlayChargeSound();
+        boss_.soundManager.PlaySoundOnce("Charge");
         Debug.Log($"[Boss_Skill1State] {boss_.GetBossName()} 开始使用波涛冲锋技能");
     }
 
@@ -204,6 +206,7 @@ public class GhostSkill_ChargeState : EnemySkillState
         // 保持静止并面向玩家
         boss_.SetVelocity(0, 0);
         FacePlayer();
+        //boss_.soundManager.PlayChargeSound();
 
         if (phaseTimer_ >= PREPARE_DURATION)
         {
@@ -214,6 +217,9 @@ public class GhostSkill_ChargeState : EnemySkillState
             CalculateChargeTarget();
             // 开始冲锋
             boss_.SetVelocity(chargeDirection_.x * boss_.waveChargeSpeed, 0);
+            // 2. 冲锋音效应该在“开始冲锋”时播放一次
+            boss_.soundManager.PlaySoundOnce("Dash");
+
 
             Debug.Log($"[Boss_Skill1State] {boss_.GetBossName()} 开始波涛冲锋！");
         }
@@ -224,6 +230,8 @@ public class GhostSkill_ChargeState : EnemySkillState
     /// </summary>
     private void HandleChargePhase()
     {
+
+
         // 持续冲锋移动
         boss_.SetVelocity(chargeDirection_.x * boss_.waveChargeSpeed, 0);
 
@@ -325,12 +333,36 @@ public class GhostSkill_ChargeState : EnemySkillState
                 bool hit = playerHealth.TakeDamage(boss_.waveChargeDamage, boss_.transform);
                 if (hit)
                 {
+                    //boss_.
                     hasDamaged_ = true;
+                    PlayHitEffects(boss_.GetComponent<Collider2D>());
                     Debug.Log(
                         $"[Boss_Skill1State] 波涛冲锋命中玩家，造成 {boss_.waveChargeDamage} 伤害"
                     );
                 }
             }
+        }
+    }
+
+    private void PlayHitEffects(Collider2D target)
+    {
+        if (dashAttackVFX_ != null)
+        {
+            if (boss_.faceRight_)
+            {
+                bossCombat_.ApplyAttackEffect(target, dashAttackVFX_, quaternion: Quaternion.AngleAxis(180f, Vector3.up));
+
+            }
+            else
+            {
+                bossCombat_.ApplyAttackEffect(target, dashAttackVFX_);
+
+            }
+        }
+        else
+        {
+            bossCombat_.ApplyAttackEffect(target);
+
         }
     }
 

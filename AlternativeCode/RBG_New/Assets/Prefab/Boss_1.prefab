@@ -48,6 +48,9 @@ MonoBehaviour:
   autoFindBoss: 1
   eventDelay_: 3
   triggerOnce_: 1
+  OnBossInFight_:
+    m_PersistentCalls:
+      m_Calls: []
   OnBossDefeated_:
     m_PersistentCalls:
       m_Calls: []
@@ -61,6 +64,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   wallsToRemove_:
+  - {fileID: 0}
   - {fileID: 0}
   wallRemovalType_: 0
   wallDisappearDuration_: 1
@@ -277,6 +281,7 @@ GameObject:
   - component: {fileID: 4878061126654236055}
   - component: {fileID: 8455129339033702449}
   - component: {fileID: 2644426468295202943}
+  - component: {fileID: 321475332345761508}
   m_Layer: 8
   m_Name: Boss_Ghost
   m_TagString: Untagged
@@ -292,7 +297,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2046579010907772332}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.008726558, w: 0.999962}
   m_LocalPosition: {x: -14.62, y: -1.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -303,7 +308,7 @@ Transform:
   - {fileID: 7603053650499946729}
   - {fileID: 3801503471840358138}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 1}
 --- !u!50 &5908093255076314341
 Rigidbody2D:
   serializedVersion: 4
@@ -495,7 +500,7 @@ MonoBehaviour:
   onDamagedMaterial_: {fileID: 2100000, guid: 1e3c78cc6ff62f34d8abdd04b38f18c9, type: 2}
   onDamagedVFXDuration_: 0.25
   hitVFX_: {fileID: 4074775958058174144, guid: 86311b0191442f04d93b4906553eddfe, type: 3}
-  hitVFXColor_: {r: 0.0960997, g: 0.51761955, b: 0.7106918, a: 1}
+  hitVFXColor_: {r: 1, g: 1, b: 1, a: 1}
   chillVFX_: {r: 0, g: 1, b: 1, a: 1}
   burnVFX_: {r: 1, g: 0, b: 0, a: 1}
   attackAlert_: {fileID: 0}
@@ -541,16 +546,18 @@ MonoBehaviour:
   enableSingleton: 0
   bossName: Ghost
   bossDetectionRange: 11.1
-  bossBattleAreaRadius: 14.4
+  bossBattleAreaRadius: 15.2
   returnSpeed: 2
   globalSkillInterval: 2
-  waveChargeSpeed: 10
+  waveChargeSpeed: 20
   waveChargeDamage: 3
   waveChargeCooldown: 5
+  dashAttackHitVFX_: {fileID: 3328049953392129124, guid: cf2e334ec93cc8d4b93bb97a5bb245ca, type: 3}
   jumpHeight: 15
   slamRange: 3
   slamDamage: 3
   jumpSlamCooldown: 8
+  jumpAttackHitVFX: {fileID: 3328049953392129124, guid: cf2e334ec93cc8d4b93bb97a5bb245ca, type: 3}
   floatHeight: 8
   projectilePrefab: {fileID: 8140786702492834450, guid: 8dd1b08b984691f4787efb45948cb3ac, type: 3}
   firePoint: {fileID: 5246222560361063633}
@@ -558,6 +565,34 @@ MonoBehaviour:
   projectileDamage: 4
   projectileInterval: 0.5
   projectileCooldown: 10
+--- !u!114 &321475332345761508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046579010907772332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93582d9a301d6164987da4706b6990b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundBank:
+  - soundName: Jump
+    audioClip: {fileID: 8300000, guid: 4e349dc959014a845b9aa317d1c2b7f0, type: 3}
+    volume: 1
+  - soundName: Land
+    audioClip: {fileID: 8300000, guid: eaae8fe8d600e1f459f34aa5757fa3b8, type: 3}
+    volume: 1
+  - soundName: Charge
+    audioClip: {fileID: 8300000, guid: ce4a7ba2c29990c428378a4675671cca, type: 3}
+    volume: 0.5
+  - soundName: Dash
+    audioClip: {fileID: 8300000, guid: fec6234d1730d4c4a8b13dbc95d6c922, type: 3}
+    volume: 0.5
+  - soundName: Die
+    audioClip: {fileID: 8300000, guid: 4cbc0697c880a9c47b25e8fbfdc35cd5, type: 3}
+    volume: 0.5
 --- !u!1 &3564774560544335393
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,7 +20,9 @@ public class Boss_AttackState : BossEntityState
     /// </summary>
     public override void Enter()
     {
-        base.Enter();
+        //Debug.Log("")
+        Debug.Log($"{boss.GetBossName()} 进入攻击状态");
+        //base.Enter();
         SyncAttackSpeed();
         //Debug.Log("Attack Enter");
     }
@@ -33,6 +35,7 @@ public class Boss_AttackState : BossEntityState
     public override void Update()
     {
         base.Update();
+        Debug.Log($"{boss.GetBossName()} 攻击更新");
 
         // 检查动画触发事件（通常在攻击动画结束时触发）
         if (triggerCalled_)

@@ -38,9 +38,14 @@ public class Entity_Coombat : MonoBehaviour
 
     #region 状态效果配置
     [Header("状态效果配置")]
-    [SerializeField] private float defaultChillDuration_ = 2f;
-    [SerializeField] private float defaultChillSlowPercentage_ = 0.3f;
-    [SerializeField] private float defaultBurnedDuration_ = 2f;
+    [SerializeField]
+    private float defaultChillDuration_ = 2f;
+
+    [SerializeField]
+    private float defaultChillSlowPercentage_ = 0.3f;
+
+    [SerializeField]
+    private float defaultBurnedDuration_ = 2f;
     #endregion
 
     private void Awake()
@@ -87,6 +92,27 @@ public class Entity_Coombat : MonoBehaviour
         }
     }
 
+    public void ApplyAttackEffect(
+        Collider2D attackee,
+        GameObject newVFX,
+        ElementType newElement = ElementType.None,
+        Quaternion? quaternion = null
+    )
+    {
+        // TODO: 可以在这里添加攻击反馈效果，如击中音效、粒子效果等 (根据 TakeDamage 的返回值决定)
+        if (newElement == ElementType.None)
+        {
+            newElement = stats_.GetElementType();
+        }
+        entityVFX_.UpdateOnHitColor(newElement);
+        entityVFX_.CreateOnHitVFX(newVFX, attackee.transform, quaternion);
+
+        if (newElement != ElementType.None)
+        {
+            ApplyStatusEffect(attackee.transform, newElement);
+        }
+    }
+
     public void ApplyStatusEffect(Transform target, ElementType element)
     {
         Entity_StatusHandler statusHandler = target.GetComponent<Entity_StatusHandler>();
@@ -124,6 +150,4 @@ public class Entity_Coombat : MonoBehaviour
     {
         Gizmos.DrawWireSphere(targetCheck_.position, targetCheckRadius_);
     }
-
-
 }
