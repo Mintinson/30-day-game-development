@@ -1188,6 +1188,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1924924109}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &217338742 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5210788462280021856, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+  m_PrefabInstance: {fileID: 359427299756221045}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &221291945 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5497047850987385066, guid: cb0b3e2d89c42f940a378479fa57a705, type: 3}
@@ -2172,8 +2177,16 @@ PrefabInstance:
       value: 0.052215263
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: waypointType_
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: transferToScene_
       value: "\u5BA1\u5224\u4E4B\u5730"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: connectedWaypoint_
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7231366368447264808, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2185,7 +2198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_Name
-      value: "WayPoint_Exit_\u5BA1\u5224\u4E4B\u5730"
+      value: "WayPoint_Enter_\u5BA1\u5224\u4E4B\u5730"
       objectReference: {fileID: 0}
     - target: {fileID: 8317604704974281467, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2260,7 +2273,7 @@ Transform:
   m_GameObject: {fileID: 404179000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -103.32277, y: 41.914352, z: 2.174018}
+  m_LocalPosition: {x: -22.382774, y: 2.8243513, z: 2.174018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2359,6 +2372,11 @@ MonoBehaviour:
     Enabled: 0
     MaxWindowSize: 0
   m_LegacyMaxWindowSize: -2
+--- !u!4 &430046945 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5210788462280021856, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+  m_PrefabInstance: {fileID: 581907469}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &431242398 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8067949673453311383, guid: d3ab618b248745d488e4050b8d5d7285, type: 3}
@@ -2718,7 +2736,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -103.32277, y: 41.914352, z: 2.174018}
+  m_LocalPosition: {x: -22.382774, y: 2.8243513, z: 2.174018}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2840,6 +2858,10 @@ PrefabInstance:
       propertyPath: m_Offset.x
       value: 0.07209919
       objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: respawnPoint_
+      value: 
+      objectReference: {fileID: 430046945}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: waypointType_
       value: 2
@@ -6484,8 +6506,16 @@ PrefabInstance:
       value: -0.013878465
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: waypointType_
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: transferToScene_
       value: "\u5854\u5854\u52D2\u65AF"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: connectedWaypoint_
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7231366368447264808, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_LocalScale.x
@@ -6509,7 +6539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_Name
-      value: "WayPoint_Exit_\u5854\u5854\u52D2\u65AF"
+      value: "WayPoint_Enter_\u5854\u5854\u52D2\u65AF"
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_IsActive
@@ -8532,7 +8562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: waypointType_
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: transferToScene_
@@ -8540,11 +8570,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: connectedWaypoint_
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_Name
-      value: "WayPoint_Enter_\u5854\u5854\u52D2\u65AF"
+      value: "WayPoint_Exit_\u5854\u5854\u52D2\u65AF"
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_IsActive
@@ -96172,6 +96202,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3013171888197489779, guid: 382ec4b05dde0324cba7a678856a74d0, type: 3}
+      propertyPath: skillPoints
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3489545565698577441, guid: 382ec4b05dde0324cba7a678856a74d0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -96278,8 +96312,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: respawnPoint_
+      value: 
+      objectReference: {fileID: 217338742}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: waypointType_
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
+      propertyPath: transferToScene_
+      value: "\u51A5\u5DDD"
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: connectedWaypoint_
@@ -96858,11 +96900,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4869778225208446549, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -110.34
+      value: -29.4
       objectReference: {fileID: 0}
     - target: {fileID: 4869778225208446549, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 38.69
+      value: -0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4869778225208446549, guid: 3d54706c53a502b4a9dff1bf7ed80065, type: 3}
       propertyPath: m_LocalPosition.z

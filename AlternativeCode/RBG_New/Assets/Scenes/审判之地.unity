@@ -140,7 +140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: waypointType_
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: transferToScene_
@@ -148,7 +148,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5403421456261262057, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: connectedWaypoint_
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7231366368447264808, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_LocalPosition.x
@@ -160,7 +160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7703348291785219958, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_Name
-      value: "WayPoint_Enter_\u957F\u6625\u82B1\u8C37"
+      value: "WayPoint_Exit_\u957F\u6625\u82B1\u8C37"
       objectReference: {fileID: 0}
     - target: {fileID: 8317604704974281467, guid: ac63fd9a0134eac4aadaa3de864a2496, type: 3}
       propertyPath: m_LocalPosition.x

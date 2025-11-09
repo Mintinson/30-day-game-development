@@ -32,7 +32,7 @@ public class Player_DeathState : PlayerEntityState
     public override void Enter()
     {
         base.Enter();
-        SceneManager.LoadScene("死亡界面");
+        //SceneManager.LoadScene("死亡界面");
         // 当前为基础实现，未来可在此添加：
         // - 死亡粒子效果
         // - 死亡音效播放
