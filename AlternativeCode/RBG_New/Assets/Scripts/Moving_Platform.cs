@@ -90,7 +90,7 @@ public class SmoothMovingPlatform : MonoBehaviour
         if (collision.collider.CompareTag("Player"))
         {
             playerOnBoard = true;
-            collision.transform.SetParent(transform);
+            // collision.transform.SetParent(transform);
 
             if (!shouldMove && !isShaking)
                 StartCoroutine(ShakeThenMove());
@@ -102,7 +102,7 @@ public class SmoothMovingPlatform : MonoBehaviour
         if (collision.collider.CompareTag("Player"))
         {
             playerOnBoard = false;
-            collision.transform.SetParent(null);
+            // collision.transform.SetParent(null);
             StopMovingSmoothly(); // 👈 离开后触发减速逻辑
         }
     }

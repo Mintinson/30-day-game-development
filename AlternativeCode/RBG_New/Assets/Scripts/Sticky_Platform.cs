@@ -11,7 +11,7 @@ public class Sticky_Platform : MonoBehaviour
     {
         if (collision.gameObject.name == "Player")
         {
-            collision.gameObject.transform.SetParent(transform);
+            // collision.gameObject.transform.SetParent(transform);
         }
     }
 
@@ -19,7 +19,7 @@ public class Sticky_Platform : MonoBehaviour
     {
         if (collision.gameObject.name == "Player")
         {
-            collision.gameObject.transform.SetParent(null);
+            // collision.gameObject.transform.SetParent(null);
         }
     }
 
