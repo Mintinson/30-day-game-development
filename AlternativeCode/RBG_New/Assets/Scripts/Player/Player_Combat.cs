@@ -2,7 +2,7 @@
 
 public class Player_Combat : Entity_Coombat
 {
-    [Header("Counter Attack Details")]
+    [Header("Counter Blade Details")]
     [SerializeField] private float counterAttackWindow = 0.2f;
 
     public bool HandleCounterAttack()

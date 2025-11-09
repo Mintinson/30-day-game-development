@@ -4,10 +4,12 @@ using UnityEngine;
 
 public enum SkillUpgradeType 
 {
+    Dash_DashEnable,
     Dash_DecreaseCooldown,
     Dash_IncreaseDistance,
     Dash_Invincibility,
 
-    Attack_IncreaseDamage,
-    Attack_Fire1
+    Blade_Sharpness,
+    Blade_Fire,
+    Blade_Ice,
 }

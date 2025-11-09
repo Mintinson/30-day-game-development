@@ -24,7 +24,7 @@ public class Boss_AttackState : BossEntityState
         Debug.Log($"{boss.GetBossName()} 进入攻击状态");
         //base.Enter();
         SyncAttackSpeed();
-        //Debug.Log("Attack Enter");
+        //Debug.Log("Blade Enter");
     }
 
     /// <summary>
@@ -40,7 +40,7 @@ public class Boss_AttackState : BossEntityState
         // 检查动画触发事件（通常在攻击动画结束时触发）
         if (triggerCalled_)
         {
-            Debug.Log("Attack animation ended, switching to battle state");
+            Debug.Log("Blade animation ended, switching to battle state");
             // 攻击完成，返回战斗状态继续追击或评估下一步行动
             stateMachine_.ChangeState(enemy_.battleState);
         }
@@ -53,6 +53,6 @@ public class Boss_AttackState : BossEntityState
     public override void Exit()
     {
         base.Exit();
-        Debug.Log("Attack Exit");
+        Debug.Log("Blade Exit");
     }
 }

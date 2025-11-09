@@ -403,8 +403,37 @@ public abstract class Boss : Enemy, ICounterable
         //}
         base.Die();
         soundManager.PlaySoundOnce("Die");
+
+        // 通知GameProgressManager Boss已被击败
+        if (GameProgressManager.Instance != null)
+        {
+            // 根据Boss名称获取对应的进度标识
+            string progressBossName = GetBossProgressName();
+            if (!string.IsNullOrEmpty(progressBossName))
+            {
+                GameProgressManager.Instance.MarkBossAsDefeated(progressBossName);
+                Debug.Log($"[Boss] {bossName} 击败进度已记录: {progressBossName}");
+            }
+        }
+        else
+        {
+            Debug.LogWarning($"[Boss] GameProgressManager未找到，无法记录Boss击败进度");
+        }
+
         //cleartiles.ClearAll();
         Debug.Log($"[Boss] {bossName} 已被击败！");
+    }
+
+    /// <summary>
+    /// 获取Boss在进度系统中的名称
+    /// 子类可以重写此方法来自定义进度名称
+    /// </summary>
+    /// <returns>进度系统中的Boss名称</returns>
+    protected virtual string GetBossProgressName()
+    {
+        // 默认使用"Boss_" + bossName的格式
+        // 例如："Ghost" -> "Boss_Ghost"
+        return $"Boss_{bossName}";
     }
 
     /// <summary>

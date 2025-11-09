@@ -7,7 +7,7 @@ public class Stat_SetupSO : ScriptableObject
     public float maxHealth = 10f;
     public float healthReg;
 
-    [Header("Attack")]
+    [Header("Blade")]
     public float attackPower = 1f;
     public float attackSpeedMultiplier = 1f;
     public float criticalChance = 0.0f; // in percentage

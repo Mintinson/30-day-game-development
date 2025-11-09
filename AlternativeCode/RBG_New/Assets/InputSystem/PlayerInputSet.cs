@@ -163,6 +163,24 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""SkillKey_1"",
+                    ""type"": ""Button"",
+                    ""id"": ""db81ce5c-243d-4032-af94-b6c66b7f385e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SkillKey_2"",
+                    ""type"": ""Button"",
+                    ""id"": ""0aec3bee-187c-4a6a-be37-b89273002899"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -268,7 +286,7 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""8fe3295c-9081-494d-8048-363b8cf0817b"",
-                    ""path"": ""<Keyboard>/l"",
+                    ""path"": ""<Keyboard>/p"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard & Mouse"",
@@ -341,6 +359,28 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
                     ""action"": ""MoveX"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""12ed67e5-48be-4999-b780-fb2968f1055e"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SkillKey_1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""38f83865-fd2c-46c1-bdfe-cd3e91706e85"",
+                    ""path"": ""<Keyboard>/k"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SkillKey_2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -374,6 +414,8 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
         m_Player_ToggleSkillTreeUI = m_Player.FindAction("ToggleSkillTreeUI", throwIfNotFound: true);
         m_Player_ClimbAxis = m_Player.FindAction("ClimbAxis", throwIfNotFound: true);
         m_Player_MoveX = m_Player.FindAction("MoveX", throwIfNotFound: true);
+        m_Player_SkillKey_1 = m_Player.FindAction("SkillKey_1", throwIfNotFound: true);
+        m_Player_SkillKey_2 = m_Player.FindAction("SkillKey_2", throwIfNotFound: true);
     }
 
     ~@PlayerInputSet()
@@ -462,6 +504,8 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleSkillTreeUI;
     private readonly InputAction m_Player_ClimbAxis;
     private readonly InputAction m_Player_MoveX;
+    private readonly InputAction m_Player_SkillKey_1;
+    private readonly InputAction m_Player_SkillKey_2;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -505,6 +549,14 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/MoveX".
         /// </summary>
         public InputAction @MoveX => m_Wrapper.m_Player_MoveX;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SkillKey_1".
+        /// </summary>
+        public InputAction @SkillKey_1 => m_Wrapper.m_Player_SkillKey_1;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SkillKey_2".
+        /// </summary>
+        public InputAction @SkillKey_2 => m_Wrapper.m_Player_SkillKey_2;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -555,6 +607,12 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
             @MoveX.started += instance.OnMoveX;
             @MoveX.performed += instance.OnMoveX;
             @MoveX.canceled += instance.OnMoveX;
+            @SkillKey_1.started += instance.OnSkillKey_1;
+            @SkillKey_1.performed += instance.OnSkillKey_1;
+            @SkillKey_1.canceled += instance.OnSkillKey_1;
+            @SkillKey_2.started += instance.OnSkillKey_2;
+            @SkillKey_2.performed += instance.OnSkillKey_2;
+            @SkillKey_2.canceled += instance.OnSkillKey_2;
         }
 
         /// <summary>
@@ -590,6 +648,12 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
             @MoveX.started -= instance.OnMoveX;
             @MoveX.performed -= instance.OnMoveX;
             @MoveX.canceled -= instance.OnMoveX;
+            @SkillKey_1.started -= instance.OnSkillKey_1;
+            @SkillKey_1.performed -= instance.OnSkillKey_1;
+            @SkillKey_1.canceled -= instance.OnSkillKey_1;
+            @SkillKey_2.started -= instance.OnSkillKey_2;
+            @SkillKey_2.performed -= instance.OnSkillKey_2;
+            @SkillKey_2.canceled -= instance.OnSkillKey_2;
         }
 
         /// <summary>
@@ -699,5 +763,19 @@ public partial class @PlayerInputSet: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoveX(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillKey_1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillKey_1(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillKey_2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillKey_2(InputAction.CallbackContext context);
     }
 }
