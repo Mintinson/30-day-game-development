@@ -3,10 +3,11 @@ using System.Collections;
 using UnityEngine;
 
 [Serializable]
-public class Buf
+public class Buff
 {
     public StatType type;
     public float value;
+    public float duration;
 }
 
 public class FloatingObj : MonoBehaviour
@@ -16,7 +17,7 @@ public class FloatingObj : MonoBehaviour
     private Entity_Stats modifier_;
 
     [SerializeField]
-    private Buf[] statbuffs_;
+    private Buff[] statbuffs_;
 
     //[SerializeField]
     //private float buffValue_ = 1.0f;

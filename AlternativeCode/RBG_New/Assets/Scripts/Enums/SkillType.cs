@@ -5,5 +5,5 @@ using UnityEngine;
 public enum SkillType 
 {
     Dash,
-    Attack,
+    Blade,
 }

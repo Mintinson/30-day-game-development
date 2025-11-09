@@ -32,7 +32,7 @@ public class Enemy_AttackState : EnemyEntityState
         SyncAttackSpeed();
         Debug.Log($"{enemy_.gameObject.name} 进入攻击状态");
 
-        //Debug.Log("Attack Enter");
+        //Debug.Log("Blade Enter");
     }
 
     /// <summary>
@@ -47,7 +47,7 @@ public class Enemy_AttackState : EnemyEntityState
         // 检查动画触发事件（通常在攻击动画结束时触发）
         if (triggerCalled_)
         {
-            Debug.Log("Attack animation ended, switching to battle state");
+            Debug.Log("Blade animation ended, switching to battle state");
             // 攻击完成，返回战斗状态继续追击或评估下一步行动
             //if (enemy_.battleState != null)
                 stateMachine_.ChangeState(enemy_.onFightState);
@@ -63,6 +63,6 @@ public class Enemy_AttackState : EnemyEntityState
     public override void Exit()
     {
         base.Exit();
-        Debug.Log("Attack Exit");
+        Debug.Log("Blade Exit");
     }
 }

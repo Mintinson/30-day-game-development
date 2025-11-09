@@ -76,5 +76,5 @@ public class EntitySoundManager : MonoBehaviour
     }
 
     // 如果需要，可以保留一些“快捷方式”方法
-    public void PlayAttackSoundOnce() => PlaySoundOnce("Attack");
+    public void PlayAttackSoundOnce() => PlaySoundOnce("Blade");
 }

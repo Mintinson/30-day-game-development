@@ -77,6 +77,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "SkillKey_1",
+                    "type": "Button",
+                    "id": "db81ce5c-243d-4032-af94-b6c66b7f385e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SkillKey_2",
+                    "type": "Button",
+                    "id": "0aec3bee-187c-4a6a-be37-b89273002899",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -182,7 +200,7 @@
                 {
                     "name": "",
                     "id": "8fe3295c-9081-494d-8048-363b8cf0817b",
-                    "path": "<Keyboard>/l",
+                    "path": "<Keyboard>/p",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard & Mouse",
@@ -255,6 +273,28 @@
                     "action": "MoveX",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "12ed67e5-48be-4999-b780-fb2968f1055e",
+                    "path": "<Keyboard>/j",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SkillKey_1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "38f83865-fd2c-46c1-bdfe-cd3e91706e85",
+                    "path": "<Keyboard>/k",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SkillKey_2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

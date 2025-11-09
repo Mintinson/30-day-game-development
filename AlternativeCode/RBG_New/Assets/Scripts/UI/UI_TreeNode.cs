@@ -20,6 +20,18 @@ public class UI_TreeNode
     public bool isUnlocked; // Whether the skill is learned
     public bool isConflict; // whether it conflicts with other skills
 
+    [Header("Boss Unlock Requirements")]
+    /// <summary>
+    /// 是否需要击败Boss才能解锁
+    /// </summary>
+    public bool requiresBossDefeat = false;
+
+    /// <summary>
+    /// 需要击败的Boss名称
+    /// 示例："Boss_Ghost", "Boss_Ice", "Boss_Golem"
+    /// </summary>
+    public string requiredBossName = "";
+
     [Header("Skill details")]
     public Skill_DataSO skillData;
 
@@ -55,6 +67,58 @@ public class UI_TreeNode
             if (skillIcon_ != null)
                 skillIcon_.sprite = skillData.skillIcon;
             gameObject.name = "UI_TreeNode_" + skillName_;
+
+            // 自动设置Boss解锁条件
+            AutoSetBossRequirement();
+        }
+    }
+
+    /// <summary>
+    /// 根据升级类型自动设置Boss解锁条件
+    /// </summary>
+    private void AutoSetBossRequirement()
+    {
+        if (skillData?.upgradeData == null)
+            return;
+
+        var upgradeType = skillData.upgradeData.upgradeType;
+
+        // 检查是否需要GameProgressManager
+        if (GameProgressManager.Instance != null)
+        {
+            requiredBossName = GameProgressManager.Instance.GetRequiredBossName(upgradeType);
+            requiresBossDefeat = !string.IsNullOrEmpty(requiredBossName);
+        }
+        else
+        {
+            // 如果没有GameProgressManager，使用硬编码的规则
+            switch (upgradeType)
+            {
+                case SkillUpgradeType.Dash_DashEnable:
+                    requiresBossDefeat = true;
+                    requiredBossName = "Boss_Ghost";
+                    break;
+                case SkillUpgradeType.Dash_DecreaseCooldown:
+                case SkillUpgradeType.Dash_IncreaseDistance:
+                case SkillUpgradeType.Dash_Invincibility:
+                    break;
+
+                case SkillUpgradeType.Blade_Ice:
+                    requiresBossDefeat = true;
+                    requiredBossName = "Boss_Ice";
+                    break;
+
+                case SkillUpgradeType.Blade_Fire:
+                    requiresBossDefeat = true;
+                    requiredBossName = "Boss_Golem";
+                    break;
+
+                case SkillUpgradeType.Blade_Sharpness:
+                default:
+                    requiresBossDefeat = false;
+                    requiredBossName = "";
+                    break;
+            }
         }
     }
 
@@ -65,28 +129,76 @@ public class UI_TreeNode
         skillTree_.SpendSkillPoints(skillCost_);
         LockConflictNodes();
 
-        skillTree_
-            .skillManager.GetSkillByType(skillData.skillType)
-            .SetSkillUpgrade(skillData.upgradeData);
+        // 应用技能升级
+        var skill = skillTree_.skillManager.GetSkillByType(skillData.skillType);
+
+        if (skill != null)
+        {
+            // 检查是否为MultiUpgrade版本的Skill_Blade
+            if (skill is Skill_Blade_MultiUpgrade bladeMulti)
+            {
+                // 使用UnlockUpgrade方法
+                bladeMulti.UnlockUpgrade(skillData.upgradeData.upgradeType);
+                Debug.Log($"[UI_TreeNode] MultiUpgrade: {skillData.upgradeData.upgradeType} 已解锁");
+            }
+            else
+            {
+                // 使用传统的SetSkillUpgrade方法
+                skill.SetSkillUpgrade(skillData.upgradeData);
+                skill.isUnlocked = true;
+
+                // 如果是Skill_Blade原版，需要手动调用OnStartEffect
+                if (skill is Skill_Blade blade)
+                {
+                    blade.OnStartEffect();
+                }
+            }
+        }
+        else
+        {
+            Debug.LogError($"[UI_TreeNode] 未找到技能: {skillData.skillType}");
+        }
     }
 
     private bool CanBeUnlocked()
     {
         if (isConflict || isUnlocked)
             return false;
+
+        // 检查技能点是否足够
         if (!skillTree_.EnoughSkillPoints(skillCost_))
         {
             return false;
         }
+
+        // 检查前置节点是否已解锁
         foreach (var node in neededNodes)
         {
             if (!node.isUnlocked)
                 return false;
         }
+
+        // 检查冲突节点
         foreach (var node in conflictNodes)
         {
             if (node.isUnlocked)
                 return false;
+        }
+
+        // 检查Boss击败条件
+        if (requiresBossDefeat)
+        {
+            if (GameProgressManager.Instance == null)
+            {
+                Debug.LogWarning("[UI_TreeNode] GameProgressManager不存在，无法检查Boss条件");
+                return false;
+            }
+
+            if (!GameProgressManager.Instance.IsBossDefeated(requiredBossName))
+            {
+                // Boss未击败，无法解锁
+                return false;
+            }
         }
 
         return true;
