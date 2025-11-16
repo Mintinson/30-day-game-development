@@ -76,7 +76,7 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             if (connectionDetails_.Length == 0 || connections_.Length == 0)
             {
                 isDirty_ = false;
-                UpdateConnections();
+                UpdateAllConnections();
                 return;
             }
 
@@ -91,7 +91,7 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             }
 
             // 执行连接更新
-            UpdateConnections();
+            UpdateAllConnections();
 
             // 更新完成后，重置标记位，等待下一次更改
             isDirty_ = false;
@@ -129,7 +129,10 @@ public class UI_TreeConnectionHandler : MonoBehaviour
             // 3. 指示对应的子节点移动到刚刚获取到的目标位置。
             detail?.childNode.SetPosition(targetConnection);
 
+
+            // 再调整渲染顺序
             detail.childNode.transform.SetAsLastSibling();
+            //detail.childNode.transform.SetAsLastSibling();
         }
     }
 

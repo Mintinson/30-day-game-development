@@ -10,7 +10,7 @@
     }
     private void PlayAttackSound()
     {
-        enemy_.soundManager.PlaySoundOnce("Blade");
+        enemy_.soundManager.PlaySoundOnce("Attack");
     }
     private void EnableCounterWindow()
     {
